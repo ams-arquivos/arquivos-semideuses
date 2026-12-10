@@ -1,0 +1,296 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#24152c">
+<meta name="description" content="Arquivos dos Semideuses — RPG de vivência no Acampamento Meio-Sangue">
+<title>Arquivos dos Semideuses</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700;800&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+ --plum:#251625;--plum-soft:#392039;--wine:#4b263b;--orange:#df7938;
+ --gold:#efb45f;--gold-light:#ffdc9b;--cream:#f5e8d9;--muted:#d6c2ba;
+ --panel:rgba(30,18,32,.96);
+}
+*{box-sizing:border-box}
+html{min-height:100%;background:#201323;scroll-behavior:smooth}
+body{margin:0;min-height:100vh;color:var(--cream);font-family:Montserrat,Arial,sans-serif;background:#201323}
+button{font:inherit}
+button:focus-visible,a:focus-visible{outline:3px solid var(--gold-light);outline-offset:4px}
+.scene{
+ min-height:100vh;position:relative;isolation:isolate;overflow:hidden;
+ background:
+  linear-gradient(90deg,rgba(24,13,27,.26),rgba(30,15,31,.1) 45%,rgba(23,12,27,.2)),
+  url("assets/background-acampamento.webp") center center/cover fixed no-repeat;
+}
+.scene:before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(180deg,rgba(23,13,28,.25),transparent 40%,rgba(24,12,25,.25))}
+.site-header{width:min(1500px,96%);margin:0 auto;min-height:145px;display:flex;align-items:center;justify-content:center;position:relative;padding:28px 220px 14px}
+.brand{text-align:center}
+.brand h1{
+ margin:0;color:#ffd18a;font:700 clamp(28px,3.1vw,46px)/1.15 Cinzel,Georgia,serif;
+ letter-spacing:.075em;text-shadow:0 3px 2px #351b2b,0 0 24px rgba(238,146,69,.28)
+}
+.brand:after{content:"";display:block;width:min(290px,65%);height:1px;margin:12px auto 0;background:linear-gradient(90deg,transparent,#e7a45d,transparent)}
+.pantheon-access{
+ position:absolute;right:1.5%;top:26px;z-index:10;width:58px;height:58px;border:1px solid rgba(244,184,102,.8);
+ border-radius:50%;display:grid;place-items:center;cursor:pointer;color:#ffd18a;
+ background:radial-gradient(circle at 35% 30%,#6c3a48,#29172e 70%);
+ box-shadow:0 0 0 4px rgba(33,17,35,.32),0 5px 18px rgba(0,0,0,.35),inset 0 0 12px rgba(243,173,90,.18);
+ transition:.2s
+}
+.pantheon-access .symbol{font:700 25px Cinzel,serif;line-height:1}
+.pantheon-access .hint{
+ position:absolute;right:0;top:68px;opacity:0;transform:translateY(-4px);pointer-events:none;
+ padding:7px 10px;border:1px solid #bd8047;border-radius:4px;background:#29172e;color:#ffe0ae;
+ font-size:9px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;white-space:nowrap;transition:.2s
+}
+.pantheon-access:hover,.pantheon-access:focus-visible{transform:translateY(-2px);box-shadow:0 0 22px rgba(244,177,92,.42)}
+.pantheon-access:hover .hint,.pantheon-access:focus-visible .hint{opacity:1;transform:translateY(0)}
+.layout{width:min(1500px,96%);margin:0 auto;display:grid;grid-template-columns:minmax(230px,300px) minmax(0,1fr);gap:clamp(22px,3.2vw,52px);align-items:start;padding:8px 0 65px}
+.tree-area{position:relative;min-height:650px;padding:34px 8px 24px 18px;display:flex;align-items:flex-start;justify-content:center}
+.tree-trunk{
+ position:absolute;z-index:-2;left:43%;top:-22px;bottom:-60px;width:42px;transform:rotate(-2deg);
+ border-radius:45% 35% 0 0;background:linear-gradient(90deg,#1b100e 0%,#45251a 22%,#744027 43%,#3b2019 70%,#1b1112 100%);
+ box-shadow:inset 8px 0 10px rgba(255,179,90,.1),8px 0 22px rgba(0,0,0,.38)
+}
+.tree-trunk:before,.tree-trunk:after{content:"";position:absolute;height:180px;width:145px;border-top:15px solid #382018;border-radius:50%;top:30px;left:-75px;transform:rotate(-24deg);box-shadow:0 -5px 0 rgba(129,75,36,.38)}
+.tree-trunk:after{top:150px;left:-35px;width:170px;transform:rotate(18deg)}
+.tree-canopy{position:absolute;z-index:-3;inset:0 0 auto;height:180px;pointer-events:none}
+.tree-canopy:before,.tree-canopy:after{
+ content:"";position:absolute;top:0;width:0;height:0;border-left:130px solid transparent;border-right:130px solid transparent;border-bottom:180px solid rgba(20,42,35,.78);
+ filter:drop-shadow(0 8px 5px rgba(0,0,0,.28))
+}
+.tree-canopy:before{left:-38px;transform:rotate(-8deg)}
+.tree-canopy:after{right:-34px;top:38px;transform:scale(.82) rotate(12deg);border-bottom-color:rgba(22,47,38,.72)}
+.tree-marker{
+ position:absolute;z-index:8;left:calc(43% - 24px);top:12px;width:48px;height:48px;border-radius:50%;
+ border:1px solid #e2a75d;color:#ffcd80;background:radial-gradient(circle at 35% 30%,#88552d,#2c1b1c 72%);
+ box-shadow:0 0 0 4px rgba(34,17,25,.48),0 0 20px rgba(234,147,66,.25);
+ display:grid;place-items:center;cursor:pointer;font-size:22px;transition:.2s
+}
+.tree-marker:hover,.tree-marker[aria-expanded="true"]{transform:scale(1.07);box-shadow:0 0 0 5px rgba(34,17,25,.45),0 0 25px rgba(244,172,88,.55)}
+.tree-marker .hint{position:absolute;left:58px;top:12px;padding:6px 9px;background:#29182a;border:1px solid #b77b42;border-radius:4px;color:#ffdfad;font-size:9px;letter-spacing:.08em;white-space:nowrap;opacity:0;pointer-events:none;transition:.18s}
+.tree-marker:hover .hint,.tree-marker:focus-visible .hint{opacity:1}
+.tree-label{position:relative;opacity:0;margin:70px 0 14px;text-align:center;color:#e9b66e;font:700 9px Cinzel,Georgia,serif;letter-spacing:.18em;text-transform:uppercase;text-shadow:0 2px 7px #1b1017}
+.tree-links{
+ position:relative;z-index:4;width:100%;display:flex;flex-direction:column;align-items:center;gap:8px;
+ opacity:0;visibility:hidden;transform:translateX(-24px);transition:opacity .25s,transform .25s,visibility .25s;
+}
+.tree-area.open .tree-links,.tree-area:focus-within .tree-links{opacity:1;visibility:visible;transform:translateX(0)}
+.tree-area.open .tree-label,.tree-area:focus-within .tree-label{opacity:1}
+.tree-link{
+ position:relative;width:min(100%,258px);min-height:42px;padding:10px 16px 10px 24px;
+ border:1px solid rgba(224,156,82,.85);border-radius:4px 15px 4px 15px;
+ color:#ffe1b1;text-align:center;text-decoration:none;text-transform:uppercase;
+ font:700 10px Cinzel,Georgia,serif;letter-spacing:.1em;cursor:pointer;
+ background:linear-gradient(105deg,#27151a,#59301f 48%,#301923);
+ box-shadow:0 5px 12px rgba(0,0,0,.38),inset 0 1px rgba(255,224,168,.15);
+ clip-path:polygon(0 0,94% 0,100% 50%,94% 100%,0 100%,4% 50%);
+ transition:transform .18s,filter .18s,background .18s
+}
+.tree-link:before{content:"✦";position:absolute;left:12px;top:50%;transform:translateY(-50%);color:#f3b35f;font-size:10px}
+.tree-link:nth-child(odd){transform:rotate(-1deg);margin-left:12px}
+.tree-link:nth-child(even){transform:rotate(1deg);margin-right:10px}
+.tree-link:hover,.tree-link.active{filter:brightness(1.25);background:linear-gradient(100deg,#78412a,#a95b32 55%,#593047);box-shadow:0 0 18px rgba(237,144,65,.28),0 5px 12px rgba(0,0,0,.4)}
+.tree-link:hover{transform:translateY(-2px) rotate(0)}
+.content-column{min-width:0;padding-top:8px}
+.content-panel{
+ position:relative;min-height:620px;padding:clamp(28px,3.2vw,48px) clamp(25px,3.6vw,58px);
+ border:1px solid rgba(239,174,99,.78);border-radius:11px 11px 7px 7px;
+ background:linear-gradient(135deg,rgba(30,17,31,.97),rgba(43,22,39,.965) 54%,rgba(30,17,31,.975));
+ box-shadow:0 20px 58px rgba(12,7,18,.58),inset 0 0 0 5px rgba(241,179,101,.045),inset 0 0 38px rgba(0,0,0,.25);
+ backdrop-filter:blur(7px)
+}
+.content-panel:before{content:"";position:absolute;inset:8px;border:1px solid rgba(234,164,91,.3);border-radius:6px;pointer-events:none}
+.content-panel:after{content:"✦";position:absolute;top:-9px;left:50%;transform:translateX(-50%);padding:0 10px;color:#ffc66e;background:#2b1a2d;font-size:16px}
+.page-title{margin:0 0 10px;text-align:center;font:700 clamp(21px,2vw,30px)/1.25 Cinzel,Georgia,serif;letter-spacing:.1em;color:#ffd18a;text-shadow:0 2px 12px rgba(239,132,56,.2)}
+.page-subtitle{text-align:center;color:#e8b078;font-size:11px;letter-spacing:.06em;line-height:1.6;margin:0 0 22px}
+.ornament{display:flex;align-items:center;gap:13px;margin:0 auto 24px;color:#d58a4b;max-width:92%}
+.ornament:before,.ornament:after{content:"";height:1px;flex:1;background:linear-gradient(90deg,transparent,rgba(234,166,93,.65))}
+.ornament:after{background:linear-gradient(90deg,rgba(234,166,93,.65),transparent)}
+.ornament span{font-size:14px}
+.page-body{font-size:13px;line-height:1.9;color:#f2e6df}
+.page-body p{margin:0 0 16px}
+.page-body h2{font:700 17px Cinzel,Georgia,serif;color:#f5b86d;margin:25px 0 10px}
+.page-body h3{font:700 13px Cinzel,Georgia,serif;color:#ffd18a;margin:20px 0 7px}
+.page-body strong{color:#ffc15f}
+.page-body ul{padding-left:20px}
+.page-body li{margin-bottom:7px}
+.info-row{display:grid;grid-template-columns:42px 1fr;gap:13px;align-items:start;margin:15px 0}
+.info-icon{width:38px;height:38px;border:1px solid rgba(241,172,96,.65);border-radius:50%;display:grid;place-items:center;color:#ffc477;font-size:17px;background:rgba(232,128,54,.1)}
+.info-row p{margin:0}
+.menu-toggle{display:none}
+.drawer-backdrop{display:none}
+.pantheon-modal-wrap{position:fixed;inset:0;z-index:50;display:none;align-items:center;justify-content:center;padding:18px;background:rgba(15,9,23,.84);backdrop-filter:blur(7px)}
+.pantheon-modal-wrap.open{display:flex}
+.pantheon-modal{width:min(1000px,96vw);max-height:90vh;overflow:auto;background:linear-gradient(145deg,#4b2944,#25182d);border:1px solid #d99a55;border-radius:10px;box-shadow:0 25px 70px rgba(0,0,0,.65);color:#f8e7d4}
+.modal-head{position:sticky;top:0;z-index:2;display:flex;align-items:center;justify-content:space-between;padding:17px 22px;background:linear-gradient(90deg,#61334c,#37233d);border-bottom:1px solid rgba(238,174,103,.4)}
+.modal-head h2{font:700 19px Cinzel,Georgia,serif;color:#ffd18a;margin:0;letter-spacing:.1em}
+.close-modal{border:1px solid #c18a58;background:transparent;color:#ffe0b5;width:34px;height:34px;border-radius:50%;font-size:20px;cursor:pointer}
+.filters{display:flex;flex-wrap:wrap;gap:8px;padding:18px 20px}
+.filter{padding:8px 13px;border-radius:22px;border:1px solid rgba(236,170,99,.55);background:rgba(255,255,255,.035);color:#f1d9c1;font-size:10px;font-weight:700;text-transform:uppercase;cursor:pointer}
+.filter.active,.filter:hover{background:#a95231;border-color:#ffc578}
+.god-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:11px;padding:0 20px 22px}
+.god-card{min-height:106px;padding:13px;text-align:left;background:linear-gradient(145deg,#61374d,#39233c);border:1px solid rgba(230,165,101,.45);border-top:2px solid #df934b;color:#f8e7d4;cursor:pointer;transition:.18s}
+.god-card:hover{transform:translateY(-2px);background:linear-gradient(145deg,#79404e,#4c2b45)}
+.god-card small{display:block;color:#e8a45f;font-size:9px;letter-spacing:.1em;text-transform:uppercase;margin-bottom:9px}
+.god-card strong{display:block;font:600 14px Cinzel,Georgia,serif;color:#ffe3b5;margin-bottom:5px}
+.god-card span{font-size:10px;line-height:1.5;color:#e5cdbb}
+@media(max-width:950px){
+ .site-header{min-height:125px;padding-left:150px;padding-right:150px}
+ .layout{grid-template-columns:220px minmax(0,1fr);gap:20px}
+ .tree-area{padding-left:4px;padding-right:4px}
+ .tree-link{width:98%;font-size:9px}
+ .content-panel{padding:28px 25px;min-height:580px}
+ .page-body{font-size:12px}
+}
+@media(max-width:680px){
+ .scene{background-attachment:scroll;background-position:62% center}
+ .site-header{min-height:115px;width:100%;padding:30px 70px 15px 14px;justify-content:center}
+ .brand h1{font-size:clamp(20px,6vw,28px);letter-spacing:.035em}
+ .brand:after{margin-top:8px}
+ .pantheon-access{right:13px;top:24px;width:45px;height:45px}
+ .pantheon-access .symbol{font-size:20px}
+ .pantheon-access .hint{right:-3px;top:52px}
+ .layout{width:100%;display:block;padding:0 12px 28px}
+ .tree-area{display:none}
+ .menu-toggle{display:flex;align-items:center;gap:9px;margin:0 auto 12px;padding:10px 15px;border:1px solid #e5a35b;border-radius:5px;color:#ffe2b6;background:linear-gradient(110deg,#522b42,#7a3d32);font-size:10px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;box-shadow:0 5px 16px rgba(0,0,0,.3)}
+ .content-panel{min-height:65vh;padding:27px 20px;border-radius:8px}
+ .page-title{font-size:21px}
+ .page-body{font-size:12px;line-height:1.85}
+ .drawer-backdrop{display:block;position:fixed;inset:0;z-index:39;background:rgba(12,7,18,.75);opacity:0;visibility:hidden;transition:.25s}
+ .drawer-backdrop.open{opacity:1;visibility:visible}
+ .tree-area.mobile-open{display:flex;position:fixed;z-index:40;left:0;top:0;bottom:0;width:min(300px,84vw);min-height:100vh;padding:25px 14px 20px;background:linear-gradient(180deg,#30203b,#1c1728);box-shadow:12px 0 40px rgba(0,0,0,.58);overflow:auto}
+ .tree-area.mobile-open .tree-marker{display:none}
+ .tree-area.mobile-open .tree-links{opacity:1;visibility:visible;transform:none;margin-top:10px}
+ .tree-area.mobile-open .tree-label{margin-top:18px}
+ .tree-area.mobile-open .tree-link{width:96%;min-height:43px}
+ .god-grid{grid-template-columns:repeat(2,minmax(0,1fr));padding:0 12px 17px;gap:8px}
+ .filters{padding:13px 12px}
+ .god-card{min-height:100px;padding:10px}
+ .god-card strong{font-size:12px}
+}
+@media(max-width:380px){.page-title{font-size:18px}.content-panel{padding:23px 16px}.god-grid{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="scene">
+<header class="site-header">
+ <div class="brand"><h1>Arquivos dos Semideuses</h1></div>
+ <button class="pantheon-access" id="openPantheon" aria-label="Abrir Panteão">
+  <span class="symbol">Ω</span><span class="hint">Panteão</span>
+ </button>
+</header>
+
+<main class="layout">
+ <nav class="tree-area" id="treeArea" aria-label="Menu principal">
+  <div class="tree-trunk"></div><div class="tree-canopy"></div>
+  <button class="tree-marker" id="treeMarker" aria-label="Abrir navegação" aria-expanded="false">✥<span class="hint">Navegação</span></button>
+  <div class="tree-label">Trilha do Acampamento</div>
+  <div class="tree-links" id="treeLinks">
+   <button class="tree-link active" data-page="inicio">Início</button>
+   <button class="tree-link" data-page="guias">Guias</button>
+   <button class="tree-link" data-page="sistemas">Sistemas</button>
+   <button class="tree-link" data-page="ambientacao">Ambientação</button>
+   <button class="tree-link" data-page="bestiario">Bestiário</button>
+   <button class="tree-link" data-page="arsenal">Arsenal</button>
+   <button class="tree-link" data-page="habilidades">Habilidades</button>
+   <button class="tree-link" data-page="outros">Outros registros</button>
+  </div>
+ </nav>
+ <div class="drawer-backdrop" id="drawerBackdrop"></div>
+ <section class="content-column">
+  <button class="menu-toggle" id="menuToggle">☰ Abrir navegação</button>
+  <article class="content-panel" id="contentPanel" aria-live="polite">
+   <h2 class="page-title">Bem-vindo ao Acampamento</h2>
+   <p class="page-subtitle">Há lugares que os mortais não conseguem encontrar. O Acampamento Meio-Sangue é um deles.</p>
+   <div class="ornament"><span>✦</span></div>
+   <div class="page-body">
+    <p>Se você conseguiu cruzar a linha de pinheiros na Colina Meio-Sangue e enxergar as plantações de morango além da névoa, significa que o sangue dos antigos deuses corre em suas veias. Seja bem-vindo ao Acampamento, o único refúgio seguro para os filhos do Olimpo no mundo moderno.</p>
+    <p>O Arquivos dos Semideuses é um RPG de vivência imersiva cuja plataforma é o Iron Hotel. Aqui não existem heróis pré-definidos: o rumo do acampamento, as alianças, as rivalidades e os futuros vilões serão moldados diretamente pelas escolhas do seu personagem.</p>
+    <div class="ornament"><span>✦</span></div>
+    <h2>Como funciona?</h2>
+    <div class="info-row"><div class="info-icon">▤</div><p><strong>A História é Sua:</strong> O jogo funciona no formato sandbox. Suas atitudes durante o cotidiano nos chalés ou em missões fora do perímetro criam consequências reais, podendo gerar novos aliados ou ameaças divinas para todo o acampamento.</p></div>
+    <div class="info-row"><div class="info-icon">▦</div><p><strong>Missões e Sessões Agendadas:</strong> As missões acontecem por sessões, com ritmo focado na interpretação, investigação e sobrevivência.</p></div>
+    <div class="info-row"><div class="info-icon">♙</div><p><strong>Conselheiros de Chalé:</strong> Os líderes de cada chalé atuam como tutores e narradores secundários, organizando treinos na arena, patrulhas nos bosques e atividades diárias.</p></div>
+   </div>
+  </article>
+ </section>
+</main>
+</div>
+
+<div class="pantheon-modal-wrap" id="pantheonModal" role="dialog" aria-modal="true" aria-labelledby="pantheonTitle">
+ <section class="pantheon-modal">
+  <header class="modal-head"><h2 id="pantheonTitle">Panteão & Seres</h2><button class="close-modal" id="closePantheon" aria-label="Fechar">×</button></header>
+  <div class="filters" id="filters">
+   <button class="filter active" data-filter="all">Todas</button><button class="filter" data-filter="big">Três Grandes</button><button class="filter" data-filter="olympian">Olímpicos</button><button class="filter" data-filter="minor">Deuses menores</button><button class="filter" data-filter="beings">Seres & entidades</button>
+  </div>
+  <div class="god-grid" id="godGrid"></div>
+ </section>
+</div>
+<script>
+const pages={
+ inicio:{title:"Bem-vindo ao Acampamento",subtitle:"Há lugares que os mortais não conseguem encontrar. O Acampamento Meio-Sangue é um deles.",body:`<p>Se você conseguiu cruzar a linha de pinheiros na Colina Meio-Sangue e enxergar as plantações de morango além da névoa, significa que o sangue dos antigos deuses corre em suas veias. Seja bem-vindo ao Acampamento, o único refúgio seguro para os filhos do Olimpo no mundo moderno.</p><p>O Arquivos dos Semideuses é um RPG de vivência imersiva cuja plataforma é o Iron Hotel. Aqui não existem heróis pré-definidos: o rumo do acampamento, as alianças, as rivalidades e os futuros vilões serão moldados diretamente pelas escolhas do seu personagem.</p><div class="ornament"><span>✦</span></div><h2>Como funciona?</h2><div class="info-row"><div class="info-icon">▤</div><p><strong>A História é Sua:</strong> O jogo funciona no formato sandbox. Suas atitudes durante o cotidiano nos chalés ou em missões fora do perímetro criam consequências reais.</p></div><div class="info-row"><div class="info-icon">▦</div><p><strong>Missões e Sessões Agendadas:</strong> As missões acontecem por sessões, com ritmo focado na interpretação, investigação e sobrevivência.</p></div><div class="info-row"><div class="info-icon">♙</div><p><strong>Conselheiros de Chalé:</strong> Os líderes de cada chalé atuam como tutores e narradores secundários, organizando treinos na arena, patrulhas nos bosques e atividades diárias.</p></div>`},
+ guias:{title:"Guias",subtitle:"Orientações para começar sua jornada.",body:`<p>Esta seção reúne as orientações necessárias para conhecer o RPG e começar a participar.</p><h2>Primeiros passos</h2><ul><li>Conheça a ambientação e o contexto histórico.</li><li>Leia as regras de convivência e participação.</li><li>Consulte as orientações para criação de personagem.</li><li>Confira as vagas disponíveis antes de enviar sua ficha.</li></ul>`},
+ sistemas:{title:"Sistemas",subtitle:"Regras, progressão e funcionamento do RPG.",body:`<p>Consulte aqui os sistemas que organizam a experiência dos personagens e as atividades do acampamento.</p><h2>Progressão</h2><p>Os personagens acumulam experiência por meio de sessões, missões e outras atividades reconhecidas pela organização. Os pontos permitem desbloquear habilidades e aprimorar as já adquiridas.</p><h2>Missões e campanhas</h2><p>Missões são expedições para grupos menores. Campanhas são arcos narrativos maiores, que surgem das ações e consequências dos jogadores.</p>`},
+ ambientacao:{title:"Ambientação",subtitle:"A história, os lugares e o cotidiano do Acampamento Meio-Sangue.",body:`<h2>As Cinzas da Colina</h2><p>No início dos anos 2000, o mundo esteve à beira do colapso quando Cronos liderou uma grande guerra contra o Olimpo na tentativa de reerguer a Titanomaquia. O Acampamento Meio-Sangue liderou as forças divinas e, embora os semideuses tenham saído vitoriosos, o preço pago foi devastador.</p><h2>O Peso da Calmaria</h2><p>Em 2027, passados pouco mais de vinte anos desde a Guerra dos Titãs, o acampamento vive um longo período de paz e prosperidade. O cotidiano gira em torno de treinos, rivalidades entre chalés e perigos pontuais do mundo moderno.</p>`},
+ bestiario:{title:"Bestiário",subtitle:"Criaturas, monstros e ameaças do mundo mitológico.",body:`<p>Um catálogo de criaturas mitológicas, seus hábitos, características e formas de interação com os semideuses.</p><h2>Registros de criaturas</h2><p>Organize as criaturas por categoria, habitat, nível de ameaça e informações relevantes para as sessões.</p>`},
+ arsenal:{title:"Arsenal",subtitle:"Armas, equipamentos e artefatos.",body:`<p>Consulte os equipamentos disponíveis aos campistas, suas propriedades e as regras para utilização durante treinos e missões.</p><h2>Equipamentos</h2><p>O arsenal poderá reunir armas tradicionais, itens especiais, armaduras e artefatos ligados à mitologia grega.</p>`},
+ habilidades:{title:"Habilidades",subtitle:"Dons, aptidões e poderes dos semideuses.",body:`<p>Esta seção apresenta as habilidades disponíveis aos personagens, seus requisitos e os critérios para evolução.</p>`},
+ outros:{title:"Outros registros",subtitle:"Documentos complementares do Acampamento Meio-Sangue.",body:`<p>Espaço para cronologias, organizações, locais especiais, documentos internos e materiais complementares do RPG.</p>`}
+};
+const gods=[
+ ["Zeus","Chalé 01","Senhor dos Céus e Tempestades","big"],["Poseidon","Chalé 03","Senhor dos Mares e Terremotos","big"],["Hades","Chalé 13","Soberano do Submundo e dos Mortos","big"],
+ ["Deméter","Chalé 04","Deusa das Colheitas e Estações","olympian"],["Ares","Chalé 05","Deus da Guerra e Violência","olympian"],["Atena","Chalé 06","Deusa da Sabedoria e Estratégia","olympian"],["Apolo","Chalé 07","Deus do Sol, Música e Profecia","olympian"],["Ártemis","Chalé 08","Deusa da Caça e da Lua","olympian"],["Hefesto","Chalé 09","Deus das Forjas e do Fogo","olympian"],["Afrodite","Chalé 10","Deusa do Amor e da Beleza","olympian"],["Hermes","Chalé 11","Deus dos Viajantes e Ladrões","olympian"],["Dionísio","Chalé 12","Deus do Vinho e da Loucura","olympian"],
+ ["Íris","Chalé 14","Deusa do Arco-Íris e Mensageira","minor"],["Hipnos","Chalé 15","Personificação do Sono","minor"],["Nêmesis","Chalé 16","Deusa da Vingança e Equilíbrio","minor"],["Nike","Chalé 17","Deusa da Vitória","minor"],["Hebe","Chalé 18","Deusa da Juventude","minor"],["Tique","Chalé 19","Deusa da Fortuna","minor"],["Hécate","Chalé 20","Deusa da Magia","minor"],
+ ["Sátiros","Seres naturais","Protetores e guias da natureza","beings"],["Ninfas","Seres naturais","Espíritos ligados à natureza","beings"],["Caçadoras de Ártemis","Ordem","Seguidoras imortais de Ártemis","beings"]
+];
+const content=document.getElementById("contentPanel");
+function setPage(key){
+ const p=pages[key];if(!p)return;
+ content.innerHTML=`<h2 class="page-title">${p.title}</h2><p class="page-subtitle">${p.subtitle}</p><div class="ornament"><span>✦</span></div><div class="page-body">${p.body}</div>`;
+ document.querySelectorAll(".tree-link").forEach(b=>b.classList.toggle("active",b.dataset.page===key));
+ closeMobileMenu();
+ window.scrollTo({top:0,behavior:"smooth"});
+}
+document.getElementById("treeLinks").addEventListener("click",e=>{const b=e.target.closest("[data-page]");if(b)setPage(b.dataset.page)});
+const nav=document.getElementById("treeArea"),backdrop=document.getElementById("drawerBackdrop"),marker=document.getElementById("treeMarker");
+function openTreeMenu(){nav.classList.add("open");marker.setAttribute("aria-expanded","true")}
+function closeTreeMenu(){nav.classList.remove("open");marker.setAttribute("aria-expanded","false")}
+marker.addEventListener("click",()=>nav.classList.contains("open")?closeTreeMenu():openTreeMenu());
+nav.addEventListener("mouseenter",openTreeMenu);
+nav.addEventListener("mouseleave",()=>{if(!nav.contains(document.activeElement))closeTreeMenu()});
+function openMobileMenu(){nav.classList.add("mobile-open");backdrop.classList.add("open")}
+function closeMobileMenu(){nav.classList.remove("mobile-open");backdrop.classList.remove("open");closeTreeMenu()}
+document.getElementById("menuToggle").addEventListener("click",openMobileMenu);
+backdrop.addEventListener("click",closeMobileMenu);
+
+const modal=document.getElementById("pantheonModal"),grid=document.getElementById("godGrid");
+function renderGods(filter="all"){
+ grid.innerHTML="";
+ gods.filter(g=>filter==="all"||g[3]===filter).forEach(g=>{
+  const card=document.createElement("button");card.className="god-card";
+  card.innerHTML=`<small>${g[1]}</small><strong>${g[0]}</strong><span>${g[2]}</span>`;
+  card.addEventListener("click",()=>{card.innerHTML=`<small>${g[1]}</small><strong>${g[0]}</strong><span>${g[2]}<br><br>Adicione aqui a descrição completa, os domínios e as informações do chalé.</span>`});
+  grid.appendChild(card);
+ });
+}
+function openPantheon(){modal.classList.add("open");renderGods("all")}
+function closePantheon(){modal.classList.remove("open")}
+document.getElementById("openPantheon").addEventListener("click",openPantheon);
+document.getElementById("closePantheon").addEventListener("click",closePantheon);
+modal.addEventListener("click",e=>{if(e.target===modal)closePantheon()});
+document.getElementById("filters").addEventListener("click",e=>{
+ const b=e.target.closest("[data-filter]");if(!b)return;
+ document.querySelectorAll(".filter").forEach(x=>x.classList.toggle("active",x===b));
+ renderGods(b.dataset.filter);
+});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"){closePantheon();closeMobileMenu()}});
+renderGods();
+</script>
+</body>
+</html>
