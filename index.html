@@ -213,13 +213,52 @@ body:before{content:"";position:fixed;inset:0;z-index:-1;background:linear-gradi
 @media(max-width:650px){.chronicle-text{font-size:13px;line-height:1.8}.chronicle-text p{text-align:left}.chronicle-art img{aspect-ratio:4/3}.chronicle-heading{gap:10px}.chapter-mark{width:30px;height:30px;flex-basis:30px}}
 
 
-/* Títulos simplificados e centralizados na Ambientação */
-.ambient-title{width:100%;margin:4px 0 30px!important;text-align:center;font-family:Cinzel,Georgia,serif;font-size:clamp(27px,3.2vw,36px);letter-spacing:1.2px}
+/* Hierarquia tipográfica da página de Ambientação */
+.ambient-title{
+  width:auto;
+  margin:8px 0 28px!important;
+  text-align:left;
+  font:600 clamp(30px,3.4vw,38px) Cinzel,Georgia,serif;
+  letter-spacing:.3px;
+}
 .ambient-intro{display:none!important}
-.chronicle-heading{display:flex;justify-content:center;align-items:center;margin:0 0 18px;text-align:center}
-.chronicle-heading h3{width:100%;margin:0;text-align:center;color:#49334f;font:600 clamp(23px,3vw,30px) Cinzel,Georgia,serif;line-height:1.3}
+.chronicle-heading{
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  margin:0 0 17px;
+  padding:0;
+  text-align:center;
+  background:none!important;
+  border:0!important;
+  box-shadow:none!important;
+}
+.chronicle-heading h3{
+  width:100%;
+  margin:0;
+  padding:0 0 12px;
+  text-align:center;
+  color:#49334f;
+  font:600 clamp(21px,2.6vw,26px) Cinzel,Georgia,serif;
+  line-height:1.3;
+  background:none!important;
+  border:0!important;
+  box-shadow:none!important;
+  position:relative;
+}
+.chronicle-heading h3:after{
+  content:"";
+  display:block;
+  width:min(130px,28%);
+  height:1px;
+  margin:11px auto 0;
+  background:#c6a17d;
+}
 .chapter-mark,.chapter-rule{display:none!important}
-
+@media(max-width:650px){
+  .ambient-title{font-size:29px}
+  .chronicle-heading h3{font-size:22px}
+}
 </style>
 </head>
 <body><div class="sky"><div class="sun-disc"></div><div class="distant-ridge"></div><div class="pine-line"></div></div><div class="site">
@@ -250,6 +289,7 @@ body:before{content:"";position:fixed;inset:0;z-index:-1;background:linear-gradi
  <section class="page" id="page-guias"><div class="kicker">Orientação</div><h2>Guias</h2><p class="lead">Materiais de orientação para os jogadores, com futuros atalhos para criação de personagem, combate e interpretação.</p></section>
  <section class="page" id="page-sistemas"><div class="kicker">Regras do jogo</div><h2>Sistemas</h2><p class="lead">Mecânicas que organizam a progressão e as capacidades dos personagens, incluindo os sistemas de Kleos e de Atributos.</p></section>
  <section class="page ambient-page" id="page-ambientacao">
+  <div class="kicker">Crônicas do Acampamento Meio-Sangue</div>
   <h2 class="ambient-title">Ambientação</h2>
 
   <article class="chronicle">
