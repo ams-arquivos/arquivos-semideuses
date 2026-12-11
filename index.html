@@ -350,6 +350,54 @@ body:before{content:"";position:fixed;inset:0;z-index:-1;background:linear-gradi
   .system-card-title{font-size:18px}
 }
 
+
+/* Conteúdo dos sistemas */
+.system-detail-page .lead{max-width:900px}
+.rules-copy{max-width:920px;margin:20px auto 0;color:#57494b;font:14px/1.85 Inter,Arial,sans-serif}
+.rules-copy p{margin:0 0 14px}
+.system-example{max-width:920px;margin:24px auto;padding:19px 22px;border-left:3px solid #b77b59;border-radius:0 9px 9px 0;background:rgba(232,211,187,.48);color:#55464a;font:13px/1.8 Inter,Arial,sans-serif}
+.example-label{display:block;margin-bottom:7px;color:#98634f;font:700 10px Inter,Arial,sans-serif;letter-spacing:1.1px;text-transform:uppercase}
+.system-subheading{margin:39px 0 16px;text-align:center}
+.system-subheading h3{margin:0;color:#49334f;font:600 21px/1.35 Cinzel,Georgia,serif}
+.system-subheading p{max-width:720px;margin:8px auto 0;color:#76676a;font:12px/1.7 Inter,Arial,sans-serif}
+.table-wrap{width:100%;margin:18px 0 28px;overflow-x:auto;border:1px solid #d5b99b;border-radius:9px;background:rgba(255,250,240,.82);box-shadow:0 5px 17px rgba(75,48,54,.06)}
+.rules-table{width:100%;border-collapse:collapse;color:#51464a;font:12px/1.6 Inter,Arial,sans-serif}
+.rules-table th,.rules-table td{padding:12px 13px;border-right:1px solid #dfcbb5;border-bottom:1px solid #dfcbb5;text-align:left;vertical-align:top}
+.rules-table thead th{background:#ead8c3;color:#59404a;font-weight:700;text-align:center}
+.rules-table tbody tr:last-child th,.rules-table tbody tr:last-child td{border-bottom:0}
+.rules-table tr th:last-child,.rules-table tr td:last-child{border-right:0}
+.kleos-table{min-width:760px}
+.kleos-table tbody td:first-child{white-space:nowrap;font-weight:700;color:#805a4e}
+.kleos-table tbody td:nth-child(2){min-width:125px;font-weight:600;color:#62464e}
+.cost-table{min-width:590px}
+.cost-table tbody th{min-width:150px;background:rgba(234,216,195,.45);font-weight:600}
+.cost-table tbody td{text-align:center;font-variant-numeric:tabular-nums}
+.attribute-legend{display:flex;align-items:center;gap:15px;margin:26px 0 17px;padding:13px 16px;border-top:1px solid #d8b995;border-bottom:1px solid #d8b995;color:#756267}
+.attribute-legend span{color:#a16d55;font:600 13px Cinzel,Georgia,serif;letter-spacing:1px}
+.attribute-legend p{margin:0;font:12px/1.6 Inter,Arial,sans-serif}
+.attribute-block{margin:18px 0 22px;padding:22px 23px 18px;border:1px solid #dec6aa;border-radius:11px;background:rgba(255,250,240,.72);box-shadow:0 4px 15px rgba(75,48,54,.045)}
+.attribute-block>header{display:flex;align-items:flex-start;gap:15px;padding-bottom:15px;border-bottom:1px solid #e3d1bd}
+.attribute-index{display:grid;place-items:center;flex:0 0 39px;height:39px;border:1px solid #cda77f;border-radius:50%;color:#9c6c54;font:600 12px Cinzel,Georgia,serif}
+.attribute-block h3{margin:0 0 5px;color:#49334f;font:600 19px/1.35 Cinzel,Georgia,serif}
+.attribute-block header p{margin:0;color:#75666a;font:12px/1.65 Inter,Arial,sans-serif}
+.attribute-levels{display:grid;grid-template-columns:1fr;gap:0;margin:0;padding:0;list-style:none;counter-reset:level}
+.attribute-levels li{display:grid;grid-template-columns:83px minmax(0,1fr);gap:12px;align-items:start;padding:12px 0;border-bottom:1px solid rgba(216,195,171,.62)}
+.attribute-levels li:last-child{border-bottom:0;padding-bottom:2px}
+.level-tag{display:inline-block;padding:5px 7px;border-radius:5px;background:#efe1d0;color:#895e4d;font:700 10px Inter,Arial,sans-serif;text-align:center;white-space:nowrap}
+.attribute-levels p{margin:0;color:#574b4d;font:12px/1.75 Inter,Arial,sans-serif}
+.strength-note{margin-top:28px}
+@media(max-width:650px){
+ .rules-copy{font-size:13px}
+ .system-example{padding:15px 16px}
+ .system-subheading{margin-top:31px}
+ .system-subheading h3{font-size:18px}
+ .attribute-block{padding:17px 15px 14px}
+ .attribute-block h3{font-size:17px}
+ .attribute-levels li{grid-template-columns:74px minmax(0,1fr);gap:9px;padding:11px 0}
+ .attribute-levels p{font-size:11.5px}
+ .level-tag{font-size:9px}
+}
+
 </style>
 </head>
 <body><div class="sky"><div class="sun-disc"></div><div class="distant-ridge"></div><div class="pine-line"></div></div><div class="site">
@@ -404,16 +452,49 @@ body:before{content:"";position:fixed;inset:0;z-index:-1;background:linear-gradi
   <button class="system-back" type="button" data-page="sistemas">← Voltar para Sistemas</button>
   <div class="kicker">Regras do jogo</div>
   <h2>Sistema de Kleos</h2>
-  <p class="lead">Esta página reunirá as regras de fama, reconhecimento e progressão dos semideuses.</p>
-  <div class="system-placeholder">O conteúdo detalhado do Sistema de Kleos será acrescentado aqui.</div>
+  <p class="lead">No Acampamento Meio-Sangue, o poder de um herói não é medido apenas por treino físico, mas pela glória conquistada em suas jornadas. O progresso do seu personagem é regido pelo Kleos — a fama e o reconhecimento mitológico acumulados através de treinos na arena, registros nos diários de bordo e sucesso em missões.</p>
+
+  <div class="rules-copy">
+    <p>O Kleos funciona de duas maneiras, a primeira como a moeda de desenvolvimento do semideus, utilizada para aprimorar seus atributos corporais e dominar novas capacidades divinas, que estará disposto na ficha do semideus como <strong>Kleos Disponível</strong>.</p>
+    <p>Enquanto o <strong>Kleos Total</strong> representa a soma de toda a glória e reputação acumuladas pelo seu semideus ao longo de sua trajetória. Este valor nunca diminui ou é gasto, sendo a métrica oficial que determina a intensidade da sua Glória, seu título na tabela de status e sua visibilidade perante monstros e outros campistas.</p>
+    <p>Para adquirir ou evoluir atributos e habilidades, o personagem utiliza o seu Kleos Disponível, enquanto seu status semidivino evolui de acordo com o Kleos Total.</p>
+  </div>
+  <aside class="system-example"><span class="example-label">Exemplo prático</span>Se o seu semideus conquistou 130 de Kleos Total e gastou todos os 130 pontos em melhorias, a ficha marcará <strong>0 / 130</strong> (sua aura permanece valendo 130 de Kleos). Caso ele participe de uma atividade e receba +20 de Kleos, o registro passará para <strong>20 / 150</strong>, indicando 20 pontos livres para gastar de um total acumulado de 150.</aside>
+
+  <div class="system-subheading"><h3>Faixas de Kleos e reconhecimento</h3><p>O Kleos Total determina o status, a presença e o grau de atratividade do semideus perante monstros.</p></div>
+  <div class="table-wrap"><table class="rules-table kleos-table"><thead><tr><th>Faixa</th><th>Status</th><th>Presença</th><th>Atratividade a Monstros</th></tr></thead><tbody>
+    <tr><td>0 a 120</td><td>Novato</td><td>Aura sutil e imperceptível. A Névoa o confunde facilmente com um mortal comum.</td><td>Quase nula. Passa despercebido em ambientes urbanos; monstros só o atacam se houver contato direto.</td></tr>
+    <tr><td>121 a 250</td><td>Campista em Treinamento</td><td>Começa a se destacar no próprio chalé. É reconhecido na rotina básica de treinos.</td><td>Muito Baixa. Atraente apenas para criaturas menores (ex: harpias jovens) a curtas distâncias.</td></tr>
+    <tr><td>251 a 450</td><td>Campista Promissor</td><td>Boa reputação e presença firme entre os campistas. Começa a ser chamado para tarefas de confiança.</td><td>Baixa / Local. Monstros menores e grupos pequenos sentem sua essência divina se estiverem na mesma região.</td></tr>
+    <tr><td>451 a 700</td><td>Veterano do Acampamento</td><td>Respeitado por todos os chalés. Sua opinião possui peso nas discussões da Casa Grande e em patrulhas.</td><td>Moderada. O cheiro divino é nítido. Andar sem proteção fora do acampamento atrai atenção involuntária.</td></tr>
+    <tr><td>701 a 950</td><td>Veterano Consagrado</td><td>Liderança consolidada no vale. Sua presença física impõe postura de respeito e autoridade imediata.</td><td>Alta. Atrai criaturas de porte médio e bandos com facilidade. Criaturas fracas hesitam antes de atacar.</td></tr>
+    <tr><td>951 a 1200</td><td>Campista Lendário</td><td>Aura imponente e grande renome. Visto como inspiração pelos novatos; mortais sentem uma tensão instintiva ao seu redor.</td><td>Muito Alta. Atrai monstros de grande porte e ameaças perigosas que caçam ativamente por sua essência. Monstros mais fracos evitam-no a todo custo.</td></tr>
+    <tr><td>1200+</td><td>Herói Mitológico</td><td>Aura avassaladora e status histórico. Sua presença em cena impõe uma autoridade natural incomparável no campo de batalha.</td><td>Extrema. Funciona como um sinalizador para criaturas poderosas, monstros lendários e até mesmo deuses, que o enxergam como o alvo principal a ser eliminado.</td></tr>
+  </tbody></table></div>
+
+  <div class="system-subheading"><h3>Aquisição de Kleos</h3></div>
+  <div class="rules-copy">
+    <p>O Kleos é adquirido através da participação no RPG, mas principalmente, conquistando grandes feitos, como participando de missões, derrotando monstros — quanto mais poderoso for o monstro, mais Kleos ele dará —, chamando a atenção de deuses e afins.</p>
+    <p>Contudo, para aqueles que queiram adquirir algumas habilidades ou atributos inicialmente, será possível adquirir uma quantidade limitada de Kleos semanalmente no RPG através de um valor simbólico em reais. 10 Kleos terá o custo de 10 reais, mas cada personagem terá um teto de compra de 50 Kleos por semana.</p>
+  </div>
+  <div class="system-subheading"><h3>Tabela de Custos</h3><p>Valores de Kleos Disponível necessários para adquirir cada nível em sua respectiva categoria.</p></div>
+  <div class="table-wrap"><table class="rules-table cost-table"><thead><tr><th>Categoria</th><th>Nível 1</th><th>Nível 2</th><th>Nível 3</th><th>Nível 4</th><th>Nível 5</th></tr></thead><tbody>
+    <tr><th>Atributos</th><td>0</td><td>30</td><td>50</td><td>70</td><td>100</td></tr>
+    <tr><th>Habilidades Gerais</th><td>20</td><td>30</td><td>50</td><td>X</td><td>X</td></tr>
+    <tr><th>Habilidades Inatas</th><td>0</td><td>20</td><td>30</td><td>50</td><td>70</td></tr>
+    <tr><th>Habilidades Raras</th><td>80</td><td>50</td><td>80</td><td>120</td><td>180</td></tr>
+  </tbody></table></div>
 </section>
 
 <section class="page system-detail-page" id="page-atributos">
   <button class="system-back" type="button" data-page="sistemas">← Voltar para Sistemas</button>
   <div class="kicker">Regras do jogo</div>
   <h2>Sistema de Atributos</h2>
-  <p class="lead">Esta página reunirá as regras e descrições dos atributos físicos, mentais e divinos dos personagens.</p>
-  <div class="system-placeholder">O conteúdo detalhado do Sistema de Atributos será acrescentado aqui.</div>
+  <p class="lead">Divididos entre atributos físicos e psicológicos, são as características comuns dos semideuses, mas que podem ultrapassar níveis humanos a partir de treinamento, por conta da parcela de sangue divino.</p>
+  <div class="rules-copy"><p>Estão divididos em Força, Velocidade, Agilidade, Resistência, Inteligência, Percepção e Poder, de modo que todos os semideuses iniciam no Nível 1 dos atributos (o piso biológico de um filho dos deuses, naturalmente superior a um mortal comum). O aprimoramento dos atributos se dá através do gasto de <strong>Kleos Disponível</strong>.</p></div>
+  <div class="attribute-legend"><span>01–07</span><p>Sete atributos, cada um dividido em cinco níveis de desenvolvimento.</p></div>
+  <article class="attribute-block"><header><span class="attribute-index">01</span><div><h3>Força (FOR)</h3><p>Mede a capacidade física bruta em combates corpo a corpo, impacto e manipulação de carga.</p></div></header><ol class="attribute-levels"><li><span class="level-tag">Nível 1</span><p>Força ligeiramente superior à de um mortal comum. Empurra e ergue objetos do cotidiano com facilidade e consegue sustentar arma simples de uma mão (espada curta, adaga, machadinha) sem escudo, ou arcos leves.</p></li><li><span class="level-tag">Nível 2</span><p>Consegue quebrar defesas de madeira ou couro com golpes diretos e derrubar oponentes de porte humano em investidas. Sustenta Espada longa ou lança acompanhada de escudo.</p></li><li><span class="level-tag">Nível 3</span><p>Capacidade de empurrar oponentes pesados, partir escudos comuns e manusear armas de duas mãos (machados grandes, montantes, martelos de guerra) ou combos de lança longa com escudo pesado, além do uso de itens de armadura leves, como malhas de couro e afins.</p></li><li><span class="level-tag">Nível 4</span><p>Suporta o impacto direto de garras ou armas de monstros de médio porte e consegue erguer estruturas pesadas (como portões ou rochas) para abrir caminho. Sustenta armas pesadas de duas mãos combinadas com armadura de placas completa de metal ou escudos de torre.</p></li><li><span class="level-tag">Nível 5</span><p>Capaz de trincar defesas rígidas de metal com golpes diretos e arremessar criaturas pesadas ou oponentes a alguns quadrados de distância. Suporta o uso de armas pesadas e escudo, além de armaduras completas.</p></li></ol></article><article class="attribute-block"><header><span class="attribute-index">02</span><div><h3>Velocidade (VEL)</h3><p>Mede a capacidade de deslocamento por turno na matriz de quadrados do Habbo.</p></div></header><ol class="attribute-levels"><li><span class="level-tag">Nível 1</span><p>Move até 3 quadrados por turno.</p></li><li><span class="level-tag">Nível 2</span><p>Move até 4 quadrados por turno.</p></li><li><span class="level-tag">Nível 3</span><p>Move até 5 quadrados por turno.</p></li><li><span class="level-tag">Nível 4</span><p>Move até 6 quadrados por turno.</p></li><li><span class="level-tag">Nível 5</span><p>Move até 7 quadrados por turno.</p></li></ol></article><article class="attribute-block"><header><span class="attribute-index">03</span><div><h3>Agilidade (AGI)</h3><p>Mede os reflexos corporais e esquivas.</p></div></header><ol class="attribute-levels"><li><span class="level-tag">Nível 1</span><p>Permite 1 esquiva a cada 3 turnos.</p></li><li><span class="level-tag">Nível 2</span><p>Permite 1 esquiva a cada 2 turnos.</p></li><li><span class="level-tag">Nível 3</span><p>Permite 2 turnos de esquiva a cada 2 turnos.</p></li><li><span class="level-tag">Nível 4</span><p>Permite 2 turnos de esquiva a cada 1 turno ou 2 esquivas em um mesmo turno com 2 turnos de cooldown.</p></li><li><span class="level-tag">Nível 5</span><p>Permite 1 esquiva por turno (todas as rodadas do combate), desde que a esquiva seja possível.</p></li></ol></article><article class="attribute-block"><header><span class="attribute-index">04</span><div><h3>Resistência (RES)</h3><p>Mede o fôlego, a tolerância a ferimentos, dor, venenos e a capacidade de continuar lutando.</p></div></header><ol class="attribute-levels"><li><span class="level-tag">Nível 1</span><p>Suporta cortes superficiais e pancadas leves sem perder a concentração no combate.</p></li><li><span class="level-tag">Nível 2</span><p>Suporta ferimentos moderados e ignorando a dor de arranhões; resiste melhor a venenos e sangramentos fracos.</p></li><li><span class="level-tag">Nível 3</span><p>Suporta impactos diretos e concussões de porte médio sem cair; continua lutando mesmo com sangramentos ativos.</p></li><li><span class="level-tag">Nível 4</span><p>Elevada tolerância a venenos de monstros mais fracos e ferimentos graves; consegue absorver parte do dano de golpes físicos severos.</p></li><li><span class="level-tag">Nível 5</span><p>Capacidade extrema de sustentação de vida; consegue permanecer de pé e agir por mais tempo mesmo à beira da exaustão ou após acertos críticos.</p></li></ol></article><article class="attribute-block"><header><span class="attribute-index">05</span><div><h3>Inteligência (INT)</h3><p>Mede a capacidade tática, decifração de mistérios, leitura de arcanos e identificação de fraquezas.</p></div></header><ol class="attribute-levels"><li><span class="level-tag">Nível 1</span><p>Leitura de Grego Antigo em nível funcional e raciocínio tático simples.</p></li><li><span class="level-tag">Nível 2</span><p>Leitura fluida de inscrições antigas, decifração de enigmas simples e identificação da espécie de monstros comuns.</p></li><li><span class="level-tag">Nível 3</span><p>Identifica fraquezas ou pontos cegos de monstros de médio porte durante a batalha, permitindo orientar o grupo.</p></li><li><span class="level-tag">Nível 4</span><p>Decifra símbolos arcanos e criptografias complexas da Névoa; formula planos táticos que concedem vantagem de posicionamento.</p></li><li><span class="level-tag">Nível 5</span><p>Compreende instantaneamente o padrão de ataque de criaturas e adversários, antecipando armadilhas e identificando falhas mecânicas em defesas inimigas.</p></li></ol></article><article class="attribute-block"><header><span class="attribute-index">06</span><div><h3>Percepção (PER)</h3><p>Mede a atenção situacional, a consciência do ambiente, a capacidade de notar detalhes e emboscadas, a pontaria à distância e o discernimento das ilusões da Névoa.</p></div></header><ol class="attribute-levels"><li><span class="level-tag">Nível 1</span><p>Consciência comum do entorno durante o combate; precisão básica para disparos ou arremessos a até 6 quadrados de distância.</p></li><li><span class="level-tag">Nível 2</span><p>Capacidade de notar alterações sutis no ambiente, pistas ocultas e emboscadas simples antes de ser totalmente surpreendido. Precisão para disparos a até 8 quadrados.</p></li><li><span class="level-tag">Nível 3</span><p>Consegue identificar ilusões simples e distorções da Névoa, além de notar alvos furtivos que estejam utilizando cobertura leve no terreno. Precisão para disparos a até 10 quadrados.</p></li><li><span class="level-tag">Nível 4</span><p>Leitura rápida do campo de batalha e do comportamento dos oponentes, antecipando movimentos de alvos em cobertura ou sob pressão. Precisão para disparos a até 12 quadrados.</p></li><li><span class="level-tag">Nível 5</span><p>Consciência total do perímetro de combate; identifica instantaneamente distorções complexas da Névoa, armadilhas ocultas e oponentes camuflados. Pontaria impecável no limite de alcance do mapa.</p></li></ol></article><article class="attribute-block"><header><span class="attribute-index">07</span><div><h3>Poder (POD)</h3><p>Mede a sintonia do semideus com seu sangue olímpico e serve como pré-requisito para habilidades de origem divina.</p></div></header><ol class="attribute-levels"><li><span class="level-tag">Nível 1</span><p>Piso de todo semideus. Permite manifestar habilidades inatas simples sem esforço.</p></li><li><span class="level-tag">Nível 2</span><p>Sustentação mística constante, permitindo usar habilidades inatas com maior frequência sem desgaste tão aparente.</p></li><li><span class="level-tag">Nível 3</span><p>A essência divina se consolida no semideus. Permite manifestações de maior impacto ou área e um controle mais preciso sobre as suas capacidades. É o pré-requisito para liberação do nível 1 de Habilidades Raras.</p></li><li><span class="level-tag">Nível 4</span><p>Suporta o uso intenso e contínuo da herança divina sem fadiga imediata. Capacita o semideus a realizar demonstrações extraordinárias de poder e alta influência — como o domínio de grandes massas de água por Percy ou a indução de entes primordiais através do Charmspeak de Piper.</p></li><li><span class="level-tag">Nível 5</span><p>Domínio pleno sobre o sangue olímpico. Concede controle e alcance máximos sobre suas capacidades divinas sem demonstrar cansaço, equiparando o semideus à imponência e presença de divindades menores.</p></li></ol></article>
+  <aside class="system-example strength-note"><span class="example-label">Observação — Equipamentos e Força</span>Utilizar equipamentos que exijam um nível de Força superior ao seu reduz em <strong>1 quadrado de movimentação do seu atributo Velocidade para cada nível de Força de diferença</strong>. A Velocidade final do semideus em combate nunca poderá ser menor que 1 quadrado por turno.</aside>
 </section>
  <section class="page ambient-page" id="page-ambientacao">
   <div class="kicker">Crônicas do Acampamento Meio-Sangue</div>
@@ -476,7 +557,7 @@ document.getElementById("drawerClose").addEventListener("click",()=>setDrawer(fa
 shade.addEventListener("click",()=>setDrawer(false));
 document.addEventListener("keydown",e=>{if(e.key==="Escape")setDrawer(false)});
 document.querySelectorAll(".nav-link").forEach(x=>x.addEventListener("click",()=>{page(x.dataset.page);setDrawer(false)}));
-document.querySelectorAll("[data-page]").forEach(x=>{if(!x.classList.contains("nav-link"))x.addEventListener("click",()=>page(x.dataset.page))});
+document.querySelectorAll(".system-card, .system-back").forEach(x=>x.addEventListener("click",()=>page(x.dataset.page)));
 document.getElementById("pantheon").addEventListener("click",()=>{page("pantheon");setDrawer(false)});document.getElementById("pantheonClose").addEventListener("click",()=>page("inicio"));
 document.getElementById("filters").addEventListener("click",e=>{const b=e.target.closest("[data-filter]");if(!b)return;filter=b.dataset.filter;document.querySelectorAll(".filter").forEach(x=>x.classList.toggle("active",x===b));render()});document.getElementById("search").addEventListener("input",render);grid.addEventListener("click",e=>{const c=e.target.closest("[data-god]");if(c)alert("A página individual de "+c.dataset.god+" será desenvolvida na próxima etapa.")});render();
 </script></body></html>
