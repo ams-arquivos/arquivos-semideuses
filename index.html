@@ -73,7 +73,7 @@ footer{letter-spacing:2px;font-size:9px}
 
 
 /* Fundo ilustrado e navegação lateral */
-body:before{background:linear-gradient(180deg,rgba(25,20,39,.24),rgba(25,20,39,.12) 45%,rgba(25,20,39,.62)),url("fundo-arquivos-semideuses.png") center center/cover fixed no-repeat}
+body:before{background:linear-gradient(180deg,rgba(25,20,39,.24),rgba(25,20,39,.12) 45%,rgba(25,20,39,.62)),url("fundo-arquivos-semideuses.jpg") center center/cover fixed no-repeat}
 .sky{display:none}
 .site{width:min(1240px,calc(100% - 36px));padding:0 0 45px}
 .corner-controls{position:fixed;z-index:30;inset:20px 22px auto;display:flex;justify-content:space-between;align-items:center;pointer-events:none}
@@ -113,7 +113,7 @@ footer{color:#f5e2cb;text-shadow:0 2px 7px #211326;letter-spacing:2px}
 
 
 /* Ajustes finais de composição */
-body:before{content:"";position:fixed;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(28,19,39,.26),rgba(30,20,40,.16) 48%,rgba(24,18,34,.58)),url("fundo-arquivos-semideuses.png") center center/cover no-repeat}
+body:before{content:"";position:fixed;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(28,19,39,.26),rgba(30,20,40,.16) 48%,rgba(24,18,34,.58)),url("fundo-arquivos-semideuses.jpg") center center/cover no-repeat}
 .hero{min-height:285px;padding:112px 20px 34px}
 .hero h1{font-size:clamp(23px,3.2vw,37px);font-weight:500;letter-spacing:1.4px;color:#f5d39d;text-shadow:0 3px 18px #21142b}
 .hero-rule{width:150px;margin-top:15px}
@@ -189,6 +189,29 @@ body:before{content:"";position:fixed;inset:0;z-index:-1;background:linear-gradi
 .drawer-close{color:#ffe5b8;text-shadow:0 2px 5px #241329}
 .drawer-foot{color:#ffead1;text-shadow:0 1px 4px #241329;border-top-color:rgba(255,225,184,.45)}
 
+
+/* Página de Ambientação: crônica ilustrada */
+.ambient-page{padding:8px clamp(10px,2vw,24px) 22px!important;background:linear-gradient(135deg,rgba(255,250,239,.91),rgba(246,231,207,.94))!important}
+.ambient-title{margin-bottom:7px!important}
+.ambient-intro{max-width:760px;margin-bottom:27px!important}
+.chronicle{padding:5px 0 10px}
+.chronicle-heading{display:flex;align-items:center;gap:14px;margin:0 0 15px}
+.chronicle-heading h3{margin:0;color:#49334f;font:600 clamp(22px,3vw,29px) Cinzel,Georgia,serif;line-height:1.25}
+.chapter-mark{flex:0 0 34px;width:34px;height:34px;border:1px solid #b98461;border-radius:50%;display:grid;place-items:center;color:#9b654e;font:600 14px Cinzel;background:#f6e5cd}
+.chapter-rule{height:1px;flex:1;background:linear-gradient(90deg,#bd8a69,transparent)}
+.chronicle-art{margin:0 0 23px}
+.chronicle-art img{display:block;width:100%;max-height:430px;aspect-ratio:16/9;object-fit:cover;border:1px solid #c89a6c;border-radius:11px;box-shadow:0 8px 24px rgba(72,43,47,.16)}
+.chronicle-art figcaption{margin:8px 4px 0;color:#8a716c;font:italic 11px Inter,Arial,sans-serif;text-align:right}
+.chronicle-text{max-width:900px;margin:0 auto;color:#51454a;font:400 14px/1.9 Inter,Arial,sans-serif}
+.chronicle-text p{margin:0 0 15px;text-align:justify;text-wrap:pretty}
+.lore-highlight{margin:22px 0;padding:16px 20px;border-left:3px solid #b77b69;border-radius:0 9px 9px 0;background:linear-gradient(100deg,#edddc9,#f4e9d9);color:#58434b}
+.lore-highlight span{display:block;margin-bottom:5px;color:#875b50;font:600 12px Cinzel,Georgia,serif;letter-spacing:1px;text-transform:uppercase}
+.lore-highlight p{margin:0;font-size:13px;line-height:1.75;text-align:left}
+.chronicle-divider{display:flex;align-items:center;gap:15px;margin:34px 0 30px;color:#a97860}
+.chronicle-divider:before,.chronicle-divider:after{content:"";height:1px;flex:1;background:linear-gradient(90deg,transparent,#c59a77,transparent)}
+.chronicle-divider span{font-size:16px}
+@media(max-width:650px){.chronicle-text{font-size:13px;line-height:1.8}.chronicle-text p{text-align:left}.chronicle-art img{aspect-ratio:4/3}.chronicle-heading{gap:10px}.chapter-mark{width:30px;height:30px;flex-basis:30px}}
+
 </style>
 </head>
 <body><div class="sky"><div class="sun-disc"></div><div class="distant-ridge"></div><div class="pine-line"></div></div><div class="site">
@@ -211,20 +234,66 @@ body:before{content:"";position:fixed;inset:0;z-index:-1;background:linear-gradi
   <button class="nav-link" data-page="arsenal"><b>⚔</b>Arsenal</button>
   <button class="nav-link" data-page="habilidades"><b>✧</b>Habilidades</button>
  </nav>
- <div class="drawer-foot">ACAMPAMENTO MEIO-SANGUE</div>
+ <div class="drawer-foot">CAMP HALF-BLOOD · ARQUIVOS</div>
 </aside>
 <section class="hero" id="hero"><img class="site-title-art" src="titulo-arquivos-semideuses.png" alt="Arquivos dos Semideuses"></section>
 <main class="panel"><div class="topline"></div><div class="inner">
  <section class="page active" id="page-inicio"><div class="kicker">Bem-vindo, semideus</div><h2>Os arquivos estão abertos.</h2><p class="lead">Este espaço reúne as informações necessárias para explorar o universo do RPG: suas histórias, regras, criaturas, equipamentos e divindades.</p><div class="welcome"><div class="note">Navegue pelas seções do menu para consultar os materiais do acampamento. No Panteão, você encontrará os deuses, seus domínios e os caminhos reservados aos seus descendentes.</div><div class="landscape" aria-label="Paisagem estilizada de montanhas ao pôr do sol"></div></div></section>
  <section class="page" id="page-guias"><div class="kicker">Orientação</div><h2>Guias</h2><p class="lead">Materiais de orientação para os jogadores, com futuros atalhos para criação de personagem, combate e interpretação.</p></section>
  <section class="page" id="page-sistemas"><div class="kicker">Regras do jogo</div><h2>Sistemas</h2><p class="lead">Mecânicas que organizam a progressão e as capacidades dos personagens, incluindo os sistemas de Kleos e de Atributos.</p></section>
- <section class="page" id="page-ambientacao"><div class="kicker">O mundo</div><h2>Ambientação</h2><p class="lead">História, cenário, cronologia, locais e acontecimentos que formam o universo da campanha.</p></section>
+ <section class="page ambient-page" id="page-ambientacao">
+  <div class="kicker">Crônicas do Acampamento Meio-Sangue</div>
+  <h2 class="ambient-title">Ambientação</h2>
+  <p class="lead ambient-intro">A história de uma geração marcada por um sacrifício — e de outra que cresceu sob a paz conquistada por ele.</p>
+
+  <article class="chronicle">
+    <header class="chronicle-heading">
+      <span class="chapter-mark">I</span>
+      <h3>As Cinzas da Colina</h3>
+      <div class="chapter-rule"></div>
+    </header>
+    <figure class="chronicle-art">
+      <img src="cinzas-da-colina.jpg" alt="O Pinheiro do Sacrifício iluminado sobre a colina após a batalha contra os Titãs">
+      <figcaption>O Pinheiro do Sacrifício, erguido no topo da Colina Meio-Sangue.</figcaption>
+    </figure>
+    <div class="chronicle-text">
+      <p>No início dos anos 2000, o mundo esteve à beira do colapso quando Cronos liderou uma grande guerra contra o Olimpo na tentativa de reerguer a Titanomaquia. O Acampamento Meio-Sangue liderou as forças divinas e, embora os semideuses tenham saído vitoriosos, o preço pago foi devastador.</p>
+      <p>Centenas morreram entre semideuses e mortais comuns que, através da Névoa, viram a guerra divina como uma guerra civil que assolou os Estados Unidos — em especial, Nova Iorque.</p>
+      <p>No momento mais crítico da invasão, na batalha que ficou conhecida como a Batalha da Colina, três semideuses filhos dos Três Grandes sacrificaram suas vidas para destruir de vez o receptáculo de Cronos, enviando sua essência de volta às profundezas do Tártaro. Além de derrotar o líder dos titãs, o sacrifício foi reconhecido pelos deuses, que uniram as essências dos heróis e deram origem a um pinheiro no topo da Colina Meio-Sangue. A árvore fortaleceu a barreira de proteção do acampamento e foi essencial para a vitória dos semideuses.</p>
+      <p>A árvore ficou conhecida como o Pinheiro do Sacrifício. Não apenas os três semideuses se tornaram um grande símbolo para as gerações futuras, mas todos os que lutaram — tendo perecido ou não — foram honrados pelos olimpianos. Como recompensa, os deuses alteraram algumas das leis antigas.</p>
+      <aside class="lore-highlight"><span>O Pinheiro do Sacrifício</span><p>Mais do que uma barreira de proteção, a árvore tornou-se um memorial vivo daqueles que deram suas vidas para impedir o retorno de Cronos.</p></aside>
+      <p>Primeiro, em reconhecimento ao sacrifício dos três semideuses, Zeus revogou o pacto firmado após a Segunda Guerra Mundial que proibia os Três Grandes — ele mesmo, Poseidon e Hades — de terem filhos mortais. Para evitar desequilíbrios de poder, porém, os deuses acordaram limitar rigorosamente o número de descendentes por geração e manter um acompanhamento próximo sobre eles, evitando que acabassem no lado errado.</p>
+      <p>Também ficou estabelecido que todos os semideuses deveriam ser reconhecidos por seus parentes divinos até os 13 anos de idade, sem exceção, combatendo o abandono e o ressentimento que empurraram tantos jovens para o exército dos Titãs. Essa norma ficou conhecida como o Decreto do Reconhecimento.</p>
+    </div>
+  </article>
+
+  <div class="chronicle-divider"><span>✦</span></div>
+
+  <article class="chronicle">
+    <header class="chronicle-heading">
+      <span class="chapter-mark">II</span>
+      <h3>O Peso da Calmaria</h3>
+      <div class="chapter-rule"></div>
+    </header>
+    <figure class="chronicle-art">
+      <img src="peso-da-calmaria.jpg" alt="Vista do Acampamento Meio-Sangue em uma tarde tranquila, com chalés, lago e o Pinheiro do Sacrifício ao longe">
+      <figcaption>Uma geração cresceu à sombra da paz conquistada pelos heróis.</figcaption>
+    </figure>
+    <div class="chronicle-text">
+      <p>Em 2027, passados pouco mais de vinte anos desde a Guerra dos Titãs, o acampamento vive um longo período de paz e prosperidade. Dionísio foi liberado de suas obrigações e Quíron tornou-se diretor em tempo integral do Acampamento Meio-Sangue.</p>
+      <p>Graças ao Decreto do Reconhecimento, novas crianças semideusas chegam constantemente ao acampamento, sendo devidamente acolhidas e encaminhadas aos seus chalés. Novos chalés também foram erguidos para receber filhos de deuses menores que passaram a reconhecer sua prole e enviá-la a Long Island.</p>
+      <p>Atualmente, não há grandes profecias nem guerras iminentes assombrando os campistas. O dia a dia gira em torno de treinos de combate, aperfeiçoamento de habilidades, rivalidades entre chalés e da sobrevivência aos perigos cotidianos do mundo moderno, como monstros e pequenas ameaças pontuais.</p>
+      <p>Ainda assim, duas décadas sem grandes conflitos criaram uma certa naturalidade diante do perigo. Sem veteranos da guerra por perto para lembrar na prática o que significa lutar pela própria existência, muitos jovens acabam tratando duelos, jogos e disputas entre chalés com a leveza de quem nunca sentiu o chão tremer de verdade — sem perceber que tempos tranquilos podem amolecer instintos que um dia serão decisivos.</p>
+      <p>O Pinheiro do Sacrifício permanece firme no topo da colina, lembrando a todos o custo da paz atual e protegendo os campistas contra invasões de monstros e outras ameaças.</p>
+    </div>
+  </article>
+</section>
  <section class="page" id="page-bestiario"><div class="kicker">Criaturas</div><h2>Bestiário</h2><p class="lead">Registros das criaturas, monstros e seres que habitam o mundo mitológico.</p></section>
  <section class="page" id="page-arsenal"><div class="kicker">Equipamentos</div><h2>Arsenal</h2><p class="lead">Armas, armaduras, artefatos e equipamentos disponíveis aos semideuses.</p></section>
  <section class="page" id="page-habilidades"><div class="kicker">Poderes</div><h2>Habilidades</h2><p class="lead">Índice para consultar habilidades, poderes e suas respectivas descrições.</p></section>
  <section class="page" id="page-pantheon"><button class="pantheon-close" id="pantheonClose" aria-label="Fechar Panteão">×</button><div class="pantheon-head"><div><div class="kicker">O divino e o mortal</div><h2>Panteão</h2><p class="lead">Conheça as divindades e os seres mitológicos deste universo. Selecione uma categoria ou procure um nome.</p></div><label class="search"><input id="search" type="search" placeholder="Buscar no Panteão..." aria-label="Buscar divindade"></label></div>
  <div class="filters" id="filters"><button class="filter active" data-filter="todos">Todos</button><button class="filter" data-filter="olimpianos">Deuses olímpicos</button><button class="filter" data-filter="outros">Outras divindades</button><button class="filter" data-filter="seres">Seres mitológicos</button></div><div class="gods" id="gods"></div><div class="empty" id="empty">Nenhum registro encontrado.</div></section>
-</div></main><footer>ARQUIVOS DOS SEMIDEUSES</footer></div>
+</div></main><footer>ARQUIVOS DOS SEMIDEUSES · REGISTROS DO ACAMPAMENTO</footer></div>
 <script>
 const entries=[
 ["Zeus","Céu, raios e realeza","olimpianos","ϟ"],["Hera","Casamento e família","olimpianos","♕"],["Poseidon","Mares e terremotos","olimpianos","♆"],["Deméter","Agricultura e colheitas","olimpianos","❧"],["Ares","Guerra e violência","olimpianos","⚔"],["Atena","Sabedoria e estratégia","olimpianos","◉"],["Apolo","Sol, música e profecia","olimpianos","☼"],["Ártemis","Caça e natureza selvagem","olimpianos","☾"],["Hefesto","Forja e fogo","olimpianos","⚒"],["Afrodite","Amor e beleza","olimpianos","♡"],["Hermes","Viagens e mensageiros","olimpianos","☤"],["Dionísio","Vinho e êxtase","olimpianos","♧"],["Hades","Submundo e mortos","outros","♜"],["Íris","Arco-íris e mensagens","outros","✧"],["Hipnos","Sono","outros","☽"],["Nêmesis","Equilíbrio e retribuição","outros","⚖"],["Nike","Vitória","outros","✦"],["Hebe","Juventude","outros","✿"],["Tique","Fortuna e acaso","outros","◇"],["Hécate","Magia e encruzilhadas","outros","⌘"],["Sátiros","Natureza e proteção","seres","♬"],["Náiades","Águas doces","seres","≋"],["Nébulas","Nuvens e chuva","seres","☁"],["Melíades","Ninfas dos freixos","seres","❋"]
