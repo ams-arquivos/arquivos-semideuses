@@ -212,6 +212,14 @@ body:before{content:"";position:fixed;inset:0;z-index:-1;background:linear-gradi
 .chronicle-divider span{font-size:16px}
 @media(max-width:650px){.chronicle-text{font-size:13px;line-height:1.8}.chronicle-text p{text-align:left}.chronicle-art img{aspect-ratio:4/3}.chronicle-heading{gap:10px}.chapter-mark{width:30px;height:30px;flex-basis:30px}}
 
+
+/* Títulos simplificados e centralizados na Ambientação */
+.ambient-title{width:100%;margin:4px 0 30px!important;text-align:center;font-family:Cinzel,Georgia,serif;font-size:clamp(27px,3.2vw,36px);letter-spacing:1.2px}
+.ambient-intro{display:none!important}
+.chronicle-heading{display:flex;justify-content:center;align-items:center;margin:0 0 18px;text-align:center}
+.chronicle-heading h3{width:100%;margin:0;text-align:center;color:#49334f;font:600 clamp(23px,3vw,30px) Cinzel,Georgia,serif;line-height:1.3}
+.chapter-mark,.chapter-rule{display:none!important}
+
 </style>
 </head>
 <body><div class="sky"><div class="sun-disc"></div><div class="distant-ridge"></div><div class="pine-line"></div></div><div class="site">
@@ -242,15 +250,11 @@ body:before{content:"";position:fixed;inset:0;z-index:-1;background:linear-gradi
  <section class="page" id="page-guias"><div class="kicker">Orientação</div><h2>Guias</h2><p class="lead">Materiais de orientação para os jogadores, com futuros atalhos para criação de personagem, combate e interpretação.</p></section>
  <section class="page" id="page-sistemas"><div class="kicker">Regras do jogo</div><h2>Sistemas</h2><p class="lead">Mecânicas que organizam a progressão e as capacidades dos personagens, incluindo os sistemas de Kleos e de Atributos.</p></section>
  <section class="page ambient-page" id="page-ambientacao">
-  <div class="kicker">Crônicas do Acampamento Meio-Sangue</div>
   <h2 class="ambient-title">Ambientação</h2>
-  <p class="lead ambient-intro">A história de uma geração marcada por um sacrifício — e de outra que cresceu sob a paz conquistada por ele.</p>
 
   <article class="chronicle">
     <header class="chronicle-heading">
-      <span class="chapter-mark">I</span>
       <h3>As Cinzas da Colina</h3>
-      <div class="chapter-rule"></div>
     </header>
     <figure class="chronicle-art">
       <img src="cinzas-da-colina.jpg" alt="O Pinheiro do Sacrifício iluminado sobre a colina após a batalha contra os Titãs">
@@ -271,9 +275,7 @@ body:before{content:"";position:fixed;inset:0;z-index:-1;background:linear-gradi
 
   <article class="chronicle">
     <header class="chronicle-heading">
-      <span class="chapter-mark">II</span>
       <h3>O Peso da Calmaria</h3>
-      <div class="chapter-rule"></div>
     </header>
     <figure class="chronicle-art">
       <img src="peso-da-calmaria.jpg" alt="Vista do Acampamento Meio-Sangue em uma tarde tranquila, com chalés, lago e o Pinheiro do Sacrifício ao longe">
