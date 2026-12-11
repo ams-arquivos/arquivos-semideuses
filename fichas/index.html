@@ -26,6 +26,22 @@ a{color:inherit;text-decoration:none}button,input{font:inherit}.shell{width:min(
 .modal-backdrop{position:fixed;inset:0;background:#1c1425b8;display:none;align-items:center;justify-content:center;padding:18px;z-index:10}.modal-backdrop.open{display:flex}.modal{width:min(440px,100%);background:var(--paper);border-radius:18px;box-shadow:0 22px 80px #10091c80;overflow:hidden}.modal-head{padding:21px 23px 14px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center}.modal-head h2{font:600 20px Cinzel;margin:0;color:#49364d}.close{border:0;background:transparent;color:#77666e;font-size:23px;cursor:pointer}.modal-body{padding:22px}.field{display:grid;gap:7px;margin-bottom:14px}.field label{font-size:11px;font-weight:700;color:#655761}.field input{width:100%;padding:12px 13px;border:1px solid #dfd1c5;border-radius:9px;background:white;outline:none;font-size:13px}.field input:focus{border-color:#b77b69;box-shadow:0 0 0 3px #b77b691f}.modal-note{font-size:11px;color:#81747a;line-height:1.65;margin:12px 0 0}.modal-status{display:none;margin-top:12px;padding:11px;border-radius:9px;background:#f8eee0;color:#745b4e;font-size:11px;line-height:1.6}.modal-status.show{display:block}
 @media(max-width:760px){.quick-grid{grid-template-columns:1fr}.split{grid-template-columns:1fr}.topbar{align-items:flex-start}.top-actions{flex-wrap:wrap;justify-content:flex-end}.hero{padding:43px 12px 28px}}
 @media(max-width:480px){.shell{width:calc(100% - 20px);padding-top:10px}.topbar{padding:12px}.brand strong{font-size:11px}.brand small{font-size:8px}.text-link{display:none}.hero h1{font-size:29px}.content{padding:20px 16px}}
+
+.dashboard{display:none;margin-top:18px}.dashboard.visible{display:block}
+.dashboard-head{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:18px}
+.dashboard-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.dash-card{border:1px solid var(--line);border-radius:14px;padding:18px;background:#fffdf9;min-width:0}
+.dash-card h3{font:600 16px Cinzel;color:#49364d;margin:0 0 12px}
+.dash-muted{font-size:12px;color:var(--muted);line-height:1.6}
+.dash-list{display:grid;gap:9px;margin-top:12px}
+.dash-item{padding:11px;border:1px solid var(--line);border-radius:10px;background:#fffaf4;font-size:12px;display:grid;gap:7px}
+.dash-item strong{color:#49364d}.dash-row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.dash-form{display:grid;gap:9px;margin-top:12px}
+.dash-form input,.dash-form select,.dash-form textarea{width:100%;padding:10px 11px;border:1px solid #dfd1c5;border-radius:8px;background:#fff;font:12px Inter,Arial}
+.dash-status{font-size:11px;line-height:1.6;color:#745b4e;margin-top:10px;white-space:pre-wrap}
+.role-pill{display:inline-block;padding:5px 8px;border-radius:20px;background:#efe2d3;color:#624a54;font-size:10px;font-weight:700}
+@media(max-width:760px){.dashboard-grid{grid-template-columns:1fr}}
+
 </style>
 </head>
 <body>
@@ -76,6 +92,56 @@ a{color:inherit;text-decoration:none}button,input{font:inherit}.shell{width:min(
       <div class="notice" id="portalNotice"><strong>Acesso pelo Discord:</strong> utilize sua conta Discord para entrar. No primeiro acesso, seu perfil será criado automaticamente como Jogador.</div>
     </div>
   </main>
+
+  <section class="panel dashboard" id="accountDashboard">
+    <div class="panel-line"></div>
+    <div class="content">
+      <div class="dashboard-head">
+        <div>
+          <div class="kicker">Área autenticada</div>
+          <h2 style="font:600 27px Cinzel;color:#44324b;margin:8px 0">Minha conta</h2>
+          <p class="dash-muted" id="accountIdentity">Verificando perfil...</p>
+        </div>
+        <button class="btn btn-outline" type="button" id="logoutButton">Sair da conta</button>
+      </div>
+      <div id="playerNotice" class="notice" style="margin-top:0">Carregando permissões...</div>
+      <div id="adminArea" style="display:none;margin-top:20px">
+        <div class="section-head">
+          <div><div class="kicker">Controle do portal</div><h2>Painel administrativo</h2><p>Gerencie usuários, revise fichas e realize concessões de Kleos.</p></div>
+        </div>
+        <div class="dashboard-grid">
+          <section class="dash-card">
+            <h3>Usuários e cargos</h3>
+            <p class="dash-muted">Altere os cargos de jogadores e conselheiros. A conta principal não deve ser rebaixada acidentalmente.</p>
+            <div id="usersList" class="dash-list"><span class="dash-muted">Carregando usuários...</span></div>
+            <div id="usersStatus" class="dash-status" aria-live="polite"></div>
+          </section>
+          <section class="dash-card">
+            <h3>Fichas para avaliação</h3>
+            <p class="dash-muted">Aprove ou rejeite fichas enviadas pelos jogadores.</p>
+            <div id="charactersList" class="dash-list"><span class="dash-muted">Carregando fichas...</span></div>
+            <div id="charactersStatus" class="dash-status" aria-live="polite"></div>
+          </section>
+          <section class="dash-card">
+            <h3>Conceder Kleos</h3>
+            <form id="grantKleosForm" class="dash-form">
+              <select id="grantCharacter" required><option value="">Selecione um personagem</option></select>
+              <input id="grantAmount" type="number" min="1" step="1" placeholder="Quantidade de Kleos" required>
+              <input id="grantReason" type="text" maxlength="500" placeholder="Motivo da concessão" required>
+              <button class="btn btn-dark" type="submit">Conceder Kleos</button>
+            </form>
+            <div id="kleosStatus" class="dash-status" aria-live="polite"></div>
+          </section>
+          <section class="dash-card">
+            <h3>Resumo da conta</h3>
+            <p class="dash-muted">A sessão é autenticada pelo Discord. As permissões são conferidas pelo banco de dados.</p>
+            <div id="adminSummary" class="dash-item">Acesso administrativo confirmado.</div>
+          </section>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <footer class="footer">ARQUIVOS DOS SEMIDEUSES · ACAMPAMENTO MEIO-SANGUE</footer>
 </div>
 
@@ -101,16 +167,17 @@ a{color:inherit;text-decoration:none}button,input{font:inherit}.shell{width:min(
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
-/* Substitua o valor da chave pela chave publishable/anon do Supabase.
-   Nunca coloque a chave service_role neste arquivo. */
 const SUPABASE_URL = 'https://xpxzicimcegqstmuhjtr.supabase.co';
 const SUPABASE_ANON_KEY = 'sb_publishable_3NhNguIAcoQF2EQyK9zSlg_P6-3QTx4';
 
+const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 const modal = document.getElementById('modal');
 const statusBox = document.getElementById('modalStatus');
 const portalNotice = document.getElementById('portalNotice');
-const discordButton = document.getElementById('discordLogin');
-let supabaseClient = null;
+const accountDashboard = document.getElementById('accountDashboard');
+const accountIdentity = document.getElementById('accountIdentity');
+const playerNotice = document.getElementById('playerNotice');
+const adminArea = document.getElementById('adminArea');
 
 function showStatus(message) {
   statusBox.textContent = message;
@@ -120,77 +187,211 @@ function openModal() {
   modal.classList.add('open');
   statusBox.classList.remove('show');
 }
-function closeModal() {
-  modal.classList.remove('open');
-}
+function closeModal() { modal.classList.remove('open'); }
 
-document.querySelectorAll('[data-discord-login]').forEach(button => {
-  button.addEventListener('click', openModal);
-});
+document.querySelectorAll('[data-discord-login]').forEach(button => button.addEventListener('click', openModal));
 document.getElementById('closeModal').addEventListener('click', closeModal);
-modal.addEventListener('click', event => {
-  if (event.target === modal) closeModal();
-});
-document.addEventListener('keydown', event => {
-  if (event.key === 'Escape') closeModal();
-});
-
-function initializeSupabase() {
-  if (!window.supabase || !window.supabase.createClient) {
-    showStatus('Não foi possível carregar a biblioteca de autenticação. Atualize a página e tente novamente.');
-    return false;
-  }
-  if (!SUPABASE_ANON_KEY || SUPABASE_ANON_KEY.startsWith('COLE_AQUI')) {
-    showStatus('Falta inserir a chave publishable/anon do Supabase neste arquivo.');
-    return false;
-  }
-  if (!supabaseClient) {
-    supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
-  }
-  return true;
-}
+modal.addEventListener('click', event => { if (event.target === modal) closeModal(); });
+document.addEventListener('keydown', event => { if (event.key === 'Escape') closeModal(); });
 
 async function loginWithDiscord() {
-  if (!initializeSupabase()) return;
-  discordButton.disabled = true;
-  discordButton.textContent = 'Redirecionando para o Discord...';
-
+  const buttons = document.querySelectorAll('[data-discord-login], #discordLogin');
+  buttons.forEach(button => { button.disabled = true; button.textContent = 'Redirecionando...'; });
   const { error } = await supabaseClient.auth.signInWithOAuth({
     provider: 'discord',
-    options: {
-      redirectTo: window.location.origin + window.location.pathname
-    }
+    options: { redirectTo: window.location.origin + window.location.pathname }
   });
-
   if (error) {
     showStatus('Não foi possível iniciar o acesso pelo Discord: ' + error.message);
-    discordButton.disabled = false;
-    discordButton.textContent = 'Entrar com Discord';
+    buttons.forEach(button => { button.disabled = false; button.textContent = 'Entrar com Discord'; });
   }
 }
-discordButton.addEventListener('click', loginWithDiscord);
+document.getElementById('discordLogin').addEventListener('click', loginWithDiscord);
 
-async function checkSession() {
-  if (!initializeSupabase()) return;
-  const { data, error } = await supabaseClient.auth.getSession();
+function escapeHtml(value) {
+  return String(value ?? '').replace(/[&<>"']/g, char => ({
+    '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'
+  }[char]));
+}
+function roleLabel(role) {
+  return ({admin:'Administrador', counselor:'Conselheiro', player:'Jogador'})[role] || role;
+}
+function setText(id, message) {
+  const element = document.getElementById(id);
+  if (element) element.textContent = message;
+}
+
+async function loadAdminUsers() {
+  const target = document.getElementById('usersList');
+  const { data, error } = await supabaseClient
+    .from('profiles')
+    .select('id, display_name, role')
+    .order('created_at', { ascending: true });
+
   if (error) {
-    portalNotice.textContent = 'Não foi possível verificar sua sessão. Tente entrar novamente.';
+    target.textContent = 'Não foi possível carregar usuários: ' + error.message;
     return;
   }
-  if (data.session) {
-    const user = data.session.user;
-    const displayName = user.user_metadata?.full_name ||
-      user.user_metadata?.name ||
-      user.user_metadata?.user_name || 'semideus';
-    portalNotice.textContent = 'Sessão iniciada como ' + displayName +
-      '. A área pessoal e as fichas serão disponibilizadas nas próximas etapas de integração.';
-    document.querySelectorAll('[data-discord-login]').forEach(button => {
-      button.textContent = 'Conectado ao Discord';
+  target.innerHTML = '';
+  data.forEach(user => {
+    const item = document.createElement('div');
+    item.className = 'dash-item';
+    const isSelf = user.id === currentUserId;
+    item.innerHTML = `<div><strong>${escapeHtml(user.display_name || 'Usuário sem nome')}</strong> <span class="role-pill">${escapeHtml(roleLabel(user.role))}</span></div>
+      <div class="dash-row"><select aria-label="Cargo de ${escapeHtml(user.display_name || 'usuário')}" ${isSelf ? 'disabled' : ''}>
+        <option value="player" ${user.role === 'player' ? 'selected' : ''}>Jogador</option>
+        <option value="counselor" ${user.role === 'counselor' ? 'selected' : ''}>Conselheiro</option>
+        <option value="admin" ${user.role === 'admin' ? 'selected' : ''}>Administrador</option>
+      </select><button class="btn btn-outline" type="button" ${isSelf ? 'disabled' : ''}>Salvar cargo</button></div>`;
+    const select = item.querySelector('select');
+    const button = item.querySelector('button');
+    button.addEventListener('click', async () => {
       button.disabled = true;
+      const { error: updateError } = await supabaseClient.rpc('admin_set_user_role', {
+        p_user_id: user.id, p_new_role: select.value
+      });
+      setText('usersStatus', updateError ? 'Erro ao alterar cargo: ' + updateError.message : 'Cargo atualizado para ' + roleLabel(select.value) + '.');
+      button.disabled = false;
+      if (!updateError) loadAdminUsers();
     });
+    target.appendChild(item);
+  });
+  if (!data.length) target.textContent = 'Nenhum usuário encontrado.';
+}
+
+async function loadAdminCharacters() {
+  const target = document.getElementById('charactersList');
+  const { data, error } = await supabaseClient
+    .from('characters')
+    .select('id, name, status, owner_id')
+    .order('created_at', { ascending: false });
+
+  if (error) {
+    target.textContent = 'Não foi possível carregar fichas: ' + error.message;
+    return;
+  }
+  target.innerHTML = '';
+  const grantSelect = document.getElementById('grantCharacter');
+  grantSelect.innerHTML = '<option value="">Selecione um personagem</option>';
+  data.forEach(character => {
+    const option = document.createElement('option');
+    option.value = character.id;
+    option.textContent = character.name + ' (' + character.status + ')';
+    grantSelect.appendChild(option);
+
+    const item = document.createElement('div');
+    item.className = 'dash-item';
+    item.innerHTML = `<div><strong>${escapeHtml(character.name)}</strong> <span class="role-pill">${escapeHtml(character.status)}</span></div>
+      <div class="dash-row"></div>`;
+    const actions = item.querySelector('.dash-row');
+    if (['pending','rejected'].includes(character.status)) {
+      const approve = document.createElement('button');
+      approve.className = 'btn btn-dark';
+      approve.textContent = 'Aprovar';
+      approve.addEventListener('click', () => reviewCharacter(character.id, 'approve'));
+      const reject = document.createElement('button');
+      reject.className = 'btn btn-outline';
+      reject.textContent = 'Rejeitar';
+      reject.addEventListener('click', () => reviewCharacter(character.id, 'reject'));
+      actions.append(approve, reject);
+    }
+    target.appendChild(item);
+  });
+  if (!data.length) target.textContent = 'Ainda não existem fichas cadastradas.';
+}
+
+async function reviewCharacter(id, action) {
+  if (action === 'reject') {
+    const reason = prompt('Informe o motivo da rejeição:');
+    if (!reason || !reason.trim()) return;
+    const { error } = await supabaseClient.rpc('reject_character', {
+      p_character_id: id, p_reason: reason.trim()
+    });
+    setText('charactersStatus', error ? 'Erro: ' + error.message : 'Ficha rejeitada.');
+  } else {
+    const { error } = await supabaseClient.rpc('approve_character', { p_character_id: id });
+    setText('charactersStatus', error ? 'Erro: ' + error.message : 'Ficha aprovada.');
+  }
+  loadAdminCharacters();
+}
+
+document.getElementById('grantKleosForm').addEventListener('submit', async event => {
+  event.preventDefault();
+  const characterId = document.getElementById('grantCharacter').value;
+  const amount = Number(document.getElementById('grantAmount').value);
+  const reason = document.getElementById('grantReason').value.trim();
+  if (!characterId || !Number.isSafeInteger(amount) || amount <= 0 || !reason) {
+    setText('kleosStatus', 'Informe personagem, quantidade válida e motivo.');
+    return;
+  }
+  const button = event.currentTarget.querySelector('button[type="submit"]');
+  button.disabled = true;
+  const { error } = await supabaseClient.rpc('admin_grant_kleos', {
+    p_character_id: characterId, p_amount: amount, p_reason: reason
+  });
+  setText('kleosStatus', error ? 'Erro ao conceder Kleos: ' + error.message : 'Concessão registrada com sucesso.');
+  button.disabled = false;
+  if (!error) event.currentTarget.reset();
+});
+
+let currentUserId = null;
+
+async function loadSession() {
+  const { data: sessionData, error: sessionError } = await supabaseClient.auth.getSession();
+  if (sessionError || !sessionData.session) {
+    accountDashboard.classList.remove('visible');
+    return;
+  }
+
+  const user = sessionData.session.user;
+  currentUserId = user.id;
+  const metadata = user.user_metadata || {};
+  const displayName = metadata.full_name || metadata.name || metadata.user_name || 'semideus';
+
+  const { data: profile, error: profileError } = await supabaseClient
+    .from('profiles')
+    .select('display_name, role')
+    .eq('id', user.id)
+    .single();
+
+  accountDashboard.classList.add('visible');
+  accountIdentity.textContent = (profile?.display_name || displayName) + ' · ' + (profile ? roleLabel(profile.role) : 'Perfil não localizado');
+  document.querySelectorAll('[data-discord-login]').forEach(button => {
+    button.textContent = 'Conectado';
+    button.disabled = true;
+  });
+  portalNotice.textContent = 'Você está autenticado pelo Discord.';
+
+  if (profileError || !profile) {
+    playerNotice.textContent = 'Sua sessão foi autenticada, mas o perfil não foi localizado. Entre em contato com a administração.';
+    return;
+  }
+
+  playerNotice.textContent = 'Seu perfil está ativo como ' + roleLabel(profile.role) + '.';
+  if (profile.role === 'admin') {
+    adminArea.style.display = 'block';
+    document.getElementById('adminSummary').textContent = 'Acesso administrativo confirmado para ' + (profile.display_name || displayName) + '.';
+    await Promise.all([loadAdminUsers(), loadAdminCharacters()]);
+  } else if (profile.role === 'counselor') {
+    playerNotice.textContent += ' As ferramentas de conselheiro serão disponibilizadas nesta área.';
+  } else {
+    playerNotice.textContent += ' Sua área de personagem será disponibilizada nesta etapa de integração.';
   }
 }
-checkSession();
+
+document.getElementById('logoutButton').addEventListener('click', async () => {
+  const { error } = await supabaseClient.auth.signOut();
+  if (error) {
+    playerNotice.textContent = 'Não foi possível sair: ' + error.message;
+    return;
+  }
+  window.location.reload();
+});
+
+supabaseClient.auth.onAuthStateChange((_event, session) => {
+  if (session) setTimeout(loadSession, 0);
+});
+loadSession();
 </script>
 </body>
 </html>
