@@ -212,7 +212,7 @@ a{color:inherit;text-decoration:none}button,input{font:inherit}.shell{width:min(
 <div class="overlay" id="createOverlay" role="dialog" aria-modal="true" aria-labelledby="createTitle"><div class="overlay-panel"><div class="overlay-head"><h2 id="createTitle">Criar personagem</h2><button class="close" data-close-overlay="createOverlay" aria-label="Fechar">×</button></div><div class="overlay-body"><div class="wizard-progress" id="wizardProgress"><span class="done"></span><span></span><span></span><span></span></div><form id="characterWizard"><section class="wizard-step" data-step="0"><div class="kicker">Etapa 1 de 4</div><h3>Informações pessoais</h3><div class="form-grid"><div class="form-field"><label for="charName">Nome do personagem *</label><input id="charName" maxlength="100" required></div><div class="form-field"><label for="charAge">Idade *</label><input id="charAge" type="number" min="1" required></div><div class="form-field"><label for="charCity">Cidade de nascimento *</label><input id="charCity" required></div><div class="form-field"><label for="charCountry">País *</label><input id="charCountry" required></div><div class="form-field"><label for="charAlignment">Alinhamento *</label><select id="charAlignment" required><option value="">Selecione</option><option>Leal e Bom</option><option>Neutro e Bom</option><option>Caótico e Bom</option><option>Leal e Neutro</option><option>Neutro</option><option>Caótico e Neutro</option><option>Leal e Mau</option><option>Neutro e Mau</option><option>Caótico e Mau</option></select></div><div class="form-field"><label for="charImageMode">Imagem *</label><select id="charImageMode"><option value="upload">Enviar arquivo</option><option value="url">Usar URL externa</option></select></div><div class="form-field full" id="charUploadWrap"><input id="charImageFile" type="file" accept="image/jpeg,image/png,image/webp,image/gif"><small class="dash-muted">JPEG, PNG, WebP ou GIF · até 5 MB.</small></div><div class="form-field full hidden" id="charUrlWrap"><input id="charImageUrl" type="url" placeholder="https://..."></div><div class="form-field full"><img id="charImagePreview" class="hidden" style="max-width:150px;max-height:190px;object-fit:cover;border-radius:10px" alt="Prévia da imagem"></div></div></section>
 <section class="wizard-step hidden" data-step="1"><div class="kicker">Etapa 2 de 4</div><h3>Informações divinas</h3><div class="form-grid"><div class="form-field full"><label for="charParent">Progenitor divino *</label><input id="charParent" placeholder="Nome do deus ou deusa" required></div><div class="form-field full"><label for="charFlaw">Falha fatal *</label><input id="charFlaw" maxlength="200" required></div><div class="form-field"><label for="charBeads">Colar de contas *</label><select id="charBeads"><option value="0">0 contas</option><option value="1">1 conta</option><option value="2">2 contas</option></select></div></div></section>
 <section class="wizard-step hidden" data-step="2"><div class="kicker">Etapa 3 de 4</div><h3>História</h3><div class="form-field"><label for="charHistory">História do personagem (opcional, até 2.000 caracteres)</label><textarea id="charHistory" maxlength="2000" placeholder="Conte a trajetória do semideus..."></textarea><small class="dash-muted" id="historyCounter">0 / 2000</small></div></section>
-<section class="wizard-step hidden" data-step="3"><div class="kicker">Etapa 4 de 4</div><h3>Revisão e envio</h3><p class="dash-muted">Revise as informações antes de enviar a ficha para avaliação. O envio definitivo será conectado à rotina de criação do banco na próxima etapa.</p><div id="characterReview" class="dash-item"></div></section>
+<section class="wizard-step hidden" data-step="3"><div class="kicker">Etapa 4 de 4</div><h3>Revisão e envio</h3><p class="dash-muted">Revise as informações antes de enviar a ficha para avaliação. O envio é definitivo e ficará pendente de aprovação.</p><div id="characterReview" class="dash-item"></div></section>
 <div class="wizard-actions"><button type="button" class="btn btn-outline" id="wizardBack">Voltar</button><div class="dash-row"><button type="button" class="btn btn-outline" id="wizardSave">Salvar rascunho</button><button type="button" class="btn btn-dark" id="wizardNext">Continuar</button></div></div><div id="wizardStatus" class="dash-status" role="status"></div></form></div></div></div>
 
 <div class="modal-backdrop" id="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
@@ -575,7 +575,7 @@ document.getElementById('logoutButton').addEventListener('click', async () => {
 });
 
 supabaseClient.auth.onAuthStateChange((_event, session) => {
-  if (session) setTimeout(loadSession, 0);
+  setTimeout(()=>{loadSession();loadGallery();}, 0);
 });
 
 // Galeria pública, ficha em painel e navegação por perfil.
@@ -591,17 +591,218 @@ document.getElementById('gallerySearch').addEventListener('input',()=>{galleryPa
 document.getElementById('galleryPrev').addEventListener('click',()=>{galleryPageIndex=Math.max(0,galleryPageIndex-1);renderGallery()});
 document.getElementById('galleryNext').addEventListener('click',()=>{galleryPageIndex++;renderGallery()});
 function imageMarkup(url,name){return url?`<img class="character-portrait" src="${escapeHtml(url)}" alt="Retrato de ${escapeHtml(name)}" loading="lazy">`:`<div class="character-placeholder">✦</div>`}
-function renderGallery(){const target=document.getElementById('characterGallery');const query=document.getElementById('gallerySearch').value.trim().toLocaleLowerCase('pt-BR');let rows=galleryRows.filter(c=>String(c.name||'').toLocaleLowerCase('pt-BR').includes(query));if(galleryMode==='mine')rows=rows.filter(c=>c.owner_id===currentUserId);const pages=Math.max(1,Math.ceil(rows.length/PAGE_SIZE));galleryPageIndex=Math.min(galleryPageIndex,pages-1);const visible=rows.slice(galleryPageIndex*PAGE_SIZE,(galleryPageIndex+1)*PAGE_SIZE);document.getElementById('galleryTitle').textContent=galleryMode==='mine'?'Meus personagens':'Galeria de semideuses';document.getElementById('galleryDescription').textContent=galleryMode==='mine'?'Acompanhe suas fichas e seus respectivos status.':'Conheça os personagens aprovados e suas jornadas.';document.getElementById('galleryCount').textContent=rows.length+' personagem(ns)';document.getElementById('galleryPage').textContent=`Página ${galleryPageIndex+1} de ${pages}`;document.getElementById('galleryPrev').disabled=galleryPageIndex===0;document.getElementById('galleryNext').disabled=galleryPageIndex>=pages-1;target.innerHTML='';if(!visible.length){target.innerHTML=`<div class="gallery-empty">${galleryMode==='mine'?'Você ainda não possui personagens.':'Nenhum personagem encontrado.'}</div>`;return;}visible.forEach(c=>{const card=document.createElement('article');card.className='character-card';card.innerHTML=`${imageMarkup(c.image_url,c.name)}<div class="character-meta"><h3>${escapeHtml(c.name||'Sem nome')}</h3><p>${escapeHtml(c.divine_parent||'Progenitor não informado')}</p><span class="status-tag">${escapeHtml(c.status||'')}</span></div>`;card.addEventListener('click',()=>openCharacterSheet(c.id));target.appendChild(card);});}
+function renderGallery(){const target=document.getElementById('characterGallery');const query=document.getElementById('gallerySearch').value.trim().toLocaleLowerCase('pt-BR');let rows=galleryRows.filter(c=>String(c.name||'').toLocaleLowerCase('pt-BR').includes(query));if(galleryMode==='mine')rows=rows.filter(c=>c.owner_id===currentUserId);else rows=rows.filter(c=>['approved','dead'].includes(c.status));const pages=Math.max(1,Math.ceil(rows.length/PAGE_SIZE));galleryPageIndex=Math.min(galleryPageIndex,pages-1);const visible=rows.slice(galleryPageIndex*PAGE_SIZE,(galleryPageIndex+1)*PAGE_SIZE);document.getElementById('galleryTitle').textContent=galleryMode==='mine'?'Meus personagens':'Galeria de semideuses';document.getElementById('galleryDescription').textContent=galleryMode==='mine'?'Acompanhe suas fichas e seus respectivos status.':'Conheça os personagens aprovados e suas jornadas.';document.getElementById('galleryCount').textContent=rows.length+' personagem(ns)';document.getElementById('galleryPage').textContent=`Página ${galleryPageIndex+1} de ${pages}`;document.getElementById('galleryPrev').disabled=galleryPageIndex===0;document.getElementById('galleryNext').disabled=galleryPageIndex>=pages-1;target.innerHTML='';if(!visible.length){target.innerHTML=`<div class="gallery-empty">${galleryMode==='mine'?'Você ainda não possui personagens.':'Nenhum personagem encontrado.'}</div>`;return;}visible.forEach(c=>{const card=document.createElement('article');card.className='character-card';card.innerHTML=`${imageMarkup(c.image_url,c.name)}<div class="character-meta"><h3>${escapeHtml(c.name||'Sem nome')}</h3><p>${escapeHtml(c.divine_parent||'Progenitor não informado')}</p><span class="status-tag">${escapeHtml(c.status||'')}</span></div>`;card.addEventListener('click',()=>openCharacterSheet(c.id));target.appendChild(card);});}
 async function loadGallery(){const {data,error}=await supabaseClient.from('characters').select('id,owner_id,name,divine_parent,image_url,status,history,age,birth_city,birth_country,alignment,fatal_flaw,necklace_beads_count').order('name',{ascending:true});if(error){document.getElementById('characterGallery').innerHTML=`<div class="gallery-empty">Não foi possível carregar a galeria: ${escapeHtml(error.message)}</div>`;return;}galleryRows=data||[];renderGallery();}
-async function openCharacterSheet(id){const content=document.getElementById('sheetContent');content.innerHTML='<p class="dash-muted">Carregando ficha...</p>';openOverlay('sheetOverlay');const c=galleryRows.find(x=>x.id===id);if(!c)return;document.getElementById('sheetTitle').textContent=c.name||'Ficha do personagem';const [{data:attrs},{data:skills},{data:items}]=await Promise.all([supabaseClient.from('character_attributes').select('code,level').eq('character_id',id),supabaseClient.from('character_skills').select('skill_id,level').eq('character_id',id),supabaseClient.from('character_inventory').select('name,category,quantity,description').eq('character_id',id)]);const amap=Object.fromEntries((attrs||[]).map(a=>[a.code,Number(a.level)]));const attrHtml=ATTR_CODES.map(code=>{const level=Math.max(0,Math.min(5,amap[code]||0));return `<div class="attribute-row"><span class="attribute-code">${code}</span><span class="attribute-bars">${[1,2,3,4,5].map(n=>`<i class="${n<=level?'filled':''}"></i>`).join('')}</span></div>`}).join('');const skillHtml=(skills||[]).length?(skills||[]).map(x=>`<div class="dash-item">Habilidade ${escapeHtml(x.skill_id)} · nível ${escapeHtml(x.level)}</div>`).join(''):'<p class="dash-muted">Nenhuma habilidade registrada.</p>';const itemHtml=(items||[]).length?(items||[]).map(x=>`<div class="dash-item"><strong>${escapeHtml(x.name||'Item')}</strong><span class="dash-muted">${escapeHtml(x.category)} · quantidade: ${escapeHtml(x.quantity)}</span></div>`).join(''):'<p class="dash-muted">Nenhum item registrado.</p>';content.innerHTML=`<div class="sheet-layout"><div>${imageMarkup(c.image_url,c.name).replace('character-portrait','sheet-cover')}<h3 style="font:600 18px Cinzel;color:#49364d">${escapeHtml(c.name)}</h3><p class="dash-muted">${escapeHtml(c.divine_parent||'')}</p><span class="status-tag">${escapeHtml(c.status)}</span></div><div><div class="sheet-tabs"><button class="active" data-tab="general">Geral</button><button data-tab="history">História</button><button data-tab="skills">Habilidades</button><button data-tab="inventory">Inventário</button></div><section class="sheet-section active" data-section="general"><div class="dash-item"><strong>Informações pessoais</strong><span class="dash-muted">Idade: ${escapeHtml(c.age??'—')} · Origem: ${escapeHtml([c.birth_city,c.birth_country].filter(Boolean).join(', ')||'—')}</span><span class="dash-muted">Alinhamento: ${escapeHtml(c.alignment||'—')} · Falha fatal: ${escapeHtml(c.fatal_flaw||'—')}</span><span class="dash-muted">Colar: ${escapeHtml(c.necklace_beads_count??0)} conta(s)</span></div><h3 style="font:600 15px Cinzel;color:#49364d;margin:18px 0 10px">Atributos</h3><div class="attribute-grid">${attrHtml}</div></section><section class="sheet-section" data-section="history"><p style="white-space:pre-wrap;line-height:1.8;font-size:13px">${escapeHtml(c.history||'História ainda não registrada.')}</p></section><section class="sheet-section" data-section="skills">${skillHtml}</section><section class="sheet-section" data-section="inventory">${itemHtml}</section></div></div>`;content.querySelectorAll('[data-tab]').forEach(b=>b.addEventListener('click',()=>{content.querySelectorAll('[data-tab]').forEach(x=>x.classList.toggle('active',x===b));content.querySelectorAll('[data-section]').forEach(x=>x.classList.toggle('active',x.dataset.section===b.dataset.tab));}));}
-function setWizardStep(step){wizardStep=Math.max(0,Math.min(3,step));document.querySelectorAll('.wizard-step').forEach(s=>s.classList.toggle('hidden',Number(s.dataset.step)!==wizardStep));document.querySelectorAll('#wizardProgress span').forEach((s,i)=>s.classList.toggle('done',i<=wizardStep));document.getElementById('wizardBack').disabled=wizardStep===0;document.getElementById('wizardNext').textContent=wizardStep===3?'Enviar ficha':'Continuar';if(wizardStep===3)renderCharacterReview();}
+async function openCharacterSheet(id){const content=document.getElementById('sheetContent');content.innerHTML='<p class="dash-muted">Carregando ficha...</p>';openOverlay('sheetOverlay');const c=galleryRows.find(x=>x.id===id);if(!c)return;document.getElementById('sheetTitle').textContent=c.name||'Ficha do personagem';const [{data:attrs},{data:skills},{data:items}]=await Promise.all([supabaseClient.from('character_attributes').select('code,level').eq('character_id',id),supabaseClient.from('character_skills').select('skill_id,level').eq('character_id',id),supabaseClient.from('character_inventory').select('name,category,quantity,description').eq('character_id',id)]);const amap=Object.fromEntries((attrs||[]).map(a=>[a.code,Number(a.level)]));const attrHtml=ATTR_CODES.map(code=>{const level=Math.max(0,Math.min(5,amap[code]||0));return `<div class="attribute-row"><span class="attribute-code">${code}</span><span class="attribute-bars">${[1,2,3,4,5].map(n=>`<i class="${n<=level?'filled':''}"></i>`).join('')}</span></div>`}).join('');const skillHtml=(skills||[]).length?(skills||[]).map(x=>`<div class="dash-item">Habilidade ${escapeHtml(x.skill_id)} · nível ${escapeHtml(x.level)}</div>`).join(''):'<p class="dash-muted">Nenhuma habilidade registrada.</p>';const itemHtml=(items||[]).length?(items||[]).map(x=>`<div class="dash-item"><strong>${escapeHtml(x.name||'Item')}</strong><span class="dash-muted">${escapeHtml(x.category)} · quantidade: ${escapeHtml(x.quantity)}</span></div>`).join(''):'<p class="dash-muted">Nenhum item registrado.</p>';content.innerHTML=`<div class="sheet-layout"><div>${imageMarkup(c.image_url,c.name).replace('character-portrait','sheet-cover')}<h3 style="font:600 18px Cinzel;color:#49364d">${escapeHtml(c.name)}</h3><p class="dash-muted">${escapeHtml(c.divine_parent||'')}</p><span class="status-tag">${escapeHtml(c.status)}</span></div><div><div class="sheet-tabs"><button class="active" data-tab="general">Geral</button><button data-tab="history">História</button><button data-tab="skills">Habilidades</button><button data-tab="inventory">Inventário</button></div><section class="sheet-section active" data-section="general"><div class="dash-item"><strong>Informações pessoais</strong><span class="dash-muted">Idade: ${escapeHtml(c.age??'—')} · Origem: ${escapeHtml([c.birth_city,c.birth_country].filter(Boolean).join(', ')||'—')}</span><span class="dash-muted">Alinhamento: ${escapeHtml(c.alignment||'—')} · Falha fatal: ${escapeHtml(c.fatal_flaw||'—')}</span><span class="dash-muted">Colar: ${escapeHtml(c.necklace_beads_count??0)} conta(s)</span></div><h3 style="font:600 15px Cinzel;color:#49364d;margin:18px 0 10px">Atributos</h3><div class="attribute-grid">${attrHtml}</div></section><section class="sheet-section" data-section="history"><p style="white-space:pre-wrap;line-height:1.8;font-size:13px">${escapeHtml(c.history||'História ainda não registrada.')}</p></section><section class="sheet-section" data-section="skills">${skillHtml}</section><section class="sheet-section" data-section="inventory">${itemHtml}</section></div></div>`;if(c.owner_id===currentUserId&&['draft','rejected','approved'].includes(c.status)){const edit=document.createElement('button');edit.className='btn btn-outline';edit.type='button';edit.dataset.editCharacter=c.id;edit.textContent=c.status==='approved'?'Editar imagem e história':'Editar ficha';content.appendChild(edit);}content.querySelectorAll('[data-tab]').forEach(b=>b.addEventListener('click',()=>{content.querySelectorAll('[data-tab]').forEach(x=>x.classList.toggle('active',x===b));content.querySelectorAll('[data-section]').forEach(x=>x.classList.toggle('active',x.dataset.section===b.dataset.tab));}));}
+function setWizardStep(step){wizardStep=Math.max(0,Math.min(3,step));document.querySelectorAll('.wizard-step').forEach(s=>s.classList.toggle('hidden',Number(s.dataset.step)!==wizardStep));document.querySelectorAll('#wizardProgress span').forEach((s,i)=>s.classList.toggle('done',i<=wizardStep));document.getElementById('wizardBack').disabled=wizardStep===0;document.getElementById('wizardNext').textContent=wizardStep===3?(editingStatus==='approved'?'Salvar alterações':'Enviar ficha'):'Continuar';if(wizardStep===3)renderCharacterReview();}
 function renderCharacterReview(){const fields=[['Nome',charName.value],['Idade',charAge.value],['Cidade',charCity.value],['País',charCountry.value],['Alinhamento',charAlignment.value],['Progenitor divino',charParent.value],['Falha fatal',charFlaw.value],['Contas',charBeads.value],['Imagem',charImageMode.value==='url'?charImageUrl.value:(charImageFile.files[0]?.name||'Arquivo não selecionado')],['História',charHistory.value||'Não informada']];document.getElementById('characterReview').innerHTML=fields.map(([k,v])=>`<div><strong>${escapeHtml(k)}:</strong> ${escapeHtml(v||'—')}</div>`).join('');}
-document.getElementById('createCharacterNav').addEventListener('click',()=>{setWizardStep(0);openOverlay('createOverlay')});document.getElementById('charImageMode').addEventListener('change',e=>{document.getElementById('charUploadWrap').classList.toggle('hidden',e.target.value!=='upload');document.getElementById('charUrlWrap').classList.toggle('hidden',e.target.value!=='url')});document.getElementById('charImageFile').addEventListener('change',e=>{const f=e.target.files[0],img=document.getElementById('charImagePreview');if(f){if(f.size>5242880){e.target.value='';alert('A imagem deve ter no máximo 5 MB.');return;}img.src=URL.createObjectURL(f);img.classList.remove('hidden');}});document.getElementById('charImageUrl').addEventListener('input',e=>{const img=document.getElementById('charImagePreview');if(/^https?:\/\//i.test(e.target.value)){img.src=e.target.value;img.classList.remove('hidden')}else img.classList.add('hidden')});document.getElementById('charHistory').addEventListener('input',e=>document.getElementById('historyCounter').textContent=e.target.value.length+' / 2000');document.getElementById('wizardBack').addEventListener('click',()=>setWizardStep(wizardStep-1));document.getElementById('wizardNext').addEventListener('click',()=>{const steps=[['charName','charAge','charCity','charCountry','charAlignment'],['charParent','charFlaw'],[],[]];if(wizardStep<2){for(const id of steps[wizardStep]){const el=document.getElementById(id);if(!el.reportValidity())return;}if(wizardStep===0&&document.getElementById('charImageMode').value==='url'&&!/^https?:\/\//i.test(charImageUrl.value)){setText('wizardStatus','Informe uma URL de imagem válida iniciada por http:// ou https://.');return;}if(wizardStep===0&&document.getElementById('charImageMode').value==='upload'&&!charImageFile.files[0]){setText('wizardStatus','Selecione uma imagem para o personagem.');return;}setText('wizardStatus','');setWizardStep(wizardStep+1);}else if(wizardStep===2){setWizardStep(3);}else{setText('wizardStatus','A interface está pronta para a integração do envio. A próxima etapa conectará este formulário à função create_character_draft e ao envio para avaliação.');}});
-document.getElementById('wizardSave').addEventListener('click',()=>{const draft={name:charName.value,age:charAge.value,city:charCity.value,country:charCountry.value,alignment:charAlignment.value,parent:charParent.value,flaw:charFlaw.value,beads:charBeads.value,history:charHistory.value,imageMode:charImageMode.value,imageUrl:charImageUrl.value,step:wizardStep};localStorage.setItem('semideus-character-draft',JSON.stringify(draft));setText('wizardStatus','Rascunho salvo neste navegador. A sincronização com sua conta será conectada na próxima etapa.');});
-function restoreWizardDraft(){try{const d=JSON.parse(localStorage.getItem('semideus-character-draft')||'null');if(!d)return;charName.value=d.name||'';charAge.value=d.age||'';charCity.value=d.city||'';charCountry.value=d.country||'';charAlignment.value=d.alignment||'';charParent.value=d.parent||'';charFlaw.value=d.flaw||'';charBeads.value=d.beads||'0';charHistory.value=d.history||'';charImageMode.value=d.imageMode||'upload';charImageUrl.value=d.imageUrl||'';document.getElementById('historyCounter').textContent=charHistory.value.length+' / 2000';}catch(e){console.warn('Não foi possível recuperar o rascunho local.',e)}}
-restoreWizardDraft();setWizardStep(0);
+// Criação e edição integradas aos RPCs; os dados sensíveis continuam validados no banco.
+let editingCharacterId = null;
+let editingStatus = 'draft';
+let existingImageUrl = '';
+let busyWizard = false;
+const wizardIds = ['charName','charAge','charCity','charCountry','charAlignment','charParent','charFlaw','charBeads','charHistory'];
+const allowedImageTypes = ['image/jpeg','image/png','image/webp','image/gif'];
+const byId = id => document.getElementById(id);
+function draftLocalKey(){return `semideus-character-draft:${currentUserId || 'anonymous'}`;}
+function wizardValues(){
+  return {
+    p_name: charName.value.trim(),
+    p_divine_parent: charParent.value.trim() || null,
+    p_age: charAge.value.trim() ? Number(charAge.value) : null,
+    p_birth_city: charCity.value.trim() || null,
+    p_birth_country: charCountry.value.trim() || null,
+    p_fatal_flaw: charFlaw.value.trim() || null,
+    p_necklace_beads_count: Number(charBeads.value),
+    p_image_url: existingImageUrl || null,
+    p_alignment: charAlignment.value || null,
+    p_history: charHistory.value || null
+  };
+}
+function restoreWizardDraft(){
+  try {
+    const d=JSON.parse(localStorage.getItem(draftLocalKey()) || 'null');
+    if(!d) return;
+    charName.value=d.name||'';charAge.value=d.age||'';charCity.value=d.city||'';
+    charCountry.value=d.country||'';charAlignment.value=d.alignment||'';
+    charParent.value=d.parent||'';charFlaw.value=d.flaw||'';
+    charBeads.value=d.beads??'0';charHistory.value=d.history||'';
+    charImageMode.value=d.imageMode||'upload';charImageUrl.value=d.imageUrl||'';
+    editingCharacterId=d.id||null;editingStatus=d.status||'draft';
+    existingImageUrl=d.savedImageUrl||'';
+    updateImageMode();updateImagePreview();
+    byId('historyCounter').textContent=charHistory.value.length+' / 2000';
+  } catch(err){console.warn('Rascunho local indisponível',err);}
+}
+function persistLocalDraft(){
+  const d={name:charName.value,age:charAge.value,city:charCity.value,
+    country:charCountry.value,alignment:charAlignment.value,parent:charParent.value,
+    flaw:charFlaw.value,beads:charBeads.value,history:charHistory.value,
+    imageMode:charImageMode.value,imageUrl:charImageUrl.value,
+    savedImageUrl:existingImageUrl,id:editingCharacterId,status:editingStatus,step:wizardStep};
+  try {localStorage.setItem(draftLocalKey(),JSON.stringify(d));}catch(e){console.warn(e);}
+}
+function updateImageMode(){
+  byId('charUploadWrap').classList.toggle('hidden',charImageMode.value!=='upload');
+  byId('charUrlWrap').classList.toggle('hidden',charImageMode.value!=='url');
+}
+function updateImagePreview(){
+  const img=byId('charImagePreview');
+  const url=charImageMode.value==='url' ? charImageUrl.value.trim() : existingImageUrl;
+  if(/^https?:\/\//i.test(url)){img.src=url;img.classList.remove('hidden');}
+  else {img.removeAttribute('src');img.classList.add('hidden');}
+}
+function resetWizard(){
+  byId('characterWizard').reset();
+  editingCharacterId=null;editingStatus='draft';existingImageUrl='';
+  byId('charImagePreview').removeAttribute('src');byId('charImagePreview').classList.add('hidden');
+  byId('historyCounter').textContent='0 / 2000';
+  byId('createTitle').textContent='Criar personagem';
+  byId('charName').disabled=false;byId('charAge').disabled=false;
+  for(const id of wizardIds) byId(id).disabled=false;
+  byId('charImageMode').disabled=false;byId('charImageFile').disabled=false;
+  byId('charImageUrl').disabled=false;
+  updateImageMode();setWizardStep(0);setText('wizardStatus','');
+}
+function loadCharacterIntoWizard(c){
+  resetWizard();editingCharacterId=c.id;editingStatus=c.status;
+  charName.value=c.name||'';charAge.value=c.age??'';
+  charCity.value=c.birth_city||'';charCountry.value=c.birth_country||'';
+  charAlignment.value=c.alignment||'';charParent.value=c.divine_parent||'';
+  charFlaw.value=c.fatal_flaw||'';charBeads.value=c.necklace_beads_count??0;
+  charHistory.value=c.history||'';existingImageUrl=c.image_url||'';
+  charImageMode.value='url';charImageUrl.value=c.image_url||'';
+  byId('historyCounter').textContent=charHistory.value.length+' / 2000';
+  byId('createTitle').textContent=c.status==='approved'?'Editar imagem e história':'Editar rascunho';
+  if(c.status==='approved'){
+    for(const id of ['charName','charAge','charCity','charCountry','charAlignment','charParent','charFlaw','charBeads']) byId(id).disabled=true;
+  }
+  updateImageMode();updateImagePreview();setWizardStep(0);openOverlay('createOverlay');
+}
+function openCreateCharacter(){
+  if(!currentUserId){openModal();return;}
+  resetWizard();restoreWizardDraft();openOverlay('createOverlay');
+}
+byId('createCharacterNav').addEventListener('click',openCreateCharacter);
+byId('charImageMode').addEventListener('change',()=>{updateImageMode();updateImagePreview();});
+byId('charImageFile').addEventListener('change',e=>{
+  const f=e.target.files[0],img=byId('charImagePreview');
+  if(!f)return;
+  if(f.size>5242880||!allowedImageTypes.includes(f.type)){
+    e.target.value='';setText('wizardStatus','Arquivo inválido. Use JPEG, PNG, WebP ou GIF com até 5 MB.');return;
+  }
+  img.src=URL.createObjectURL(f);img.classList.remove('hidden');
+});
+byId('charImageUrl').addEventListener('input',updateImagePreview);
+byId('charHistory').addEventListener('input',e=>byId('historyCounter').textContent=e.target.value.length+' / 2000');
+byId('wizardBack').addEventListener('click',()=>setWizardStep(wizardStep-1));
+function validateForSubmission(){
+  if(!charName.value.trim())throw Error('Informe o nome do personagem.');
+  if(!Number.isSafeInteger(Number(charAge.value))||Number(charAge.value)<=0)throw Error('Informe uma idade válida.');
+  for(const [id,label] of [['charCity','cidade'],['charCountry','país'],['charAlignment','alinhamento'],['charParent','progenitor divino'],['charFlaw','falha fatal']]){
+    if(!byId(id).value.trim())throw Error('Informe '+label+'.');
+  }
+  if(charHistory.value.length>2000)throw Error('A história ultrapassou 2.000 caracteres.');
+  if(![0,1,2].includes(Number(charBeads.value)))throw Error('Quantidade de contas inválida.');
+  if(charImageMode.value==='url'&&!/^https?:\/\//i.test(charImageUrl.value.trim()))throw Error('Informe uma URL de imagem HTTP(S).');
+  if(charImageMode.value==='upload'&&!charImageFile.files[0]&&!existingImageUrl)throw Error('Selecione uma imagem.');
+}
+async function resolveImageUrl(){
+  if(charImageMode.value==='url'){
+    const url=charImageUrl.value.trim();
+    if(url && !/^https?:\/\//i.test(url))throw Error('A URL da imagem precisa começar com https:// ou http://.');
+    return url || null;
+  }
+  const file=charImageFile.files[0];
+  if(!file)return existingImageUrl||null;
+  if(file.size>5242880||!allowedImageTypes.includes(file.type))throw Error('Imagem inválida: formatos aceitos JPEG, PNG, WebP e GIF, até 5 MB.');
+  const ext={'image/jpeg':'jpg','image/png':'png','image/webp':'webp','image/gif':'gif'}[file.type];
+  const path=`${currentUserId}/${crypto.randomUUID()}.${ext}`;
+  const {error}=await supabaseClient.storage.from('character-images').upload(path,file,{contentType:file.type,upsert:false});
+  if(error)throw Error('Falha no envio da imagem: '+error.message);
+  return supabaseClient.storage.from('character-images').getPublicUrl(path).data.publicUrl;
+}
+function getRpcCharacterId(result){
+  if(typeof result==='string'&&/^[a-f\d-]{36}$/i.test(result))return result;
+  if(!result||typeof result!=='object')return null;
+  for(const v of [result.character_id,result.id,result.character?.id,result.data?.id,result.data?.character_id]){
+    if(typeof v==='string'&&/^[a-f\d-]{36}$/i.test(v))return v;
+  }
+  return null;
+}
+async function saveCharacterDraft({submit=false}={}){
+  if(busyWizard)return;
+  if(!currentUserId){openModal();return;}
+  if(!charName.value.trim()){
+    persistLocalDraft();setText('wizardStatus','Informe um nome para salvar o rascunho no Supabase. Os dados atuais foram preservados neste navegador.');return;
+  }
+  busyWizard=true;byId('wizardSave').disabled=true;byId('wizardNext').disabled=true;
+  setText('wizardStatus',submit?'Enviando ficha...':'Salvando rascunho...');
+  try{
+    if(submit)validateForSubmission();
+    const imageUrl=await resolveImageUrl();
+    const values={...wizardValues(),p_image_url:imageUrl};
+    let result;
+    if(editingStatus==='approved'){
+      if(!editingCharacterId)throw Error('Ficha aprovada não identificada.');
+      const {data,error}=await supabaseClient.rpc('update_approved_character_profile',{
+        p_character_id:editingCharacterId,p_image_url:values.p_image_url,p_history:values.p_history
+      });if(error)throw error;result=data;
+    }else{
+      const rpc=editingCharacterId?'update_character_draft':'create_character_draft';
+      const args=editingCharacterId?{p_character_id:editingCharacterId,...values}:values;
+      const {data,error}=await supabaseClient.rpc(rpc,args);
+      if(error)throw error;
+      result=data;
+      editingCharacterId=editingCharacterId||getRpcCharacterId(result);
+      editingStatus='draft';
+      if(!editingCharacterId){
+        const {data:match,error:lookupError}=await supabaseClient.from('characters')
+          .select('id').eq('owner_id',currentUserId).eq('status','draft')
+          .eq('name',values.p_name).order('created_at',{ascending:false}).limit(1);
+        if(!lookupError&&match?.length)editingCharacterId=match[0].id;
+      }
+    }
+    existingImageUrl=imageUrl||'';
+    charImageFile.value='';
+    if(imageUrl){charImageMode.value='url';charImageUrl.value=imageUrl;updateImageMode();updateImagePreview();}
+    if(submit){
+      if(!editingCharacterId)throw Error('Rascunho salvo, mas não foi possível identificar sua ficha para enviá-la. Abra-a em Meus personagens e tente novamente.');
+      const {error}=await supabaseClient.rpc('submit_character_for_review',{p_character_id:editingCharacterId});
+      if(error)throw error;
+      editingStatus='pending';
+      localStorage.removeItem(draftLocalKey());
+      setText('wizardStatus','Ficha enviada para avaliação.');
+      closeOverlay('createOverlay');
+    }else{
+      persistLocalDraft();
+      setText('wizardStatus',editingStatus==='approved'?'Imagem e história atualizadas.':'Rascunho salvo na sua conta.');
+    }
+    await loadGallery();
+    if(typeof loadAdminCharacters==='function'&&adminArea.style.display==='block')await loadAdminCharacters();
+  }catch(err){
+    persistLocalDraft();setText('wizardStatus','Não foi possível concluir: '+(err?.message||String(err)));
+  }finally{busyWizard=false;byId('wizardSave').disabled=false;byId('wizardNext').disabled=false;}
+}
+byId('wizardSave').addEventListener('click',()=>saveCharacterDraft());
+byId('wizardNext').addEventListener('click',()=>{
+  if(wizardStep<3){setText('wizardStatus','');setWizardStep(wizardStep+1);return;}
+  if(editingStatus==='approved')saveCharacterDraft();
+  else saveCharacterDraft({submit:true});
+});
+// Permite retomar um rascunho ou editar os campos permitidos de uma ficha aprovada.
+byId('sheetContent').addEventListener('click',event=>{
+  const edit=event.target.closest('[data-edit-character]');
+  if(!edit)return;
+  const c=galleryRows.find(x=>x.id===edit.dataset.editCharacter);
+  if(!c||c.owner_id!==currentUserId||!['draft','rejected','approved'].includes(c.status))return;
+  closeOverlay('sheetOverlay');loadCharacterIntoWizard(c);
+});
+// O painel é aberto somente após autenticação para evitar salvar dados de outro usuário.
+setWizardStep(0);
 
 loadSession();
+loadGallery();
 </script>
 </body>
 </html>
