@@ -222,7 +222,7 @@ body:before{content:"";position:fixed;inset:0;z-index:-1;background:linear-gradi
   font:600 clamp(30px,3.4vw,38px) Cinzel,Georgia,serif;
   letter-spacing:.3px;
 }
-.ambient-intro{display:none!important}
+.ambient-intro{display:block!important;max-width:820px;margin:0 0 30px!important}
 .chronicle-heading{
   display:flex;
   justify-content:center;
@@ -403,6 +403,65 @@ body:before{content:"";position:fixed;inset:0;z-index:-1;background:linear-gradi
  .level-tag{font-size:9px}
 }
 
+
+
+/* Padronização editorial de todo o conteúdo */
+.page:not(#page-pantheon) > .kicker{
+  margin:0 0 8px!important;color:#986b58;font:700 10px/1.4 Inter,Arial,sans-serif!important;
+  letter-spacing:2px;text-transform:uppercase;text-align:left
+}
+.page:not(#page-pantheon) > h2{
+  margin:0 0 13px!important;padding:0 0 14px!important;
+  border-bottom:1px solid rgba(177,132,98,.48);
+  color:#49334f!important;font:600 clamp(27px,3.2vw,35px)/1.2 Cinzel,Georgia,serif!important;
+  letter-spacing:.15px;text-align:left
+}
+.page:not(#page-pantheon) > .lead{
+  max-width:900px;margin:0 0 25px!important;color:#5c5050!important;
+  font:400 14px/1.85 Inter,Arial,sans-serif!important
+}
+.system-detail-page .system-back{margin-bottom:23px}
+.system-detail-page .rules-copy{margin:18px 0 0;max-width:940px}
+.system-subheading{margin:34px 0 13px!important;text-align:left!important}
+.system-subheading h3{display:flex;align-items:center;gap:12px;margin:0!important;color:#654653!important;
+  font:600 clamp(18px,2.1vw,22px)/1.35 Cinzel,Georgia,serif!important}
+.system-subheading h3:after{content:"";height:1px;flex:1;background:linear-gradient(90deg,#c49a76,transparent)}
+.system-subheading p{margin:7px 0 0!important;max-width:800px;color:#746466!important;font:400 12px/1.7 Inter,Arial,sans-serif!important}
+.table-wrap{margin:14px 0 27px!important;border:1px solid #d6b99a!important;border-radius:10px!important;
+  background:rgba(255,252,245,.88)!important;box-shadow:0 4px 15px rgba(75,48,54,.055)!important}
+.rules-table{font:400 12.5px/1.7 Inter,Arial,sans-serif!important;color:#51464a!important}
+.rules-table th,.rules-table td{padding:12px 14px!important}
+.rules-table thead th{background:#ead9c5!important;color:#604652!important;font-weight:700!important}
+.rules-table tbody tr:nth-child(even){background:rgba(239,226,208,.34)}
+.attribute-section{margin:34px 0 39px!important;padding:0 0 3px!important}
+.attribute-section h3{display:flex;align-items:center;gap:12px;margin:0 0 7px!important;padding:0!important;
+  color:#654653!important;font:600 clamp(20px,2.3vw,24px)/1.35 Cinzel,Georgia,serif!important}
+.attribute-section h3:after{content:"";height:1px;flex:1;background:linear-gradient(90deg,#c49a76,transparent)}
+.attribute-description{margin:0 0 14px!important;color:#5c5050!important;font:400 13.5px/1.8 Inter,Arial,sans-serif!important}
+.attribute-table-wrap{margin:0 0 0!important}
+.attribute-table tbody th{background:rgba(234,216,195,.52)!important;color:#805a4e!important}
+.strength-note{margin:30px 0 5px!important}
+.ambient-page{padding:27px clamp(18px,3vw,35px)!important}
+.ambient-title{margin:0 0 25px!important}
+.chronicle{margin:0 auto;max-width:1000px}
+.chronicle-heading{justify-content:flex-start!important;gap:0!important;margin:0 0 14px!important;padding:0!important}
+.chronicle-heading h3{display:flex;align-items:center;gap:13px;width:100%;padding:0 0 10px!important;
+  border:0!important;border-bottom:1px solid rgba(177,132,98,.48)!important;border-radius:0!important;
+  background:none!important;color:#654653!important;text-align:left!important;
+  font:600 clamp(20px,2.3vw,24px)/1.35 Cinzel,Georgia,serif!important}
+.chronicle-heading h3:after{content:"";height:1px;flex:1;background:linear-gradient(90deg,#c49a76,transparent)}
+.chronicle-art{margin:0 0 21px!important}
+.chronicle-text{max-width:940px;color:#51464a!important;font:400 13.5px/1.9 Inter,Arial,sans-serif!important}
+.chronicle-divider{margin:34px auto 30px!important;max-width:1000px}
+@media(max-width:650px){
+ .page:not(#page-pantheon) > h2{font-size:27px!important}
+ .page:not(#page-pantheon) > .lead{font-size:13px!important}
+ .rules-table{font-size:11.5px!important}
+ .rules-table th,.rules-table td{padding:10px 11px!important}
+ .chronicle-text{font-size:13px!important}
+ .ambient-page{padding:22px 16px!important}
+}
+
 </style>
 </head>
 <body><div class="sky"><div class="sun-disc"></div><div class="distant-ridge"></div><div class="pine-line"></div></div><div class="site">
@@ -497,6 +556,7 @@ body:before{content:"";position:fixed;inset:0;z-index:-1;background:linear-gradi
 <section class="page ambient-page" id="page-ambientacao">
 <div class="kicker">Crônicas do Acampamento Meio-Sangue</div>
 <h2 class="ambient-title">Ambientação</h2>
+<p class="lead ambient-intro">Conheça os acontecimentos que marcaram a história do Acampamento Meio-Sangue, desde a guerra contra os Titãs até os anos de calmaria que moldaram uma nova geração de semideuses.</p>
 <article class="chronicle">
 <header class="chronicle-heading">
 <h3>As Cinzas da Colina</h3>
