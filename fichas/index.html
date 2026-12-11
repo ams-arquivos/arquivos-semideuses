@@ -36,8 +36,7 @@ a{color:inherit;text-decoration:none}button,input{font:inherit}.shell{width:min(
     </a>
     <div class="top-actions">
       <a class="text-link" href="../">Voltar ao site principal</a>
-      <button class="btn btn-ghost" type="button" data-open="login">Entrar</button>
-      <button class="btn btn-gold" type="button" data-open="register">Criar conta</button>
+      <button class="btn btn-gold" type="button" data-discord-login>Entrar com Discord</button>
     </div>
   </header>
 
@@ -70,11 +69,11 @@ a{color:inherit;text-decoration:none}button,input{font:inherit}.shell{width:min(
         </section>
         <section class="login-card">
           <h3>Entre para sua jornada</h3>
-          <p>Jogadores cadastrados poderão acessar suas fichas. Novos jogadores poderão criar uma conta para iniciar o registro de seus personagens.</p>
-          <div class="login-actions"><button class="btn btn-dark" type="button" data-open="login">Acessar minha conta</button><button class="btn btn-outline" type="button" data-open="register">Criar cadastro</button></div>
+          <p>Entre com sua conta Discord para acessar o portal. No primeiro acesso, seu perfil será criado automaticamente como Jogador.</p>
+          <div class="login-actions"><button class="btn btn-dark" type="button" data-discord-login>Entrar com Discord</button></div>
         </section>
       </div>
-      <div class="notice"><strong>Prévia de desenvolvimento:</strong> esta é a primeira estrutura visual do Portal. Cadastro, autenticação, banco de dados, publicação de fichas e progressão automática ainda serão conectados ao Supabase. Não utilize senhas reais nesta versão demonstrativa.</div>
+      <div class="notice" id="portalNotice"><strong>Acesso pelo Discord:</strong> utilize sua conta Discord para entrar. No primeiro acesso, seu perfil será criado automaticamente como Jogador.</div>
     </div>
   </main>
   <footer class="footer">ARQUIVOS DOS SEMIDEUSES · ACAMPAMENTO MEIO-SANGUE</footer>
@@ -82,27 +81,116 @@ a{color:inherit;text-decoration:none}button,input{font:inherit}.shell{width:min(
 
 <div class="modal-backdrop" id="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
   <div class="modal">
-    <div class="modal-head"><h2 id="modalTitle">Acessar conta</h2><button class="close" type="button" aria-label="Fechar" id="closeModal">×</button></div>
+    <div class="modal-head">
+      <h2 id="modalTitle">Entrar no portal</h2>
+      <button class="close" type="button" aria-label="Fechar" id="closeModal">×</button>
+    </div>
     <div class="modal-body">
-      <form id="accountForm">
-        <div class="field"><label for="email">E-mail</label><input id="email" type="email" placeholder="seu@email.com" autocomplete="off" required></div>
-        <div class="field"><label for="password">Senha</label><input id="password" type="password" placeholder="Senha (somente demonstração)" autocomplete="off" required></div>
-        <button class="btn btn-dark" type="submit" id="submitLabel" style="width:100%">Entrar</button>
-      </form>
-      <div class="modal-status" id="modalStatus">A interface está pronta, mas a autenticação ainda não foi conectada. Não insira credenciais reais nesta prévia.</div>
-      <p class="modal-note">A próxima etapa será integrar este formulário à autenticação do Supabase, com recuperação de senha e controle de permissões.</p>
+      <p style="font-size:13px;color:#71656c;line-height:1.7;margin-top:0">
+        Acesse sua conta utilizando a autenticação oficial do Discord.
+        No primeiro acesso, seu perfil será criado automaticamente.
+      </p>
+      <button class="btn btn-dark" type="button" id="discordLogin" style="width:100%">
+        Entrar com Discord
+      </button>
+      <div class="modal-status" id="modalStatus" role="status" aria-live="polite"></div>
+      <p class="modal-note">O portal não solicita nem armazena sua senha do Discord. A autenticação é realizada pelo próprio Discord e pelo Supabase.</p>
     </div>
   </div>
 </div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
-const modal=document.getElementById('modal'), title=document.getElementById('modalTitle'), submit=document.getElementById('submitLabel'), statusBox=document.getElementById('modalStatus'), form=document.getElementById('accountForm');
-function openModal(mode){modal.classList.add('open');statusBox.classList.remove('show');title.textContent=mode==='register'?'Criar cadastro':'Acessar conta';submit.textContent=mode==='register'?'Criar conta':'Entrar';form.reset();}
-function closeModal(){modal.classList.remove('open');}
-document.querySelectorAll('[data-open]').forEach(b=>b.addEventListener('click',()=>openModal(b.dataset.open)));
-document.getElementById('closeModal').addEventListener('click',closeModal);
-modal.addEventListener('click',e=>{if(e.target===modal)closeModal();});
-document.addEventListener('keydown',e=>{if(e.key==='Escape')closeModal();});
-form.addEventListener('submit',e=>{e.preventDefault();statusBox.classList.add('show');});
+/* Substitua o valor da chave pela chave publishable/anon do Supabase.
+   Nunca coloque a chave service_role neste arquivo. */
+const SUPABASE_URL = 'https://xpxzicimcegqstmuhjtr.supabase.co';
+const SUPABASE_ANON_KEY = 'sb_publishable_3NhNguIAcoQF2EQyK9zSlg_P6-3QTx4';
+
+const modal = document.getElementById('modal');
+const statusBox = document.getElementById('modalStatus');
+const portalNotice = document.getElementById('portalNotice');
+const discordButton = document.getElementById('discordLogin');
+let supabaseClient = null;
+
+function showStatus(message) {
+  statusBox.textContent = message;
+  statusBox.classList.add('show');
+}
+function openModal() {
+  modal.classList.add('open');
+  statusBox.classList.remove('show');
+}
+function closeModal() {
+  modal.classList.remove('open');
+}
+
+document.querySelectorAll('[data-discord-login]').forEach(button => {
+  button.addEventListener('click', openModal);
+});
+document.getElementById('closeModal').addEventListener('click', closeModal);
+modal.addEventListener('click', event => {
+  if (event.target === modal) closeModal();
+});
+document.addEventListener('keydown', event => {
+  if (event.key === 'Escape') closeModal();
+});
+
+function initializeSupabase() {
+  if (!window.supabase || !window.supabase.createClient) {
+    showStatus('Não foi possível carregar a biblioteca de autenticação. Atualize a página e tente novamente.');
+    return false;
+  }
+  if (!SUPABASE_ANON_KEY || SUPABASE_ANON_KEY.startsWith('COLE_AQUI')) {
+    showStatus('Falta inserir a chave publishable/anon do Supabase neste arquivo.');
+    return false;
+  }
+  if (!supabaseClient) {
+    supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+  }
+  return true;
+}
+
+async function loginWithDiscord() {
+  if (!initializeSupabase()) return;
+  discordButton.disabled = true;
+  discordButton.textContent = 'Redirecionando para o Discord...';
+
+  const { error } = await supabaseClient.auth.signInWithOAuth({
+    provider: 'discord',
+    options: {
+      redirectTo: window.location.origin + window.location.pathname
+    }
+  });
+
+  if (error) {
+    showStatus('Não foi possível iniciar o acesso pelo Discord: ' + error.message);
+    discordButton.disabled = false;
+    discordButton.textContent = 'Entrar com Discord';
+  }
+}
+discordButton.addEventListener('click', loginWithDiscord);
+
+async function checkSession() {
+  if (!initializeSupabase()) return;
+  const { data, error } = await supabaseClient.auth.getSession();
+  if (error) {
+    portalNotice.textContent = 'Não foi possível verificar sua sessão. Tente entrar novamente.';
+    return;
+  }
+  if (data.session) {
+    const user = data.session.user;
+    const displayName = user.user_metadata?.full_name ||
+      user.user_metadata?.name ||
+      user.user_metadata?.user_name || 'semideus';
+    portalNotice.textContent = 'Sessão iniciada como ' + displayName +
+      '. A área pessoal e as fichas serão disponibilizadas nas próximas etapas de integração.';
+    document.querySelectorAll('[data-discord-login]').forEach(button => {
+      button.textContent = 'Conectado ao Discord';
+      button.disabled = true;
+    });
+  }
+}
+checkSession();
 </script>
 </body>
 </html>
