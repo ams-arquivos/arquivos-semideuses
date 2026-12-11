@@ -42,7 +42,12 @@ a{color:inherit;text-decoration:none}button,input{font:inherit}.shell{width:min(
 .role-pill{display:inline-block;padding:5px 8px;border-radius:20px;background:#efe2d3;color:#624a54;font-size:10px;font-weight:700}
 @media(max-width:760px){.dashboard-grid{grid-template-columns:1fr}}
 
-</style>
+
+.character-choice{display:flex;align-items:center;gap:10px;padding:9px 10px;border:1px solid var(--line);border-radius:9px;background:#fffaf4;font-size:12px}
+.character-choice input{width:16px;height:16px;accent-color:#70536f}
+.character-choice span{flex:1}.character-choice small{color:var(--muted)}
+.individual-amount-row{display:grid;grid-template-columns:1fr 110px;gap:8px;align-items:center}
+\n</style>
 </head>
 <body>
 <div class="shell">
@@ -125,10 +130,23 @@ a{color:inherit;text-decoration:none}button,input{font:inherit}.shell{width:min(
           <section class="dash-card">
             <h3>Conceder Kleos</h3>
             <form id="grantKleosForm" class="dash-form">
-              <select id="grantCharacter" required><option value="">Selecione um personagem</option></select>
-              <input id="grantAmount" type="number" min="1" step="1" placeholder="Quantidade de Kleos" required>
+              <input id="characterSearch" type="search" placeholder="Pesquisar personagem pelo nome..." autocomplete="off">
+              <div class="dash-row" style="justify-content:space-between">
+                <span class="dash-muted" id="selectionCount">0 personagens selecionados</span>
+                <button class="btn btn-outline" type="button" id="selectVisible">Selecionar resultados</button>
+              </div>
+              <div id="grantCharacterList" class="dash-list" style="max-height:260px;overflow:auto;padding:2px"></div>
+              <label for="grantMode" class="dash-muted">Modo de concessão</label>
+              <select id="grantMode">
+                <option value="uniform">Mesmo valor para todos</option>
+                <option value="individual">Valor individual por personagem</option>
+              </select>
+              <div id="uniformAmountWrap">
+                <input id="grantAmount" type="number" min="1" step="1" placeholder="Quantidade de Kleos para cada personagem">
+              </div>
+              <div id="individualAmounts" class="dash-list" style="display:none"></div>
               <input id="grantReason" type="text" maxlength="500" placeholder="Motivo da concessão" required>
-              <button class="btn btn-dark" type="submit">Conceder Kleos</button>
+              <button class="btn btn-dark" type="submit">Conceder Kleos aos selecionados</button>
             </form>
             <div id="kleosStatus" class="dash-status" aria-live="polite"></div>
           </section>
@@ -259,30 +277,92 @@ async function loadAdminUsers() {
   if (!data.length) target.textContent = 'Nenhum usuário encontrado.';
 }
 
+let adminCharacters = [];
+const selectedCharacterIds = new Set();
+
+function filteredCharacters() {
+  const query = document.getElementById('characterSearch').value.trim().toLocaleLowerCase('pt-BR');
+  return adminCharacters.filter(character =>
+    String(character.name || '').toLocaleLowerCase('pt-BR').includes(query)
+  );
+}
+
+function renderGrantCharacterList() {
+  const target = document.getElementById('grantCharacterList');
+  const visible = filteredCharacters();
+  target.innerHTML = '';
+
+  if (!visible.length) {
+    target.textContent = 'Nenhum personagem encontrado.';
+  } else {
+    visible.forEach(character => {
+      const label = document.createElement('label');
+      label.className = 'character-choice';
+      const checkbox = document.createElement('input');
+      checkbox.type = 'checkbox';
+      checkbox.checked = selectedCharacterIds.has(character.id);
+      checkbox.addEventListener('change', () => {
+        if (checkbox.checked) selectedCharacterIds.add(character.id);
+        else selectedCharacterIds.delete(character.id);
+        renderGrantCharacterList();
+      });
+      const name = document.createElement('span');
+      name.textContent = character.name || 'Personagem sem nome';
+      const status = document.createElement('small');
+      status.textContent = character.status || '';
+      label.append(checkbox, name, status);
+      target.appendChild(label);
+    });
+  }
+
+  document.getElementById('selectionCount').textContent =
+    selectedCharacterIds.size + (selectedCharacterIds.size === 1 ? ' personagem selecionado' : ' personagens selecionados');
+  renderIndividualAmounts();
+}
+
+function renderIndividualAmounts() {
+  const container = document.getElementById('individualAmounts');
+  if (!container) return;
+  container.innerHTML = '';
+  const selected = adminCharacters
+    .filter(character => selectedCharacterIds.has(character.id))
+    .sort((a,b) => String(a.name).localeCompare(String(b.name), 'pt-BR'));
+  selected.forEach(character => {
+    const row = document.createElement('label');
+    row.className = 'individual-amount-row';
+    const name = document.createElement('span');
+    name.textContent = character.name || 'Personagem sem nome';
+    name.style.fontSize = '12px';
+    const amount = document.createElement('input');
+    amount.type = 'number';
+    amount.min = '1';
+    amount.step = '1';
+    amount.required = true;
+    amount.placeholder = 'Kleos';
+    amount.dataset.characterId = character.id;
+    row.append(name, amount);
+    container.appendChild(row);
+  });
+}
+
 async function loadAdminCharacters() {
   const target = document.getElementById('charactersList');
   const { data, error } = await supabaseClient
     .from('characters')
     .select('id, name, status, owner_id')
-    .order('created_at', { ascending: false });
+    .order('name', { ascending: true });
 
   if (error) {
     target.textContent = 'Não foi possível carregar fichas: ' + error.message;
+    document.getElementById('grantCharacterList').textContent = 'Não foi possível carregar personagens.';
     return;
   }
+  adminCharacters = data || [];
   target.innerHTML = '';
-  const grantSelect = document.getElementById('grantCharacter');
-  grantSelect.innerHTML = '<option value="">Selecione um personagem</option>';
-  data.forEach(character => {
-    const option = document.createElement('option');
-    option.value = character.id;
-    option.textContent = character.name + ' (' + character.status + ')';
-    grantSelect.appendChild(option);
-
+  adminCharacters.forEach(character => {
     const item = document.createElement('div');
     item.className = 'dash-item';
-    item.innerHTML = `<div><strong>${escapeHtml(character.name)}</strong> <span class="role-pill">${escapeHtml(character.status)}</span></div>
-      <div class="dash-row"></div>`;
+    item.innerHTML = `<div><strong>${escapeHtml(character.name)}</strong> <span class="role-pill">${escapeHtml(character.status)}</span></div><div class="dash-row"></div>`;
     const actions = item.querySelector('.dash-row');
     if (['pending','rejected'].includes(character.status)) {
       const approve = document.createElement('button');
@@ -297,8 +377,21 @@ async function loadAdminCharacters() {
     }
     target.appendChild(item);
   });
-  if (!data.length) target.textContent = 'Ainda não existem fichas cadastradas.';
+  if (!adminCharacters.length) target.textContent = 'Ainda não existem fichas cadastradas.';
+  renderGrantCharacterList();
 }
+
+document.getElementById('characterSearch').addEventListener('input', renderGrantCharacterList);
+document.getElementById('selectVisible').addEventListener('click', () => {
+  filteredCharacters().forEach(character => selectedCharacterIds.add(character.id));
+  renderGrantCharacterList();
+});
+document.getElementById('grantMode').addEventListener('change', event => {
+  const individual = event.target.value === 'individual';
+  document.getElementById('uniformAmountWrap').style.display = individual ? 'none' : 'block';
+  document.getElementById('individualAmounts').style.display = individual ? 'grid' : 'none';
+  renderIndividualAmounts();
+});
 
 async function reviewCharacter(id, action) {
   if (action === 'reject') {
@@ -317,23 +410,56 @@ async function reviewCharacter(id, action) {
 
 document.getElementById('grantKleosForm').addEventListener('submit', async event => {
   event.preventDefault();
-  const characterId = document.getElementById('grantCharacter').value;
-  const amount = Number(document.getElementById('grantAmount').value);
+  const selected = adminCharacters.filter(character => selectedCharacterIds.has(character.id));
   const reason = document.getElementById('grantReason').value.trim();
-  if (!characterId || !Number.isSafeInteger(amount) || amount <= 0 || !reason) {
-    setText('kleosStatus', 'Informe personagem, quantidade válida e motivo.');
+  const mode = document.getElementById('grantMode').value;
+
+  if (!selected.length || !reason) {
+    setText('kleosStatus', 'Selecione ao menos um personagem e informe o motivo.');
     return;
   }
+
+  let grants;
+  if (mode === 'uniform') {
+    const amount = Number(document.getElementById('grantAmount').value);
+    if (!Number.isSafeInteger(amount) || amount <= 0) {
+      setText('kleosStatus', 'Informe uma quantidade inteira e positiva de Kleos.');
+      return;
+    }
+    grants = selected.map(character => ({ character_id: character.id, amount }));
+  } else {
+    const inputs = [...document.querySelectorAll('#individualAmounts input[data-character-id]')];
+    if (inputs.length !== selected.length || inputs.some(input => !Number.isSafeInteger(Number(input.value)) || Number(input.value) <= 0)) {
+      setText('kleosStatus', 'Informe uma quantidade válida para cada personagem selecionado.');
+      return;
+    }
+    grants = inputs.map(input => ({ character_id: input.dataset.characterId, amount: Number(input.value) }));
+  }
+
+  const confirmation = grants.map(grant => {
+    const character = adminCharacters.find(item => item.id === grant.character_id);
+    return `${character?.name || 'Personagem'}: ${grant.amount} Kleos`;
+  }).join('\n');
+  if (!confirm(`Confirmar concessão de Kleos?\n\n${confirmation}\n\nMotivo: ${reason}`)) return;
+
   const button = event.currentTarget.querySelector('button[type="submit"]');
   button.disabled = true;
-  const { error } = await supabaseClient.rpc('admin_grant_kleos', {
-    p_character_id: characterId, p_amount: amount, p_reason: reason
+  const { error } = await supabaseClient.rpc('admin_bulk_grant_kleos', {
+    p_grants: grants,
+    p_reason: reason
   });
-  setText('kleosStatus', error ? 'Erro ao conceder Kleos: ' + error.message : 'Concessão registrada com sucesso.');
+  setText('kleosStatus', error
+    ? 'Erro ao conceder Kleos: ' + error.message
+    : `Concessão registrada para ${grants.length} personagem(ns). Cada movimentação foi registrada individualmente no histórico.`);
   button.disabled = false;
-  if (!error) event.currentTarget.reset();
+  if (!error) {
+    selectedCharacterIds.clear();
+    event.currentTarget.reset();
+    document.getElementById('uniformAmountWrap').style.display = 'block';
+    document.getElementById('individualAmounts').style.display = 'none';
+    renderGrantCharacterList();
+  }
 });
-
 let currentUserId = null;
 
 async function loadSession() {
