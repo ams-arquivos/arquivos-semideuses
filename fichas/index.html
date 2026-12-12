@@ -83,6 +83,62 @@ a{color:inherit;text-decoration:none}button,input{font:inherit}.shell{width:min(
 .admin-overlay-panel{width:min(1050px,100%)}
 @media(max-width:600px){.top-actions{gap:5px}.account-identity{display:none}.portal-nav{gap:5px}.portal-nav button{padding:8px 10px;font-size:9px}}
 
+
+/* Refinamento visual da ficha individual */
+#sheetOverlay .overlay-panel,
+#sheetOverlay .overlay-card { width:min(1180px,96vw); }
+#sheetOverlay .overlay-head { padding:18px 26px; background:linear-gradient(110deg,#382943,#59445d); border-bottom:1px solid #b98b67; }
+#sheetOverlay .overlay-head h2 { color:#fff4e8; font:600 22px Cinzel; letter-spacing:.5px; }
+#sheetOverlay .overlay-head .close { color:#f7e9db; }
+#sheetOverlay .overlay-body { padding:clamp(16px,3vw,30px); background:linear-gradient(145deg,#fffaf3,#f5eadf); }
+.sheet-layout { grid-template-columns:minmax(230px,300px) minmax(0,1fr); gap:clamp(18px,3vw,34px); }
+.sheet-profile { padding:12px; border:1px solid #d9c4ad; border-radius:18px; background:linear-gradient(155deg,#fffdf8 0%,#eee0d0 100%); box-shadow:0 16px 38px #38294318; }
+.sheet-cover { aspect-ratio:3/4; border-radius:12px; object-position:center 22%; box-shadow:0 10px 25px #38294325; }
+.sheet-profile h3 { margin:17px 5px 5px; font-size:clamp(19px,2vw,25px); }
+.sheet-parent { margin:0 5px; color:#9b674e; font-size:12px; letter-spacing:.8px; text-transform:uppercase; }
+.sheet-status { margin:14px 5px 4px; padding:7px 12px; border:1px solid #d7c6b5; background:#f4eadc; color:#755844; letter-spacing:1.2px; }
+.sheet-status.dead { background:#f2e2df; color:#884b48; border-color:#dfb9b1; }
+.sheet-status.pending { background:#f7edda; color:#8b6639; border-color:#e7d1a9; }
+.sheet-tabs { gap:8px; margin:0 0 22px; padding:0 0 12px; border-bottom:1px solid #ddcbbb; }
+.sheet-tabs button { padding:11px 16px; border:1px solid #dfcbb8; border-radius:11px; background:#fffaf4; color:#705a61; font-size:12px; font-weight:700; transition:.18s ease; }
+.sheet-tabs button:hover { background:#f2e4d5; border-color:#c99b75; transform:translateY(-1px); }
+.sheet-tabs button.active { color:#fff8ef; border-color:#76566c; background:linear-gradient(135deg,#60465f,#49364d); box-shadow:0 5px 14px #49364d24; }
+.sheet-section { display:none !important; }
+.sheet-section.active { display:block !important; animation:sheetFade .2s ease; }
+@keyframes sheetFade { from {opacity:0;transform:translateY(4px)} to {opacity:1;transform:translateY(0)} }
+.sheet-info-card { padding:22px; border:1px solid #e2d1bf; border-radius:16px; background:rgba(255,253,249,.92); box-shadow:0 9px 24px #3829430a; }
+.sheet-info-card h3,.sheet-block-title { font-size:17px; letter-spacing:.3px; }
+.sheet-facts { gap:12px; }
+.sheet-fact { min-height:76px; padding:13px 15px; border:1px solid #eee2d6; border-radius:12px; background:linear-gradient(145deg,#fff,#fbf5ee); }
+.sheet-fact small { color:#a1765d; letter-spacing:1.1px; }
+.sheet-fact strong { color:#49364d; font-size:13px; }
+.sheet-block { margin-top:25px; }
+.attribute-grid { gap:11px; }
+.attribute-row { padding:15px; border:1px solid #e3d4c5; border-radius:13px; background:linear-gradient(120deg,#fffdf9,#f9f0e7); }
+.attribute-code { font-size:14px; }
+.attribute-bars { gap:6px; }
+.attribute-bars i { height:10px; background:#e8ded4; }
+.attribute-bars i.filled { background:linear-gradient(90deg,#986b8e,#d7a66e); box-shadow:0 2px 7px #986b8e32; }
+.sheet-prose { padding:24px; border:1px solid #e2d1bf; border-radius:15px; background:#fffdf9; font-size:14px; line-height:2; }
+.sheet-list { display:grid !important; gap:12px; }
+.sheet-list .dash-item { padding:17px 19px; border:1px solid #e5d6c8; box-shadow:0 6px 16px #38294308; }
+.sheet-edit-actions { display:flex; justify-content:flex-end; margin-top:20px; padding-top:16px; border-top:1px solid #e2d1bf; }
+.sheet-edit-button { border:1px solid #76566c; border-radius:11px; padding:12px 18px; color:#fff8ef; background:linear-gradient(135deg,#60465f,#49364d); box-shadow:0 6px 15px #49364d22; font-weight:700; }
+.sheet-edit-button:hover { filter:brightness(1.08); transform:translateY(-1px); }
+@media(max-width:760px) {
+ .sheet-layout { grid-template-columns:1fr; }
+ .sheet-profile { display:grid; grid-template-columns:minmax(105px,34%) 1fr; align-items:center; column-gap:16px; }
+ .sheet-cover { grid-row:span 3; aspect-ratio:3/4; }
+ .sheet-profile h3 { margin-top:4px; }
+ .sheet-status { align-self:start; justify-self:start; }
+ .sheet-facts { grid-template-columns:1fr 1fr; }
+}
+@media(max-width:480px) {
+ .sheet-tabs { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); }
+ .sheet-tabs button { width:100%; }
+ .sheet-facts,.attribute-grid { grid-template-columns:1fr; }
+}
+
 </style>
 </head>
 <body>
@@ -120,7 +176,7 @@ a{color:inherit;text-decoration:none}button,input{font:inherit}.shell{width:min(
 
 <div class="overlay" id="sheetOverlay" role="dialog" aria-modal="true" aria-labelledby="sheetTitle"><div class="overlay-panel"><div class="overlay-head"><h2 id="sheetTitle">Ficha do personagem</h2><button class="close" data-close-overlay="sheetOverlay" aria-label="Fechar">×</button></div><div class="overlay-body" id="sheetContent"></div></div></div>
 <div class="overlay" id="createOverlay" role="dialog" aria-modal="true" aria-labelledby="createTitle"><div class="overlay-panel"><div class="overlay-head"><h2 id="createTitle">Criar personagem</h2><button class="close" data-close-overlay="createOverlay" aria-label="Fechar">×</button></div><div class="overlay-body"><div class="wizard-progress" id="wizardProgress"><span class="done"></span><span></span><span></span><span></span></div><form id="characterWizard"><section class="wizard-step" data-step="0"><div class="kicker">Etapa 1 de 4</div><h3>Informações pessoais</h3><div class="form-grid"><div class="form-field"><label for="charName">Nome do personagem *</label><input id="charName" maxlength="100" required></div><div class="form-field"><label for="charAge">Idade *</label><input id="charAge" type="number" min="1" required></div><div class="form-field"><label for="charCity">Cidade de nascimento *</label><input id="charCity" required></div><div class="form-field"><label for="charCountry">País *</label><input id="charCountry" required></div><div class="form-field"><label for="charAlignment">Alinhamento *</label><select id="charAlignment" required><option value="">Selecione</option><option>Leal e Bom</option><option>Neutro e Bom</option><option>Caótico e Bom</option><option>Leal e Neutro</option><option>Neutro</option><option>Caótico e Neutro</option><option>Leal e Mau</option><option>Neutro e Mau</option><option>Caótico e Mau</option></select></div><div class="form-field"><label for="charImageMode">Imagem *</label><select id="charImageMode"><option value="upload">Enviar arquivo</option><option value="url">Usar URL externa</option></select></div><div class="form-field full" id="charUploadWrap"><input id="charImageFile" type="file" accept="image/jpeg,image/png,image/webp,image/gif"><small class="dash-muted">JPEG, PNG, WebP ou GIF · até 5 MB.</small></div><div class="form-field full hidden" id="charUrlWrap"><input id="charImageUrl" type="url" placeholder="https://..."></div><div class="form-field full"><img id="charImagePreview" class="hidden" style="max-width:150px;max-height:190px;object-fit:cover;border-radius:10px" alt="Prévia da imagem"></div></div></section>
-<section class="wizard-step hidden" data-step="1"><div class="kicker">Etapa 2 de 4</div><h3>Informações divinas</h3><div class="form-grid"><div class="form-field full"><label for="charParent">Progenitor divino *</label><input id="charParent" placeholder="Nome do deus ou deusa" required></div><div class="form-field full"><label for="charFlaw">Falha fatal *</label><input id="charFlaw" maxlength="200" required></div><div class="form-field"><label for="charBeads">Colar de contas *</label><select id="charBeads"><option value="0">0 contas</option><option value="1">1 conta</option><option value="2">2 contas</option></select></div></div></section>
+<section class="wizard-step hidden" data-step="1"><div class="kicker">Etapa 2 de 4</div><h3>Informações divinas</h3><div class="form-grid"><div class="form-field full"><label for="charParent">Progenitor divino *</label><select id="charParent" required><option value="">Selecione o progenitor divino</option></select></div><div class="form-field full"><label for="charFlaw">Falha fatal *</label><input id="charFlaw" maxlength="200" required></div><div class="form-field"><label for="charBeads">Colar de contas *</label><select id="charBeads"><option value="0">0 contas</option><option value="1">1 conta</option><option value="2">2 contas</option></select></div></div></section>
 <section class="wizard-step hidden" data-step="2"><div class="kicker">Etapa 3 de 4</div><h3>História</h3><div class="form-field"><label for="charHistory">História do personagem (opcional, até 2.000 caracteres)</label><textarea id="charHistory" maxlength="2000" placeholder="Conte a trajetória do semideus..."></textarea><small class="dash-muted" id="historyCounter">0 / 2000</small></div></section>
 <section class="wizard-step hidden" data-step="3"><div class="kicker">Etapa 4 de 4</div><h3>Revisão e envio</h3><p class="dash-muted">Revise as informações antes de enviar a ficha para avaliação. O envio é definitivo e ficará pendente de aprovação.</p><div id="characterReview" class="dash-item"></div></section>
 <div class="wizard-actions"><button type="button" class="btn btn-outline" id="wizardBack">Voltar</button><div class="dash-row"><button type="button" class="btn btn-outline" id="wizardSave">Salvar rascunho</button><button type="button" class="btn btn-dark" id="wizardNext">Continuar</button></div></div><div id="wizardStatus" class="dash-status" role="status"></div></form></div></div></div>
@@ -543,8 +599,9 @@ async function openCharacterSheet(id){
    <section class="sheet-section" data-section="history"><div class="sheet-prose">${escapeHtml(c.history||'A história deste semideus ainda não foi registrada.')}</div></section>
    <section class="sheet-section sheet-list" data-section="skills">${skillHtml}</section><section class="sheet-section sheet-list" data-section="inventory">${itemHtml}</section>
   </div></div>`;
- if(c.owner_id===currentUserId&&['draft','rejected','approved'].includes(c.status)){const edit=document.createElement('button');edit.className='btn btn-outline';edit.type='button';edit.dataset.editCharacter=c.id;edit.textContent=c.status==='approved'?'Editar imagem e história':'Editar ficha';edit.style.marginTop='18px';content.appendChild(edit);}
- content.querySelectorAll('[data-tab]').forEach(b=>b.addEventListener('click',()=>{content.querySelectorAll('[data-tab]').forEach(x=>x.classList.toggle('active',x===b));content.querySelectorAll('[data-section]').forEach(x=>x.classList.toggle('active',x.dataset.section===b.dataset.tab));}));
+ if(c.owner_id===currentUserId&&['draft','rejected','approved'].includes(c.status)){const edit=document.createElement('button');edit.className='btn sheet-edit-button';edit.type='button';edit.dataset.editCharacter=c.id;edit.textContent=c.status==='approved'?'Editar imagem e história':'Editar ficha';const actions=document.createElement('div');actions.className='sheet-edit-actions';actions.appendChild(edit);content.appendChild(actions);}
+ content.querySelectorAll('[data-section]').forEach(x=>{x.style.display=x.classList.contains('active')?(x.dataset.section==='skills'||x.dataset.section==='inventory'?'grid':'block'):'none';});
+ content.querySelectorAll('[data-tab]').forEach(b=>b.addEventListener('click',()=>{content.querySelectorAll('[data-tab]').forEach(x=>x.classList.toggle('active',x===b));content.querySelectorAll('[data-section]').forEach(x=>{const active=x.dataset.section===b.dataset.tab;x.classList.toggle('active',active);x.style.display=active?(x.dataset.section==='skills'||x.dataset.section==='inventory'?'grid':'block'):'none';});}));
 }
 function setWizardStep(step){wizardStep=Math.max(0,Math.min(3,step));document.querySelectorAll('.wizard-step').forEach(s=>s.classList.toggle('hidden',Number(s.dataset.step)!==wizardStep));document.querySelectorAll('#wizardProgress span').forEach((s,i)=>s.classList.toggle('done',i<=wizardStep));document.getElementById('wizardBack').disabled=wizardStep===0;document.getElementById('wizardNext').textContent=wizardStep===3?(editingStatus==='approved'?'Salvar alterações':'Enviar ficha'):'Continuar';if(wizardStep===3)renderCharacterReview();}
 function renderCharacterReview(){const fields=[['Nome',charName.value],['Idade',charAge.value],['Cidade',charCity.value],['País',charCountry.value],['Alinhamento',charAlignment.value],['Progenitor divino',charParent.value],['Falha fatal',charFlaw.value],['Contas',charBeads.value],['Imagem',charImageMode.value==='url'?charImageUrl.value:(charImageFile.files[0]?.name||'Arquivo não selecionado')],['História',charHistory.value||'Não informada']];document.getElementById('characterReview').innerHTML=fields.map(([k,v])=>`<div><strong>${escapeHtml(k)}:</strong> ${escapeHtml(v||'—')}</div>`).join('');}
@@ -557,6 +614,15 @@ const wizardIds = ['charName','charAge','charCity','charCountry','charAlignment'
 const allowedImageTypes = ['image/jpeg','image/png','image/webp','image/gif'];
 const byId = id => document.getElementById(id);
 function draftLocalKey(){return `semideus-character-draft:${currentUserId || 'anonymous'}`;}
+// Opções de progenitores: valores existentes no cadastro são reaproveitados.
+const DIVINE_PARENT_OPTIONS = [];
+function populateDivineParentOptions(selectedValue=''){
+  const select=byId('charParent');
+  if(!select) return;
+  const values=[...new Set([...DIVINE_PARENT_OPTIONS,...(galleryRows||[]).map(c=>c.divine_parent).filter(Boolean),selectedValue].filter(Boolean))].sort((a,b)=>a.localeCompare(b,'pt-BR'));
+  select.innerHTML='<option value="">Selecione o progenitor divino</option>'+values.map(v=>`<option value="${escapeHtml(v)}">${escapeHtml(v)}</option>`).join('');
+  select.value=selectedValue||'';
+}
 function wizardValues(){
   return {
     p_name: charName.value.trim(),
@@ -572,6 +638,7 @@ function wizardValues(){
   };
 }
 function restoreWizardDraft(){
+  populateDivineParentOptions(charParent.value||'');
   try {
     const d=JSON.parse(localStorage.getItem(draftLocalKey()) || 'null');
     if(!d) return;
