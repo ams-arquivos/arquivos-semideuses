@@ -343,6 +343,33 @@ a{color:inherit;text-decoration:none}button,input{font:inherit}.shell{width:min(
 .sheet-delete-button{background:#7b3f49!important;color:#fff4e8!important;border:1px solid #a86c6d!important}
 .sheet-delete-button:hover{background:#63313b!important}
 .sheet-delete-button:disabled{opacity:.6;cursor:wait}
+
+/* Refinamento visual da navegação e dos cards */
+.portal-nav{border-bottom:2px solid #c9a477!important;background:linear-gradient(90deg,#f5e7d0,#f9efdf)!important;min-height:48px!important;padding:6px 12px!important}
+.portal-nav button{border-radius:11px!important;background:#fff8ec!important;border:1px solid #dfc8a7!important;color:#533d52!important;box-shadow:0 3px 8px #3d294610!important}
+.portal-nav button.active,.portal-nav button:hover{background:linear-gradient(135deg,#80604e,#654a65)!important;color:#fff4df!important;border-color:#c7a06d!important}
+.portal-nav button:disabled,.portal-nav button.is-locked{opacity:.48!important;cursor:not-allowed!important;filter:grayscale(.25)}
+.panel-line{height:3px!important;max-width:280px!important;margin:0 auto 16px!important;border-radius:0 0 8px 8px!important;background:linear-gradient(90deg,#cba77c,#d8b995)!important;opacity:.78!important}
+.character-card{border:1px solid #c9a477!important;border-radius:14px!important;background:linear-gradient(150deg,#fff8ed,#f1e3d0)!important;box-shadow:0 8px 20px #35223b20!important;overflow:hidden;transition:transform .18s,box-shadow .18s}
+.character-card:hover{transform:translateY(-4px);box-shadow:0 13px 26px #35223b2b!important}
+.character-card-frame{position:relative!important}
+.character-meta{background:linear-gradient(145deg,#fff8ed,#f0e0ca)!important;border-top:1px solid #d7bd98!important;padding:13px 14px!important}
+.character-meta h3{font:700 17px Cinzel,serif!important;color:#4b354d!important;margin:0 0 6px!important;letter-spacing:.25px}
+.character-divine{display:inline-flex!important;align-items:center;gap:6px;margin:0!important;padding:5px 9px!important;border-radius:7px!important;background:#e8d8bf!important;border:1px solid #c9a477!important;color:#765342!important;font:700 11px Inter,sans-serif!important;letter-spacing:.55px;text-transform:uppercase}
+.sheet-profile .sheet-parent{display:inline-block!important;width:max-content;max-width:100%;margin:5px 2px 0!important;padding:7px 11px!important;border-radius:8px!important;background:linear-gradient(135deg,#e9d5b5,#d8bd94)!important;border:1px solid #bd9564!important;color:#563c52!important;font:700 12px Cinzel,serif!important;letter-spacing:.8px!important;text-transform:uppercase!important;box-shadow:0 3px 8px #17101b22}
+#adminOverlay .dash-card:last-child{max-width:390px!important;margin:42px auto 0!important;padding:13px 16px!important;border-radius:12px!important;background:#fffaf2!important;border:1px solid #ddc8a8!important}
+#adminOverlay .dash-card:last-child h3{font-size:13px!important;margin-bottom:5px!important}
+#adminOverlay .dash-card:last-child p{display:none!important}
+#adminSummary{display:inline-flex!important;width:auto!important;margin:0!important;padding:6px 10px!important;border-radius:7px!important;background:#eee3d2!important;border:1px solid #d6bd99!important;color:#624d5c!important;font-size:11px!important}
+.sheet-kleos-card{padding:17px 19px;margin:18px 0 20px;border:1px solid #d9c19d;border-radius:14px;background:linear-gradient(145deg,#fffaf0,#f2e4cf);box-shadow:0 6px 18px #3829430b}
+.sheet-kleos-card h3{font:700 16px Cinzel;color:#684b61;margin:0 0 12px}
+.sheet-kleos-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.sheet-kleos-stat{padding:11px 13px;border-radius:10px;background:#fff8ec;border:1px solid #e2ceb0}
+.sheet-kleos-stat small{display:block;font-size:9px;letter-spacing:1px;text-transform:uppercase;color:#987956;margin-bottom:5px}
+.sheet-kleos-stat strong{font:700 14px Cinzel;color:#503b50}
+.sheet-kleos-stat.rank strong{color:#8a5e3c}
+@media(max-width:620px){.sheet-kleos-grid{grid-template-columns:1fr}.character-meta h3{font-size:14px!important}}
+
 </style>
 </head>
 <body>
@@ -359,9 +386,9 @@ a{color:inherit;text-decoration:none}button,input{font:inherit}.shell{width:min(
 
   <nav class="portal-nav" id="portalNav" aria-label="Navegação do portal">
     <button class="active" data-view="gallery" data-symbol="✧">Galeria</button>
-    <button data-view="skills" data-symbol="✦" id="skillsNav">Habilidades</button>
-<button data-view="items" data-symbol="⚔" id="itemsNav">Itens</button>
     <button data-view="mine" data-symbol="♙" class="hidden" id="myCharactersNav">Meus personagens</button>
+    <button data-view="skills" data-symbol="✦" id="skillsNav">Habilidades</button>
+    <button data-view="items" data-symbol="⚔" id="itemsNav">Itens</button>
     <button data-action="create" data-symbol="✦" class="hidden" id="createCharacterNav">Criar personagem</button>
     <span class="nav-spacer"></span>
     <button data-action="kleos" data-symbol="✧" class="hidden" id="kleosNav">Distribuir Kleos</button>
@@ -1168,8 +1195,12 @@ document.getElementById('galleryPrev').addEventListener('click',()=>{galleryPage
 document.getElementById('galleryNext').addEventListener('click',()=>{galleryPageIndex++;renderGallery()});
 function imageMarkup(url,name){return url?`<img class="character-portrait" src="${escapeHtml(url)}" alt="Retrato de ${escapeHtml(name)}" loading="lazy">`:`<div class="character-placeholder">✦</div>`}
 function characterStatusLabel(status){return ({approved:'Vivo',dead:'Morto',draft:'Rascunho',pending:'Pendente',rejected:'Rejeitada'})[status]||'Em avaliação';}
-function renderGallery(){const target=document.getElementById('characterGallery');const query=document.getElementById('gallerySearch').value.trim().toLocaleLowerCase('pt-BR');let rows=galleryRows.filter(c=>String(c.name||'').toLocaleLowerCase('pt-BR').includes(query));if(galleryMode==='mine')rows=rows.filter(c=>c.owner_id===currentUserId);else rows=rows.filter(c=>['approved','dead'].includes(c.status));const pages=Math.max(1,Math.ceil(rows.length/PAGE_SIZE));galleryPageIndex=Math.min(galleryPageIndex,pages-1);const visible=rows.slice(galleryPageIndex*PAGE_SIZE,(galleryPageIndex+1)*PAGE_SIZE);document.getElementById('galleryTitle').textContent=galleryMode==='mine'?'Meus personagens':'Galeria de semideuses';document.getElementById('galleryDescription').textContent=galleryMode==='mine'?'Acompanhe suas fichas e seus respectivos status.':'Conheça os personagens aprovados e suas jornadas.';document.getElementById('galleryCount').textContent=rows.length+' personagem(ns)';document.getElementById('galleryPage').textContent=`Página ${galleryPageIndex+1} de ${pages}`;document.getElementById('galleryPrev').disabled=galleryPageIndex===0;document.getElementById('galleryNext').disabled=galleryPageIndex>=pages-1;target.innerHTML='';if(!visible.length){target.innerHTML=`<div class="gallery-empty">${galleryMode==='mine'?'Você ainda não possui personagens.':'Nenhum personagem encontrado.'}</div>`;return;}visible.forEach(c=>{const card=document.createElement('article');card.className='character-card';const status=characterStatusLabel(c.status);card.innerHTML=`<div class="character-card-frame">${imageMarkup(c.image_url,c.name)}<div class="character-meta"><h3>${escapeHtml(c.name||'Sem nome')}</h3><p class="character-divine">${escapeHtml(c.divine_parent||'Progenitor não informado')}</p></div><span class="card-open-hint">Abrir ficha ↗</span></div>`;card.addEventListener('click',()=>openCharacterSheet(c.id));target.appendChild(card);});}
-async function loadGallery(){const {data,error}=await supabaseClient.from('characters').select('id,owner_id,name,divine_parent,image_url,status,history,age,birth_city,birth_country,alignment,fatal_flaw,necklace_beads_count').order('name',{ascending:true});if(error){document.getElementById('characterGallery').innerHTML=`<div class="gallery-empty">Não foi possível carregar a galeria: ${escapeHtml(error.message)}</div>`;return;}galleryRows=data||[];renderGallery();if(document.getElementById('skillsPanel')&&!document.getElementById('skillsPanel').classList.contains('hidden'))renderSkillCatalog();}
+function renderGallery(){const target=document.getElementById('characterGallery');const query=document.getElementById('gallerySearch').value.trim().toLocaleLowerCase('pt-BR');let rows=galleryRows.filter(c=>String(c.name||'').toLocaleLowerCase('pt-BR').includes(query));if(galleryMode==='mine')rows=rows.filter(c=>c.owner_id===currentUserId);else rows=rows.filter(c=>['approved','dead'].includes(c.status));const pages=Math.max(1,Math.ceil(rows.length/PAGE_SIZE));galleryPageIndex=Math.min(galleryPageIndex,pages-1);const visible=rows.slice(galleryPageIndex*PAGE_SIZE,(galleryPageIndex+1)*PAGE_SIZE);document.getElementById('galleryTitle').textContent=galleryMode==='mine'?'Meus personagens':'Galeria de semideuses';document.getElementById('galleryDescription').textContent=galleryMode==='mine'?'Acompanhe suas fichas e seus respectivos status.':'Conheça os personagens aprovados e suas jornadas.';document.getElementById('galleryCount').textContent=rows.length+' personagem(ns)';document.getElementById('galleryPage').textContent=`Página ${galleryPageIndex+1} de ${pages}`;document.getElementById('galleryPrev').disabled=galleryPageIndex===0;document.getElementById('galleryNext').disabled=galleryPageIndex>=pages-1;target.innerHTML='';if(!visible.length){target.innerHTML=`<div class="gallery-empty">${galleryMode==='mine'?'Você ainda não possui personagens.':'Nenhum personagem encontrado.'}</div>`;return;}visible.forEach(c=>{const card=document.createElement('article');card.className='character-card';const status=characterStatusLabel(c.status);card.innerHTML=`<div class="character-card-frame">${imageMarkup(c.image_url,c.name)}<div class="character-meta"><h3>${escapeHtml(c.name||'Sem nome')}</h3><p class="character-divine">${escapeHtml(c.divine_parent||'Progenitor não informado')}</p></div></div>`;card.addEventListener('click',()=>openCharacterSheet(c.id));target.appendChild(card);});}
+async function loadGallery(){const {data,error}=await supabaseClient.from('characters').select('id,owner_id,name,divine_parent,image_url,status,history,age,birth_city,birth_country,alignment,fatal_flaw,necklace_beads_count').order('name',{ascending:true});if(error){document.getElementById('characterGallery').innerHTML=`<div class="gallery-empty">Não foi possível carregar a galeria: ${escapeHtml(error.message)}</div>`;return;}galleryRows=data||[];
+ const hasActiveCharacter=galleryRows.some(c=>c.owner_id===currentUserId&&c.status!=='dead');
+ const createBtn=document.getElementById('createCharacterNav');
+ if(createBtn){createBtn.disabled=hasActiveCharacter;createBtn.title=hasActiveCharacter?'Você já possui um personagem ativo. Personagens mortos não impedem a criação de outro.':'';createBtn.classList.toggle('is-locked',hasActiveCharacter);createBtn.setAttribute('aria-disabled',String(hasActiveCharacter));}
+ renderGallery();if(document.getElementById('skillsPanel')&&!document.getElementById('skillsPanel').classList.contains('hidden'))renderSkillCatalog();}
 async function openCharacterSheet(id){
  const content=document.getElementById('sheetContent');content.innerHTML='<p class="dash-muted">Carregando ficha...</p>';openOverlay('sheetOverlay');
  const c=galleryRows.find(x=>x.id===id);if(!c)return;document.getElementById('sheetTitle').textContent=c.name||'Ficha do personagem';
@@ -1201,8 +1232,8 @@ async function openCharacterSheet(id){
   if(!actions.isConnected)content.appendChild(actions);
   const del=document.createElement('button');del.className='btn sheet-delete-button';del.type='button';del.textContent='Excluir personagem';del.addEventListener('click',()=>deleteCharacterAsAdmin(c));actions.appendChild(del);
  }
- content.querySelectorAll('[data-section]').forEach(x=>{x.style.display=x.classList.contains('active')?(x.dataset.section==='skills'||x.dataset.section==='inventory'?'grid':'block'):'none';});
- content.querySelectorAll('[data-tab]').forEach(b=>b.addEventListener('click',()=>{content.querySelectorAll('[data-tab]').forEach(x=>x.classList.toggle('active',x===b));content.querySelectorAll('[data-section]').forEach(x=>{const active=x.dataset.section===b.dataset.tab;x.classList.toggle('active',active);x.style.display=active?(x.dataset.section==='skills'||x.dataset.section==='inventory'?'grid':'block'):'none';});}));
+ content.querySelectorAll('[data-section]').forEach(x=>{x.style.setProperty('display',x.classList.contains('active')?(x.dataset.section==='skills'||x.dataset.section==='inventory'?'grid':'block'):'none','important');});
+ content.querySelectorAll('[data-tab]').forEach(b=>b.addEventListener('click',()=>{content.querySelectorAll('[data-tab]').forEach(x=>x.classList.toggle('active',x===b));content.querySelectorAll('[data-section]').forEach(x=>{const active=x.dataset.section===b.dataset.tab;x.classList.toggle('active',active);x.style.setProperty('display',active?(x.dataset.section==='skills'||x.dataset.section==='inventory'?'grid':'block'):'none','important');});}));
 }
 async function deleteCharacterAsAdmin(character){
  const name=character.name||'este personagem';
