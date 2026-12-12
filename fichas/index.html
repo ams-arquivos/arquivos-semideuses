@@ -615,13 +615,36 @@ const allowedImageTypes = ['image/jpeg','image/png','image/webp','image/gif'];
 const byId = id => document.getElementById(id);
 function draftLocalKey(){return `semideus-character-draft:${currentUserId || 'anonymous'}`;}
 // Opções de progenitores: valores existentes no cadastro são reaproveitados.
-const DIVINE_PARENT_OPTIONS = [];
+const DIVINE_PARENT_OPTIONS = [
+  'Zeus',
+  'Poseidon',
+  'Deméter',
+  'Ares',
+  'Atena',
+  'Apolo',
+  'Caçadora de Ártemis',
+  'Hefesto',
+  'Afrodite',
+  'Hermes',
+  'Dionísio',
+  'Hades',
+  'Íris',
+  'Hipnos',
+  'Niké',
+  'Nêmesis',
+  'Hebe',
+  'Tique',
+  'Hécate',
+  'Sátiro',
+  'Náiade',
+  'Nébula',
+  'Melíade'
+];
 function populateDivineParentOptions(selectedValue=''){
   const select=byId('charParent');
   if(!select) return;
-  const values=[...new Set([...DIVINE_PARENT_OPTIONS,...(galleryRows||[]).map(c=>c.divine_parent).filter(Boolean),selectedValue].filter(Boolean))].sort((a,b)=>a.localeCompare(b,'pt-BR'));
-  select.innerHTML='<option value="">Selecione o progenitor divino</option>'+values.map(v=>`<option value="${escapeHtml(v)}">${escapeHtml(v)}</option>`).join('');
-  select.value=selectedValue||'';
+  select.innerHTML='<option value="">Selecione o progenitor divino</option>'+DIVINE_PARENT_OPTIONS.map(v=>`<option value="${escapeHtml(v)}">${escapeHtml(v)}</option>`).join('');
+  select.value=DIVINE_PARENT_OPTIONS.includes(selectedValue) ? selectedValue : '';
 }
 function wizardValues(){
   return {
