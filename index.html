@@ -462,6 +462,30 @@ body:before{content:"";position:fixed;inset:0;z-index:-1;background:linear-gradi
  .ambient-page{padding:22px 16px!important}
 }
 
+
+/* Guias: cartões de acesso e páginas editoriais */
+.guide-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:30px}
+.guide-card{display:flex;flex-direction:column;align-items:flex-start;min-height:225px;padding:25px;text-align:left;border:1px solid #d9b58d;border-radius:13px;background:linear-gradient(145deg,rgba(255,250,239,.98),rgba(238,220,199,.97));color:#49334f;cursor:pointer;box-shadow:0 7px 20px rgba(75,48,54,.08);transition:transform .2s,box-shadow .2s,border-color .2s}
+.guide-card:hover{transform:translateY(-4px);border-color:#b98461;box-shadow:0 13px 27px rgba(75,48,54,.15)}
+.guide-card .system-card-symbol{margin-bottom:17px}
+.guide-card .system-card-title{color:#49334f;font:600 20px Cinzel,Georgia,serif;line-height:1.3}
+.guide-card .system-card-description{margin-top:9px;color:#6e6267;font:13px/1.7 Inter,Arial,sans-serif}
+.guide-card .system-card-link{display:flex;gap:9px;align-items:center;margin-top:auto;padding-top:20px;color:#98634f;font:600 11px Inter,Arial,sans-serif;letter-spacing:.4px;text-transform:uppercase}
+.guide-card .system-card-link b{font-size:17px;transition:transform .2s}
+.guide-card:hover .system-card-link b{transform:translateX(4px)}
+.guide-detail-page .guide-copy{max-width:940px;margin:18px 0 0;color:#51464a;font:400 13.5px/1.9 Inter,Arial,sans-serif}
+.guide-copy p{margin:0 0 14px}
+.guide-copy h3{display:flex;align-items:center;gap:12px;margin:32px 0 10px;color:#654653;font:600 clamp(19px,2.2vw,23px)/1.35 Cinzel,Georgia,serif}
+.guide-copy h3:after{content:"";height:1px;flex:1;background:linear-gradient(90deg,#c49a76,transparent)}
+.guide-copy h4{margin:22px 0 7px;color:#805a4e;font:600 16px/1.4 Cinzel,Georgia,serif}
+.guide-copy ul{margin:8px 0 17px;padding-left:23px}
+.guide-copy li{margin:0 0 7px}
+.guide-copy .guide-callout{margin:18px 0;padding:15px 18px;border-left:3px solid #b77b59;border-radius:0 9px 9px 0;background:rgba(232,211,187,.48)}
+.guide-copy .guide-table{width:100%;border-collapse:collapse;margin:12px 0 22px;font:12.5px/1.7 Inter,Arial,sans-serif}
+.guide-copy .guide-table th,.guide-copy .guide-table td{padding:10px 13px;border:1px solid #dfcbb5;text-align:left;vertical-align:top}
+.guide-copy .guide-table th{background:#ead9c5;color:#604652}
+@media(max-width:650px){.guide-grid{grid-template-columns:1fr;gap:13px;margin-top:23px}.guide-card{min-height:190px;padding:21px}.guide-card .system-card-title{font-size:18px}.guide-detail-page .guide-copy{font-size:13px}.guide-copy .guide-table{font-size:11.5px}.guide-copy .guide-table th,.guide-copy .guide-table td{padding:9px}}
+
 </style>
 </head>
 <body><div class="sky"><div class="sun-disc"></div><div class="distant-ridge"></div><div class="pine-line"></div></div><div class="site">
@@ -490,7 +514,136 @@ body:before{content:"";position:fixed;inset:0;z-index:-1;background:linear-gradi
 <section class="hero" id="hero"><img alt="Arquivos dos Semideuses" class="site-title-art" src="titulo-arquivos-semideuses.png"/></section>
 <main class="panel"><div class="topline"></div><div class="inner">
 <section class="page active" id="page-inicio"><div class="kicker">Bem-vindo, semideus</div><h2>Os arquivos estão abertos.</h2><p class="lead">Este espaço reúne as informações necessárias para explorar o universo do RPG: suas histórias, regras, criaturas, equipamentos e divindades.</p><div class="welcome"><div class="note">Navegue pelas seções do menu para consultar os materiais do acampamento. No Panteão, você encontrará os deuses, seus domínios e os caminhos reservados aos seus descendentes.</div><div aria-label="Paisagem estilizada de montanhas ao pôr do sol" class="landscape"></div></div></section>
-<section class="page" id="page-guias"><div class="kicker">Orientação</div><h2>Guias</h2><p class="lead">Materiais de orientação para os jogadores, com futuros atalhos para criação de personagem, combate e interpretação.</p></section>
+<section class="page systems-page" id="page-guias">
+<div class="kicker">Orientação aos jogadores</div>
+<h2>Guias</h2>
+<p class="lead">Consulte os materiais de orientação para criar seu semideus e compreender as regras que conduzem os confrontos no Acampamento Meio-Sangue.</p>
+<div class="guide-grid">
+<button class="guide-card" data-page="guia-criacao" type="button">
+<span class="system-card-symbol">✦</span>
+<span class="system-card-title">Guia de Criação de Personagem</span>
+<span class="system-card-description">Conheça as etapas para desenvolver seu semideus, definir sua origem e preencher a ficha no Portal.</span>
+<span class="system-card-link">Consultar guia <b>→</b></span>
+</button>
+<button class="guide-card" data-page="guia-combate" type="button">
+<span class="system-card-symbol">⚔</span>
+<span class="system-card-title">Guia de Combate</span>
+<span class="system-card-description">Entenda como atributos, movimentação, ataques, defesas e habilidades funcionam durante os confrontos.</span>
+<span class="system-card-link">Consultar guia <b>→</b></span>
+</button>
+</div>
+</section>
+<section class="page system-detail-page guide-detail-page" id="page-guia-criacao">
+<button class="system-back" data-page="guias" type="button">← Voltar para Guias</button>
+<div class="kicker">Orientação aos jogadores</div><h2>Guia de Criação de Personagem</h2>
+<p class="lead">Antes de chegar ao Acampamento Meio-Sangue, seu personagem já tinha uma vida. Este guia ajuda você a construir essa história e tomar as decisões necessárias para criar seu semideus.</p>
+<div class="guide-copy">
+<p>A vida de um semideus raramente começa com uma profecia, uma espada mágica ou um monstro tentando devorá-lo no caminho da escola. Às vezes, começa com um encontro improvável entre um mortal e uma divindade. Outras vezes, com uma infância cheia de acontecimentos estranhos que ninguém soube explicar.</p>
+<h3>Conceito do Personagem</h3>
+<p>Antes de preencher a ficha, pense em quem é seu personagem. Não é necessário criar alguém extraordinário ou destinado a grandes feitos. Ele pode ser corajoso, inseguro, arrogante, curioso, impulsivo ou até alguém que ainda não sabe muito bem o que está fazendo naquele acampamento.</p>
+<p>Pense em suas qualidades, defeitos, interesses, medos e objetivos. O parentesco divino influencia sua natureza, mas não precisa determinar toda a sua personalidade. Dois filhos do mesmo deus podem ser completamente diferentes.</p>
+<p>O mais importante é criar alguém que você tenha interesse em interpretar e desenvolver ao longo do RPG.</p>
+<h3>Parentesco Divino</h3>
+<p>Todo semideus possui um dos pais entre os deuses ou entidades mitológicas. Essa escolha influencia suas habilidades inatas, algumas características e a maneira como seu personagem se relaciona com o mundo divino.</p>
+<p>Antes de escolher, consulte a página do respectivo deus no Panteão. Nela, você encontrará informações sobre seus domínios e descendentes, além das habilidades inatas disponíveis para cada linhagem.</p>
+<h4>Deuses e vagas restritas</h4>
+<p>Nem todos os parentescos estarão disponíveis para escolha livre. Algumas linhagens possuem vagas limitadas e serão definidas por um processo interno com os primeiros jogadores do RPG. Estão nessa condição:</p>
+<ul><li>Zeus;</li><li>Poseidon;</li><li>Hades;</li><li>Hécate;</li><li>Caçadoras de Ártemis;</li><li>Melíades.</li></ul>
+<p>Os demais deuses e entidades poderão ser escolhidos livremente, respeitando as informações disponíveis no Panteão.</p>
+<h3>Alinhamento Moral</h3>
+<p>O alinhamento representa a maneira como seu personagem enxerga o mundo, toma decisões e se relaciona com as regras e com as outras pessoas. Ele não determina todas as suas atitudes, mas oferece uma referência para interpretar seus valores e motivações.</p>
+<p>O sistema utiliza os nove alinhamentos tradicionais de Dungeons &amp; Dragons:</p>
+<ul>
+<li><strong>Leal e Bom:</strong> acredita na justiça, na honestidade e no dever. Procura fazer o que é certo, respeitando regras e compromissos.</li>
+<li><strong>Neutro e Bom:</strong> preocupa-se em ajudar os outros e fazer o bem, mas não considera que leis ou tradições devam estar sempre acima das pessoas.</li>
+<li><strong>Caótico e Bom:</strong> valoriza a liberdade e segue sua própria consciência. Não hesita em desafiar regras quando acredita que elas são injustas.</li>
+<li><strong>Leal e Neutro:</strong> acredita na ordem, na disciplina e no cumprimento de deveres. Segue códigos e princípios, mesmo quando isso exige decisões difíceis.</li>
+<li><strong>Neutro:</strong> procura manter o equilíbrio e evita se comprometer com extremos. Suas decisões dependem das circunstâncias e de seus próprios interesses.</li>
+<li><strong>Caótico e Neutro:</strong> valoriza a independência acima de tudo. Age conforme sua vontade, sem sentir obrigação de seguir regras ou expectativas alheias.</li>
+<li><strong>Leal e Mau:</strong> utiliza leis, hierarquias e acordos para alcançar seus próprios objetivos. É metódico, calculista e não costuma se importar com quem prejudica no caminho.</li>
+<li><strong>Neutro e Mau:</strong> prioriza os próprios interesses e não possui grandes compromissos com regras ou princípios. Faz o que considera necessário para conseguir o que deseja.</li>
+<li><strong>Caótico e Mau:</strong> age por egoísmo, crueldade ou puro desprezo pelas convenções. Não se sente obrigado a respeitar limites ou considerar as consequências para os outros.</li>
+</ul>
+<p>Lembre-se: alinhamento não é uma sentença. Um personagem pode mudar sua maneira de pensar conforme suas experiências, escolhas e relações ao longo do RPG.</p>
+<h3>Falha Fatal</h3>
+<p>Todo herói possui uma fraqueza. Na mitologia, até mesmo Aquiles tinha seu calcanhar; entre os semideuses, essa vulnerabilidade pode estar na própria personalidade.</p>
+<p>A falha fatal é um traço psicológico que pode levar seu personagem a tomar decisões ruins, mesmo quando sabe que existem alternativas melhores. Pode ser orgulho, ambição excessiva, lealdade cega, desconfiança, vaidade ou qualquer outra característica que coloque seus objetivos e relações em risco.</p>
+<p>Escolha uma falha que faça sentido para a personalidade e a história do personagem. Ela não precisa aparecer em todas as cenas, mas deve influenciar suas decisões em momentos importantes.</p>
+<p>Afinal, às vezes, o maior perigo para um semideus não está diante dele, mas dentro da própria cabeça.</p>
+<h3>Origem e História</h3>
+<p>Antes de descobrir sua natureza divina, seu personagem viveu no mundo mortal. Talvez tenha crescido em uma família comum, talvez tenha passado por situações inexplicáveis ou talvez sempre tenha desconfiado de que havia algo diferente em sua origem.</p>
+<p>Pensar em como seu parente mortal conheceu a divindade, como foi sua criação, quais experiências marcaram sua infância e em que circunstâncias chegou ao Acampamento Meio-Sangue ajuda a construir um personagem mais rico e oferece possibilidades para futuras interpretações.</p>
+<p>Não é necessário escrever uma grande biografia. Pequenos detalhes já podem dar profundidade à sua história.</p>
+<div class="guide-callout">A história do personagem é opcional no preenchimento da ficha. Desenvolver sua origem é uma recomendação para enriquecer a interpretação, não uma exigência para a aprovação.</div>
+<h3>Atributos e Habilidades</h3>
+<p>Todos os semideuses começam no Nível 1 de seus atributos: Força, Velocidade, Agilidade, Resistência, Inteligência, Percepção e Poder.</p>
+<p>Esses valores representam as capacidades iniciais do personagem e podem ser aprimorados posteriormente utilizando Kleos Disponível.</p>
+<p>As habilidades também fazem parte do desenvolvimento do semideus. Cada personagem recebe suas habilidades inatas de acordo com o parentesco divino escolhido, enquanto habilidades Comuns e Raras podem ser adquiridas conforme as regras de cada categoria. Consulte as páginas de Sistemas e Habilidades para conhecer os custos, níveis de progressão e possíveis pré-requisitos.</p>
+<h3>Criando Sua Ficha</h3>
+<p>Não é necessário preencher documentos externos ou enviar uma ficha manualmente. Todo o processo de criação acontece diretamente no Portal de Fichas, disponível no menu principal do site.</p>
+<p>Após acessar o portal, você poderá criar sua conta, preencher os dados do personagem, selecionar seu parentesco divino, consultar suas habilidades e enviar a ficha para avaliação da administração.</p>
+<p>Depois do envio, basta acompanhar o status da ficha pelo próprio sistema. Quando aprovada, seu personagem estará oficialmente disponível para participar do RPG. Leia atentamente as informações solicitadas durante o preenchimento e confira suas escolhas antes de enviar. Uma ficha bem preenchida facilita a avaliação e evita a necessidade de correções posteriores.</p>
+<p><strong>Imagem da ficha:</strong> utilize uma imagem em formato retrato (vertical), na proporção <strong>4:5</strong>.</p>
+<p><strong>Prompt para criação da imagem:</strong></p>
+<div class="guide-callout">[INSERIR PROMPT AQUI]</div>
+<h3>Limite de Personagens</h3>
+<p>Cada jogador poderá manter apenas um personagem ativo por vez. Essa regra busca preservar a participação de todos e evitar que um único jogador concentre diferentes personagens simultaneamente.</p>
+<p>Portanto, antes de criar sua ficha, pense com cuidado no personagem que deseja desenvolver. Sua trajetória será construída ao longo do RPG, por meio das relações, experiências e escolhas que fizer no Acampamento Meio-Sangue.</p>
+</div>
+</section>
+<section class="page system-detail-page guide-detail-page" id="page-guia-combate">
+<button class="system-back" data-page="guias" type="button">← Voltar para Guias</button>
+<div class="kicker">Orientação aos jogadores</div><h2>Guia de Combate</h2>
+<p class="lead">O sistema de combate utiliza turnos narrativos e atributos para determinar as capacidades de cada personagem durante confrontos. As ações devem respeitar os limites estabelecidos pela ficha, as circunstâncias da cena e o bom senso dos participantes.</p>
+<div class="guide-copy">
+<p>O objetivo não é transformar cada confronto em uma sequência rígida de cálculos, mas garantir que as disputas sejam coerentes, equilibradas e valorizem tanto a estratégia quanto a interpretação.</p>
+<h3>1. Sistema de Combate</h3>
+<p>Os combates acontecem por meio de turnos, nos quais cada participante descreve as ações de seu personagem. É importante narrar com clareza o que está sendo feito, considerando a posição dos envolvidos, o ambiente e as capacidades disponíveis.</p>
+<p>Para facilitar a leitura, recomenda-se utilizar a seguinte formatação:</p>
+<ul><li><strong>Ações físicas:</strong> descritas entre asteriscos. Exemplo: <em>*Avançou na direção do adversário, tentando acertá-lo com um golpe de espada.*</em></li><li><strong>Utilização de habilidades:</strong> nome da habilidade entre sinais de igual, seguido da descrição da ação. Exemplo: <em>=Nome da Habilidade= *Concentrou sua energia e lançou uma descarga contra o adversário.*</em></li></ul>
+<p>Cada jogador deve narrar as tentativas de ação de seu próprio personagem, sem determinar automaticamente os resultados das ações sobre personagens controlados por outros jogadores. A reação e as consequências devem respeitar a participação de todos os envolvidos.</p>
+<h3>2. Atributos em Combate</h3>
+<p>Os atributos determinam as capacidades físicas, mentais e divinas dos semideuses. Seus níveis influenciam diretamente o desempenho durante os confrontos.</p>
+<h4>Força (FOR)</h4><p>Determina a força física do personagem e sua capacidade de utilizar armas e equipamentos que exigem maior esforço. O atributo também influencia a potência de golpes corporais e ataques físicos.</p>
+<h4>Velocidade (VEL)</h4><p>Define a capacidade de deslocamento do personagem durante o combate. Cada nível estabelece a quantidade de quadrados que ele pode percorrer em um turno:</p>
+<table class="guide-table"><thead><tr><th>Nível</th><th>Deslocamento</th></tr></thead><tbody><tr><td>1</td><td>3 quadrados</td></tr><tr><td>2</td><td>4 quadrados</td></tr><tr><td>3</td><td>5 quadrados</td></tr><tr><td>4</td><td>6 quadrados</td></tr><tr><td>5</td><td>7 quadrados</td></tr></tbody></table>
+<h4>Agilidade (AGI)</h4><p>Representa a coordenação motora, os reflexos e a capacidade de realizar esquivas. Quanto maior o nível, maior a frequência com que o personagem consegue evitar ataques, respeitando as circunstâncias do combate.</p>
+<table class="guide-table"><thead><tr><th>Nível</th><th>Capacidade de esquiva</th></tr></thead><tbody><tr><td>1</td><td>1 esquiva a cada 3 turnos</td></tr><tr><td>2</td><td>1 esquiva a cada 2 turnos</td></tr><tr><td>3</td><td>2 turnos de esquiva a cada 2 turnos</td></tr><tr><td>4</td><td>2 turnos de esquiva a cada 1 turno, ou 2 esquivas em um mesmo turno com 2 turnos de intervalo</td></tr><tr><td>5</td><td>1 esquiva por turno, desde que as circunstâncias permitam</td></tr></tbody></table>
+<h4>Resistência (RES)</h4><p>Determina o fôlego, a tolerância à dor e a capacidade de suportar ferimentos, venenos e outros efeitos físicos. Personagens com maior Resistência conseguem permanecer em combate por mais tempo, embora não sejam imunes às consequências dos danos sofridos.</p>
+<h4>Inteligência (INT)</h4><p>Representa a capacidade de raciocínio, análise e elaboração de estratégias. Permite identificar padrões de comportamento, explorar oportunidades e reconhecer possíveis fraquezas dos adversários. Entretanto, não concede conhecimentos que o personagem não teria como adquirir.</p>
+<h4>Percepção (PER)</h4><p>Determina a capacidade de observar o ambiente, identificar ameaças e realizar ataques à distância com precisão. O nível de Percepção estabelece a distância na qual o personagem consegue mirar e disparar com precisão:</p>
+<table class="guide-table"><thead><tr><th>Nível</th><th>Alcance de precisão</th></tr></thead><tbody><tr><td>1</td><td>6 quadrados</td></tr><tr><td>2</td><td>8 quadrados</td></tr><tr><td>3</td><td>10 quadrados</td></tr><tr><td>4</td><td>12 quadrados</td></tr><tr><td>5</td><td>Limite do mapa</td></tr></tbody></table>
+<p>A Percepção não aumenta o alcance máximo de uma arma. Mesmo que o personagem consiga enxergar e mirar em um alvo distante, deverá respeitar o alcance próprio do equipamento utilizado.</p>
+<h4>Poder (POD)</h4><p>Representa a sintonia do semideus com sua herança divina e sua capacidade de canalizar e sustentar habilidades sobrenaturais. Quanto maior o nível de Poder, maior a capacidade de utilizar habilidades sem sofrer desgaste excessivo.</p>
+<h3>3. Movimentação e Posicionamento</h3>
+<p>O deslocamento durante o combate é determinado pelo atributo Velocidade. Cada nível estabelece a quantidade de quadrados que o personagem pode percorrer em um turno.</p>
+<p>O posicionamento deve ser considerado durante toda a disputa. Distância entre os envolvidos, obstáculos, terreno e elementos do cenário podem interferir na possibilidade de atacar, defender ou alcançar determinado alvo.</p>
+<p>O limite de deslocamento não deve ser confundido com a quantidade de ações que um personagem pode realizar. Não existe um número fixo de ações ofensivas ou movimentos por turno; as possibilidades dependem das circunstâncias e da coerência da narração.</p>
+<h3>4. Ataques e Defesa</h3>
+<p>Os ataques devem considerar os atributos do personagem, o equipamento utilizado e as condições do confronto. Um golpe não garante que o adversário será atingido: o resultado depende da situação, das possibilidades de reação e das capacidades dos envolvidos.</p>
+<p>Não existe um limite fixo de defesas por turno ou por combate. Um personagem pode tentar se defender sempre que as circunstâncias permitirem, desde que suas ações sejam coerentes com o posicionamento, os equipamentos e suas condições físicas.</p>
+<p>Entretanto, defender-se repetidamente não significa conseguir bloquear todos os ataques indefinidamente. O desgaste físico, os ferimentos, a posição do personagem e a natureza dos golpes podem comprometer sua capacidade de defesa.</p>
+<h3>5. Esquivas</h3>
+<p>As esquivas são determinadas principalmente pelo atributo Agilidade, que estabelece a frequência com que o personagem consegue realizar movimentos evasivos.</p>
+<p>Entretanto, possuir uma esquiva disponível não significa que ela será automaticamente bem-sucedida. É necessário considerar a velocidade e a natureza do ataque, a distância entre os envolvidos, o espaço disponível e as condições físicas do personagem.</p>
+<p>Uma esquiva precisa ser possível dentro da situação narrada. Não é coerente, por exemplo, tentar escapar de um ataque sem espaço para se movimentar ou realizar movimentos incompatíveis com a posição em que o personagem se encontra.</p>
+<h3>6. Armas e Equipamentos</h3>
+<p>As armas e os equipamentos possuem características próprias, incluindo alcance, peso e exigências físicas. O atributo Força determina quais equipamentos o personagem consegue utilizar plenamente.</p>
+<p>Na página <strong>Arsenal</strong>, cada arma comum apresentará o nível mínimo de Força necessário para seu uso adequado.</p>
+<p>Utilizar um equipamento sem atender ao requisito não significa necessariamente que o personagem esteja impossibilitado de segurá-lo, mas seu desempenho poderá ser comprometido. O peso e as características da arma podem dificultar movimentos, ataques e defesas.</p>
+<p>Armas de longo alcance também possuem um alcance máximo próprio, que deve ser respeitado independentemente do nível de Percepção do personagem.</p>
+<h3>7. Habilidades e Desgaste</h3>
+<p>As habilidades representam parte importante das capacidades de um semideus, mas sua utilização exige esforço e concentração. O desgaste provocado pelo uso depende principalmente do atributo Poder.</p>
+<p>O nível de Poder influencia a capacidade do personagem de sustentar habilidades ativas, especialmente aquelas de maior complexidade. Embora o Poder 3 permita desbloquear a maioria das habilidades raras, isso não significa que o personagem consiga utilizá-las continuamente sem consequências.</p>
+<p>Personagens com Poder mais elevado conseguem sustentar suas habilidades por mais tempo e suportar melhor o esforço provocado por sua utilização. Assim, o Poder 4 representa uma melhora significativa em relação ao nível anterior, enquanto os níveis seguintes ampliam ainda mais essa capacidade.</p>
+<p>Não existe um sistema universal de recarga ou um número fixo de turnos de espera para utilizar habilidades novamente. O limite está relacionado ao desgaste acumulado, à complexidade da habilidade e à capacidade do personagem de sustentá-la.</p>
+<h3>8. Interpretação e Bom Senso</h3>
+<p>O sistema estabelece os parâmetros para que os combates sejam equilibrados, mas a interpretação continua sendo fundamental. Os atributos representam as capacidades do personagem, não garantias de sucesso em qualquer circunstância.</p>
+<p>É importante respeitar as limitações da própria ficha e reconhecer que ferimentos, cansaço, posicionamento e condições do ambiente podem alterar o andamento de um confronto.</p>
+<p>Nenhum personagem é invencível. Mesmo um semideus com atributos elevados pode cometer erros, ser surpreendido ou encontrar adversários capazes de superar suas capacidades.</p>
+<p>O bom senso deve prevalecer em todas as situações. O objetivo é construir combates interessantes, estratégicos e coerentes, nos quais as ações de todos os participantes tenham espaço e importância.</p>
+</div>
+</section>
 <section class="page systems-page" id="page-sistemas">
 <div class="kicker">Regras do jogo</div>
 <h2>Sistemas</h2>
@@ -644,7 +797,7 @@ document.getElementById("drawerClose").addEventListener("click",()=>setDrawer(fa
 shade.addEventListener("click",()=>setDrawer(false));
 document.addEventListener("keydown",e=>{if(e.key==="Escape")setDrawer(false)});
 document.querySelectorAll(".nav-link").forEach(x=>x.addEventListener("click",()=>{page(x.dataset.page);setDrawer(false)}));
-document.querySelectorAll(".system-card, .system-back").forEach(x=>x.addEventListener("click",()=>page(x.dataset.page)));
+document.querySelectorAll(".system-card, .system-back, .guide-card").forEach(x=>x.addEventListener("click",()=>page(x.dataset.page)));
 document.getElementById("pantheon").addEventListener("click",()=>{page("pantheon");setDrawer(false)});document.getElementById("pantheonClose").addEventListener("click",()=>page("inicio"));
 document.getElementById("filters").addEventListener("click",e=>{const b=e.target.closest("[data-filter]");if(!b)return;filter=b.dataset.filter;document.querySelectorAll(".filter").forEach(x=>x.classList.toggle("active",x===b));render()});document.getElementById("search").addEventListener("input",render);grid.addEventListener("click",e=>{const c=e.target.closest("[data-god]");if(c)alert("A página individual de "+c.dataset.god+" será desenvolvida na próxima etapa.")});render();
 </script></body></html>
