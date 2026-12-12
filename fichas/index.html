@@ -47,7 +47,7 @@ a{color:inherit;text-decoration:none}button,input{font:inherit}.shell{width:min(
 .character-choice input{width:16px;height:16px;accent-color:#70536f}
 .character-choice span{flex:1}.character-choice small{color:var(--muted)}
 .individual-amount-row{display:grid;grid-template-columns:1fr 110px;gap:8px;align-items:center}
-
+\n
 /* Galeria e navegação do portal */
  .portal-nav{position:sticky;top:10px;z-index:30;display:flex;gap:10px;flex-wrap:nowrap;overflow-x:auto;margin:0 0 22px;padding:10px;border:1px solid #d7bd9a88;border-radius:17px;background:linear-gradient(105deg,#241b32f2,#463044f2);backdrop-filter:blur(14px);box-shadow:0 12px 28px #170f241f;scrollbar-width:thin}
 .portal-nav button{flex:0 0 auto;min-width:116px;min-height:58px;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:4px;border:1px solid #ffffff20;border-radius:12px;background:linear-gradient(145deg,#ffffff12,#ffffff05);color:#f7ecdf;padding:10px 14px;font:700 11px Cinzel;letter-spacing:.35px;cursor:pointer;transition:transform .18s,border-color .18s,background .18s}
@@ -534,8 +534,8 @@ a{color:inherit;text-decoration:none}button,input{font:inherit}.shell{width:min(
       <div><div class="kicker">Desenvolvimento do semideus</div><h2>Evolução de atributos</h2><p>Invista Kleos para aprimorar os atributos do seu personagem. Cada evolução aumenta um nível.</p></div>
     </div>
     <div class="attribute-purchase-header">
-      <label for="attributeCharacterSelect">Personagem</label>
-      <select id="attributeCharacterSelect"><option value="">Carregando personagem...</option></select>
+      <span class="attribute-character-label">Personagem ativo</span>
+      <strong id="attributeCharacterName">Carregando personagem...</strong>
       <div class="attribute-balance" id="attributeBalance">Saldo disponível: — Kleos</div>
     </div>
     <div id="attributePurchaseGrid" class="attribute-purchase-grid"><p class="dash-muted">Carregando atributos...</p></div>
@@ -589,7 +589,8 @@ a{color:inherit;text-decoration:none}button,input{font:inherit}.shell{width:min(
 </section>
 <section class="dash-card admin-section" data-admin-section="users"><h3>Usuários e cargos</h3><p class="dash-muted">Altere os cargos de jogadores e conselheiros.</p><div id="usersList" class="dash-list"><span class="dash-muted">Carregando usuários...</span></div><div id="usersStatus" class="dash-status" aria-live="polite"></div></section>
 <section class="dash-card admin-section" data-admin-section="approvals"><h3>Fichas para avaliação</h3><p class="dash-muted">Aprove ou rejeite fichas enviadas pelos jogadores.</p><div id="charactersList" class="dash-list"><span class="dash-muted">Carregando fichas...</span></div><div id="charactersStatus" class="dash-status" aria-live="polite"></div></section>
-<section class="dash-card admin-section" data-admin-section="kleos-approvals" id="kleosApprovals"><h3>Aprovar distribuição de Kleos</h3><p class="dash-muted">Revise os valores solicitados. Os saldos só serão creditados após a aprovação.</p><button type="button" class="btn btn-outline" id="refreshKleosApprovals">Atualizar solicitações</button><div id="kleosApprovalsList" class="dash-list"><p class="dash-muted">Carregando solicitações...</p></div><div id="kleosApprovalsStatus" class="dash-status" aria-live="polite"></div></section>\n<section class="dash-card admin-section" data-admin-section="kleos" id="kleosCard"><h3>Conceder Kleos</h3><form id="grantKleosForm" class="dash-form"><input id="characterSearch" type="search" placeholder="Pesquisar personagem pelo nome..." autocomplete="off"><div class="dash-row" style="justify-content:space-between"><span class="dash-muted" id="selectionCount">0 personagens selecionados</span><button class="btn btn-outline" type="button" id="selectVisible">Selecionar resultados</button></div><div id="grantCharacterList" class="dash-list" style="max-height:260px;overflow:auto;padding:2px"></div><label for="grantMode" class="dash-muted">Modo de concessão</label><select id="grantMode"><option value="uniform">Mesmo valor para todos</option><option value="individual">Valor individual por personagem</option></select><div id="uniformAmountWrap"><input id="grantAmount" type="number" min="1" step="1" placeholder="Quantidade de Kleos para cada personagem"></div><div id="individualAmounts" class="dash-list" style="display:none"></div><input id="grantReason" type="text" maxlength="500" placeholder="Motivo da concessão" required><button class="btn btn-dark" type="submit">Enviar solicitação de Kleos</button></form><div id="kleosStatus" class="dash-status" aria-live="polite"></div></section>
+<section class="dash-card admin-section" data-admin-section="kleos-approvals" id="kleosApprovals"><h3>Aprovar distribuição de Kleos</h3><p class="dash-muted">Revise os valores solicitados. Os saldos só serão creditados após a aprovação.</p><button type="button" class="btn btn-outline" id="refreshKleosApprovals">Atualizar solicitações</button><div id="kleosApprovalsList" class="dash-list"><p class="dash-muted">Carregando solicitações...</p></div><div id="kleosApprovalsStatus" class="dash-status" aria-live="polite"></div></section>
+<section class="dash-card admin-section" data-admin-section="kleos" id="kleosCard"><h3>Conceder Kleos</h3><form id="grantKleosForm" class="dash-form"><input id="characterSearch" type="search" placeholder="Pesquisar personagem pelo nome..." autocomplete="off"><div class="dash-row" style="justify-content:space-between"><span class="dash-muted" id="selectionCount">0 personagens selecionados</span><button class="btn btn-outline" type="button" id="selectVisible">Selecionar resultados</button></div><div id="grantCharacterList" class="dash-list" style="max-height:260px;overflow:auto;padding:2px"></div><label for="grantMode" class="dash-muted">Modo de concessão</label><select id="grantMode"><option value="uniform">Mesmo valor para todos</option><option value="individual">Valor individual por personagem</option></select><div id="uniformAmountWrap"><input id="grantAmount" type="number" min="1" step="1" placeholder="Quantidade de Kleos para cada personagem"></div><div id="individualAmounts" class="dash-list" style="display:none"></div><input id="grantReason" type="text" maxlength="500" placeholder="Motivo da concessão" required><button class="btn btn-dark" type="submit">Enviar solicitação de Kleos</button></form><div id="kleosStatus" class="dash-status" aria-live="polite"></div></section>
 <section class="dash-card admin-section" data-admin-section="grant-skill" id="adminGrantSkill">
 <h3>Distribuir habilidade</h3>
 <p class="dash-muted">Conceda uma habilidade e um nível diretamente a um personagem.</p>
@@ -667,7 +668,8 @@ a{color:inherit;text-decoration:none}button,input{font:inherit}.shell{width:min(
 </section>
 </div></div></div><section class="dash-card"><h3>Resumo da conta</h3><p class="dash-muted">Acesso administrativo e permissões são conferidos pelo banco de dados.</p><div id="adminSummary" class="dash-item">Acesso administrativo confirmado.</div></section>
 </div></div></div></div></div>
-<div class="overlay" id="kleosResultOverlay" role="dialog" aria-modal="true" aria-labelledby="kleosResultTitle"><div class="overlay-panel" style="max-width:440px"><div class="overlay-head"><h2 id="kleosResultTitle">Resultado da concessão</h2><button class="close" type="button" data-close-overlay="kleosResultOverlay" aria-label="Fechar">×</button></div><div class="overlay-body"><p id="kleosResultMessage" class="dash-muted" role="status" aria-live="polite"></p><button type="button" class="btn btn-dark" data-close-overlay="kleosResultOverlay">Entendi</button></div></div></div>\n<div class="overlay" id="counselorOverlay" role="dialog" aria-modal="true" aria-labelledby="counselorOverlayTitle"><div class="overlay-panel" style="max-width:650px"><div class="overlay-head"><h2 id="counselorOverlayTitle">Distribuir Kleos</h2><button class="close" data-close-overlay="counselorOverlay" aria-label="Fechar">×</button></div><div class="overlay-body" id="counselorKleosContent"><p class="dash-muted">Carregando personagens aprovados...</p></div></div></div>
+<div class="overlay" id="kleosResultOverlay" role="dialog" aria-modal="true" aria-labelledby="kleosResultTitle"><div class="overlay-panel" style="max-width:440px"><div class="overlay-head"><h2 id="kleosResultTitle">Resultado da concessão</h2><button class="close" type="button" data-close-overlay="kleosResultOverlay" aria-label="Fechar">×</button></div><div class="overlay-body"><p id="kleosResultMessage" class="dash-muted" role="status" aria-live="polite"></p><button type="button" class="btn btn-dark" data-close-overlay="kleosResultOverlay">Entendi</button></div></div></div>
+<div class="overlay" id="counselorOverlay" role="dialog" aria-modal="true" aria-labelledby="counselorOverlayTitle"><div class="overlay-panel" style="max-width:650px"><div class="overlay-head"><h2 id="counselorOverlayTitle">Distribuir Kleos</h2><button class="close" data-close-overlay="counselorOverlay" aria-label="Fechar">×</button></div><div class="overlay-body" id="counselorKleosContent"><p class="dash-muted">Carregando personagens aprovados...</p></div></div></div>
 
 <div class="modal-backdrop" id="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
   <div class="modal">
@@ -849,7 +851,8 @@ function renderIndividualAmounts() {
     amount.type = 'number';
     amount.min = '1';
     amount.step = '1';
-    amount.required = true;
+    amount.required = document.getElementById('grantMode').value === 'individual';
+    amount.disabled = document.getElementById('grantMode').value !== 'individual';
     amount.placeholder = 'Kleos';
     amount.dataset.characterId = character.id;
     row.append(name, amount);
@@ -965,6 +968,10 @@ document.getElementById('grantMode').addEventListener('change', event => {
   const individual = event.target.value === 'individual';
   document.getElementById('uniformAmountWrap').style.display = individual ? 'none' : 'block';
   document.getElementById('individualAmounts').style.display = individual ? 'grid' : 'none';
+  document.querySelectorAll('#individualAmounts input[data-character-id]').forEach(input => {
+    input.disabled = !individual;
+    input.required = individual;
+  });
   renderIndividualAmounts();
 });
 
@@ -1497,32 +1504,33 @@ document.querySelectorAll('[data-close-overlay]').forEach(b=>b.addEventListener(
 document.addEventListener('keydown',e=>{if(e.key==='Escape'){document.querySelectorAll('.overlay.open').forEach(o=>{o.classList.remove('open');if(o.id==='counselorOverlay')document.getElementById('adminArea').appendChild(document.getElementById('kleosCard'));});}});
 
 const ATTRIBUTE_LABELS={FOR:'Força',VEL:'Velocidade',AGI:'Agilidade',RES:'Resistência',INT:'Inteligência',PER:'Percepção',POD:'Poder'};
-let attributePurchaseCharacters=[];
+let attributePurchaseCharacter=null;
 let attributeCostRows=[];
 async function loadAttributePurchasePanel(){
- const select=document.getElementById('attributeCharacterSelect');
  const grid=document.getElementById('attributePurchaseGrid');
  const balance=document.getElementById('attributeBalance');
- if(!select||!grid)return;
+ const name=document.getElementById('attributeCharacterName');
+ if(!grid)return;
  grid.innerHTML='<p class="dash-muted">Carregando atributos...</p>';
- const [{data:characters,error:characterError},{data:costs,error:costError}]=await Promise.all([
-  supabaseClient.from('characters').select('id,name,status').eq('owner_id',currentUserId).eq('status','approved').order('name'),
+ const [{data:character,error:characterError},{data:costs,error:costError}]=await Promise.all([
+  supabaseClient.from('characters').select('id,name,status').eq('owner_id',currentUserId).eq('status','approved').order('created_at',{ascending:false}).limit(1).maybeSingle(),
   supabaseClient.from('progression_costs').select('level,cost').eq('progression_type','attribute').order('level')
  ]);
- if(characterError){grid.textContent='Não foi possível carregar seus personagens: '+characterError.message;return;}
+ if(characterError){grid.textContent='Não foi possível localizar seu personagem ativo: '+characterError.message;return;}
  if(costError){grid.textContent='Não foi possível carregar os custos dos atributos: '+costError.message;return;}
- attributePurchaseCharacters=characters||[];attributeCostRows=costs||[];
- if(!attributePurchaseCharacters.length){select.innerHTML='<option value="">Nenhum personagem aprovado</option>';balance.textContent='Saldo disponível: — Kleos';grid.innerHTML='<p class="dash-muted">Você precisa ter um personagem aprovado para evoluir atributos.</p>';return;}
- const previous=select.value;
- select.innerHTML=attributePurchaseCharacters.map(c=>`<option value="${escapeHtml(c.id)}">${escapeHtml(c.name)}</option>`).join('');
- if(attributePurchaseCharacters.some(c=>c.id===previous))select.value=previous;
- select.onchange=renderAttributePurchaseCards;
+ attributePurchaseCharacter=character||null;attributeCostRows=costs||[];
+ if(!attributePurchaseCharacter){
+  name.textContent='Nenhum personagem ativo aprovado';
+  balance.textContent='Saldo disponível: — Kleos';
+  grid.innerHTML='<p class="dash-muted">Você precisa ter um personagem aprovado para evoluir atributos.</p>';
+  return;
+ }
+ name.textContent=attributePurchaseCharacter.name;
  await renderAttributePurchaseCards();
 }
 async function renderAttributePurchaseCards(){
- const select=document.getElementById('attributeCharacterSelect');
  const grid=document.getElementById('attributePurchaseGrid');
- const characterId=select?.value;
+ const characterId=attributePurchaseCharacter?.id;
  if(!characterId)return;
  grid.innerHTML='<p class="dash-muted">Atualizando níveis...</p>';
  const [{data:attributes,error:attributeError},{data:account,error:accountError}]=await Promise.all([
@@ -1557,12 +1565,10 @@ async function purchaseAttribute(characterId,code,button){
  button.disabled=true;button.textContent='Processando...';
  const {data,error}=await supabaseClient.rpc('purchase_character_attribute',{p_character_id:characterId,p_attribute_code:code});
  if(error){alert('Não foi possível evoluir o atributo: '+error.message);button.disabled=false;button.textContent='Tentar novamente';return;}
- const cost=data?.cost??'';
- alert(`${ATTRIBUTE_LABELS[code]} evoluiu para o nível ${data?.new_level??'seguinte'}. Custo: ${cost} Kleos.`);
+ alert(`${ATTRIBUTE_LABELS[code]} evoluiu para o nível ${data?.new_level??'seguinte'}. Custo: ${data?.cost??''} Kleos.`);
  await renderAttributePurchaseCards();
  await loadGallery();
 }
-
 document.querySelectorAll('#portalNav [data-view]').forEach(b=>b.addEventListener('click',()=>{galleryMode=b.dataset.view;galleryPageIndex=0;document.querySelectorAll('#portalNav [data-view]').forEach(x=>x.classList.toggle('active',x===b));document.getElementById('galleryPanel').classList.toggle('hidden',!['gallery','mine'].includes(galleryMode));document.getElementById('skillsPanel').classList.toggle('hidden',galleryMode!=='skills');document.getElementById('itemsPanel').classList.toggle('hidden',galleryMode!=='items');document.getElementById('attributesPanel').classList.toggle('hidden',galleryMode!=='attributes');if(galleryMode==='skills')loadSkillCatalog();else if(galleryMode==='items')loadPublicItemCatalog();else if(galleryMode==='attributes')loadAttributePurchasePanel();else renderGallery();}));
 document.getElementById('gallerySearch').addEventListener('input',()=>{galleryPageIndex=0;renderGallery()});
 document.getElementById('galleryPrev').addEventListener('click',()=>{galleryPageIndex=Math.max(0,galleryPageIndex-1);renderGallery()});
