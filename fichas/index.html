@@ -583,23 +583,6 @@ a{color:inherit;text-decoration:none}button,input{font:inherit}.shell{width:min(
 <label for="adminSkillReason">Justificativa administrativa</label><input id="adminSkillReason" required minlength="3" maxlength="500">
 <div class="dash-row"><button class="btn btn-dark" type="submit" id="adminSkillSave">Cadastrar habilidade</button><button class="btn btn-outline" type="button" id="adminSkillReset">Limpar</button></div>
 </form>
-<div class="skill-requirements-editor">
-<h4>Pré-requisitos</h4><p class="dash-muted">Uma habilidade pode exigir atributos e outras habilidades ao mesmo tempo. Cadastre cada exigência separadamente.</p>
-<button type="button" class="btn btn-dark" id="openRequirementEditor">＋ Adicionar pré-requisito</button>
-<div id="requirementEditorPanel" class="requirement-editor-panel hidden"><h4>Novo pré-requisito</h4>
-<p class="dash-muted">Selecione uma habilidade cadastrada. Os requisitos aparecem agrupados por nível. Você pode adicionar quantos requisitos precisar: atributos, outras habilidades ou ambos no mesmo nível.</p>
-<div id="adminSkillRequirementsList"></div>
-<form id="adminSkillRequirementForm" class="dash-form">
-<input id="adminRequirementId" type="hidden">
-<label for="adminRequirementTarget">Nível da habilidade que terá o requisito</label><select id="adminRequirementTarget"><option value="1">Nível 1</option><option value="2">Nível 2</option><option value="3">Nível 3</option><option value="4">Nível 4</option><option value="5">Nível 5</option></select>
-<div class="requirement-type-intro"><strong>Esta habilidade pode exigir os dois tipos de requisito.</strong><p>Adicione cada exigência separadamente. Por exemplo, para liberar o nível 3, você pode cadastrar um requisito de atributo e outro de habilidade; os dois serão exigidos.</p></div>
-<label for="adminRequirementType">Tipo de pré-requisito</label><select id="adminRequirementType"><option value="attribute">Atributo</option><option value="skill">Outra habilidade</option></select>
-<div id="adminRequirementAttributeFields"><label for="adminRequirementAttribute">Atributo exigido</label><select id="adminRequirementAttribute"><option value="FOR">FOR — Força</option><option value="VEL">VEL — Velocidade</option><option value="AGI">AGI — Agilidade</option><option value="RES">RES — Resistência</option><option value="INT">INT — Inteligência</option><option value="PER">PER — Percepção</option><option value="POD">POD — Poder</option></select><label for="adminRequirementAttributeLevel">Nível mínimo do atributo (1 a 5)</label><select id="adminRequirementAttributeLevel"><option value="1">Nível 1</option><option value="2" selected>Nível 2</option><option value="3">Nível 3</option><option value="4">Nível 4</option><option value="5">Nível 5</option></select></div>
-<div id="adminRequirementSkillFields" class="hidden"><label for="adminRequirementSkill">Habilidade exigida</label><select id="adminRequirementSkill"></select><label for="adminRequirementSkillLevel">Nível mínimo da habilidade (1 a 5)</label><select id="adminRequirementSkillLevel"><option value="1" selected>Nível 1</option><option value="2">Nível 2</option><option value="3">Nível 3</option><option value="4">Nível 4</option><option value="5">Nível 5</option></select></div>
-<label for="adminRequirementReason">Justificativa administrativa</label><input id="adminRequirementReason" required minlength="3" maxlength="500">
-<div class="dash-row"><button class="btn btn-dark" type="submit">Salvar requisito</button><button class="btn btn-outline" type="button" id="adminRequirementReset">Limpar requisito</button></div>
-</form>
-</div></div>
 <div class="dash-row"><select id="adminSkillManageSelect"><option value="">Escolha uma habilidade para editar...</option></select><button class="btn btn-outline" type="button" id="adminSkillLoad">Editar requisitos</button></div>
 <p class="dash-muted admin-field-help">Use “Editar requisitos” para carregar os requisitos de uma habilidade já cadastrada. Os controles abaixo alteram a disponibilidade no catálogo e o modo de progressão; não distribuem habilidades aos personagens.</p>
 <div class="dash-row"><button class="btn btn-outline" type="button" id="adminSkillToggle">Ativar / desativar no catálogo</button><button class="btn btn-outline" type="button" id="adminSkillMode">Alterar modo de progressão</button></div>
@@ -882,54 +865,56 @@ async function reviewCharacter(id, action) {
 
 document.getElementById('grantKleosForm').addEventListener('submit', async event => {
   event.preventDefault();
-  const selected = adminCharacters.filter(character => selectedCharacterIds.has(character.id));
-  const reason = document.getElementById('grantReason').value.trim();
-  const mode = document.getElementById('grantMode').value;
+  const form=event.currentTarget;
+  const button=form.querySelector('button[type="submit"]');
+  const selected=adminCharacters.filter(character=>selectedCharacterIds.has(character.id));
+  const reason=document.getElementById('grantReason').value.trim();
+  const mode=document.getElementById('grantMode').value;
 
-  if (!selected.length || !reason) {
-    setText('kleosStatus', 'Selecione ao menos um personagem e informe o motivo.');
+  if(!selected.length||!reason){
+    setText('kleosStatus','Selecione ao menos um personagem e informe o motivo.');
     return;
   }
 
   let grants;
-  if (mode === 'uniform') {
-    const amount = Number(document.getElementById('grantAmount').value);
-    if (!Number.isSafeInteger(amount) || amount <= 0) {
-      setText('kleosStatus', 'Informe uma quantidade inteira e positiva de Kleos.');
+  if(mode==='uniform'){
+    const amount=Number(document.getElementById('grantAmount').value);
+    if(!Number.isSafeInteger(amount)||amount<=0){
+      setText('kleosStatus','Informe uma quantidade inteira e positiva de Kleos.');
       return;
     }
-    grants = selected.map(character => ({ character_id: character.id, amount }));
-  } else {
-    const inputs = [...document.querySelectorAll('#individualAmounts input[data-character-id]')];
-    if (inputs.length !== selected.length || inputs.some(input => !Number.isSafeInteger(Number(input.value)) || Number(input.value) <= 0)) {
-      setText('kleosStatus', 'Informe uma quantidade válida para cada personagem selecionado.');
+    grants=selected.map(character=>({character_id:character.id,amount}));
+  }else{
+    const inputs=[...document.querySelectorAll('#individualAmounts input[data-character-id]')];
+    if(inputs.length!==selected.length||inputs.some(input=>!Number.isSafeInteger(Number(input.value))||Number(input.value)<=0)){
+      setText('kleosStatus','Informe uma quantidade válida para cada personagem selecionado.');
       return;
     }
-    grants = inputs.map(input => ({ character_id: input.dataset.characterId, amount: Number(input.value) }));
+    grants=inputs.map(input=>({character_id:input.dataset.characterId,amount:Number(input.value)}));
   }
 
-  const confirmation = grants.map(grant => {
-    const character = adminCharacters.find(item => item.id === grant.character_id);
-    return `${character?.name || 'Personagem'}: ${grant.amount} Kleos`;
+  const confirmation=grants.map(grant=>{
+    const character=adminCharacters.find(item=>item.id===grant.character_id);
+    return `${character?.name||'Personagem'}: ${grant.amount} Kleos`;
   }).join('\n');
-  if (!confirm(`Confirmar concessão de Kleos?\n\n${confirmation}\n\nMotivo: ${reason}`)) return;
+  if(!confirm(`Confirmar concessão de Kleos?\n\n${confirmation}\n\nMotivo: ${reason}`))return;
 
-  const button = event.currentTarget.querySelector('button[type="submit"]');
-  button.disabled = true;
-  const { error } = await supabaseClient.rpc('admin_bulk_grant_kleos', {
-    p_grants: grants,
-    p_reason: reason
-  });
-  setText('kleosStatus', error
-    ? 'Erro ao conceder Kleos: ' + error.message
-    : `Concessão registrada para ${grants.length} personagem(ns). Cada movimentação foi registrada individualmente no histórico.`);
-  button.disabled = false;
-  if (!error) {
+  button.disabled=true;
+  setText('kleosStatus','Processando concessão de Kleos...');
+  try{
+    const {error}=await supabaseClient.rpc('admin_bulk_grant_kleos',{p_grants:grants,p_reason:reason});
+    if(error)throw error;
+    setText('kleosStatus',`Concessão registrada para ${grants.length} personagem(ns). Cada movimentação foi registrada individualmente no histórico.`);
     selectedCharacterIds.clear();
-    event.currentTarget.reset();
-    document.getElementById('uniformAmountWrap').style.display = 'block';
-    document.getElementById('individualAmounts').style.display = 'none';
+    form.reset();
+    document.getElementById('uniformAmountWrap').style.display='block';
+    document.getElementById('individualAmounts').style.display='none';
     renderGrantCharacterList();
+    await loadAdminCharacters();
+  }catch(error){
+    setText('kleosStatus','Erro ao conceder Kleos: '+(error?.message||String(error)));
+  }finally{
+    button.disabled=false;
   }
 });
 let currentUserId = null;
@@ -1147,7 +1132,16 @@ function collectNewSkillRequirements(){
 async function saveNewSkillRequirements(skillId,reason){
  for(const req of collectNewSkillRequirements()){
   if(req.requirement_type==='skill'&&!req.required_skill_id)throw new Error('Selecione a habilidade exigida em cada requisito do tipo habilidade.');
-  const {error}=await supabaseClient.rpc('admin_add_skill_requirement',{p_skill_id:skillId,...req,p_reason:reason});
+  const {error}=await supabaseClient.rpc('admin_add_skill_requirement',{
+   p_skill_id:skillId,
+   p_target_level:req.target_level,
+   p_requirement_type:req.requirement_type,
+   p_attribute_code:req.attribute_code,
+   p_required_attribute_level:req.required_attribute_level,
+   p_required_skill_id:req.required_skill_id,
+   p_required_skill_level:req.required_skill_level,
+   p_reason:reason
+  });
   if(error)throw error;
  }
 }
