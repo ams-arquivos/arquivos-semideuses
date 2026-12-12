@@ -139,6 +139,60 @@ a{color:inherit;text-decoration:none}button,input{font:inherit}.shell{width:min(
  .sheet-facts,.attribute-grid { grid-template-columns:1fr; }
 }
 
+
+.skills-toolbar{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-bottom:22px}
+.skills-toolbar input{flex:1 1 220px;max-width:380px;padding:12px 14px;border:1px solid #dfd1c5;border-radius:11px;background:#fff;font:12px Inter}
+.skills-filters{display:flex;gap:7px;flex-wrap:wrap}
+.skills-filters button{border:1px solid #dfcbb8;border-radius:10px;padding:9px 13px;background:#fffaf4;color:#705a61;font-size:11px;font-weight:700;cursor:pointer}
+.skills-filters button.active{background:linear-gradient(135deg,#60465f,#49364d);border-color:#60465f;color:#fff8ef}
+.skills-catalog{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}
+.skill-card{border:1px solid #e3d2c1;border-radius:16px;background:linear-gradient(145deg,#fffdf9,#f7eee5);padding:19px;box-shadow:0 8px 22px #3829430b}
+.skill-card-head{display:flex;justify-content:space-between;gap:12px;align-items:flex-start}
+.skill-card h3{font:600 17px Cinzel;color:#49364d;margin:0 0 7px}
+.skill-category{display:inline-flex;border-radius:20px;padding:5px 9px;background:#eee1d5;color:#76576b;font-size:9px;font-weight:800;letter-spacing:1px;text-transform:uppercase}
+.skill-description{font-size:12px;color:#71656c;line-height:1.75;margin:13px 0}
+.skill-requirements{padding:11px 12px;border-radius:10px;background:#f4eadf;color:#715d5a;font-size:11px;line-height:1.7}
+.skill-level-costs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;margin-top:13px}
+.skill-level-cost{padding:8px 4px;border:1px solid #eadbcd;border-radius:8px;background:#fff;text-align:center}
+.skill-level-cost small{display:block;color:#9b806f;font-size:9px;margin-bottom:4px}
+.skill-level-cost strong{font-size:10px;color:#49364d}
+.skill-card-foot{display:flex;justify-content:flex-end;margin-top:14px}
+.skill-card-foot button{border:1px solid #76566c;border-radius:9px;padding:9px 13px;background:#60465f;color:#fff8ef;font-size:10px;font-weight:800;cursor:pointer}
+.skill-card-foot button:disabled{opacity:.45;cursor:not-allowed}
+@media(max-width:760px){.skills-catalog{grid-template-columns:1fr}}
+
+
+/* Refinamento visual do menu, compêndio e formulários administrativos */
+#portalNav{gap:9px;padding:12px 16px;background:linear-gradient(100deg,#34263b,#55415a);border:1px solid #80647b;border-radius:15px;box-shadow:0 10px 26px #24182b25}
+#portalNav button{border:1px solid #8d7890;background:#49374f;color:#f8f0e6;border-radius:9px;padding:10px 16px;font:600 11px Inter;letter-spacing:.45px;transition:.18s ease}
+#portalNav button:hover{background:#684f68;transform:translateY(-1px)}
+#portalNav button.active{background:#d7b17c;color:#392b3d;border-color:#edcf9d;box-shadow:0 3px 10px #1e142522}
+#portalNav .nav-spacer{flex:1}
+.skills-purchase-select{display:flex;align-items:center;gap:12px;padding:13px 16px;margin-bottom:18px;background:#f5ecdf;border:1px solid #e5d5c2;border-radius:12px;color:#59475a;font-size:12px}
+.skills-purchase-select select{max-width:340px;flex:1;padding:10px;border:1px solid #d9c7b4;border-radius:8px;background:#fff}
+.skills-catalog{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}
+.skill-card{padding:19px;border:1px solid #e5d6c6;border-radius:15px;background:linear-gradient(145deg,#fffdf9,#f7efe5);box-shadow:0 7px 20px #3829430b}
+.skill-card h3{font:600 18px Cinzel;color:#49364d;margin:12px 0 8px}
+.skill-card p{font-size:12px;line-height:1.7;color:#685c65}
+.skill-card-head{display:flex;justify-content:space-between;gap:8px;align-items:center}
+.skill-category,.skill-level-cap{font-size:10px;font-weight:800;letter-spacing:.6px;text-transform:uppercase;color:#8b644f}
+.skill-detail{font-size:11px;color:#655761;line-height:1.65;margin-top:8px}
+.skill-costs{font-size:11px;color:#71583e;background:#f2e7d8;padding:10px;border-radius:8px;margin:12px 0}
+#adminSkillManagement .dash-form label,#adminItemManagement .dash-form label{font-size:11px;font-weight:700;color:#68536a}
+#adminSkillManagement textarea,#adminItemManagement textarea{min-height:75px}
+@media(max-width:760px){.skills-catalog{grid-template-columns:1fr}.skills-purchase-select{align-items:stretch;flex-direction:column}#portalNav .nav-spacer{display:none}}
+
+
+.divinity-picker{padding:13px;background:#f7f0e7;border:1px solid #e5d7c8;border-radius:10px}
+.divinity-picker>strong{font:600 12px Cinzel;color:#4c3b50}
+.divinity-options{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin-top:10px}
+.divinity-options label{display:flex;align-items:center;gap:6px;font-size:11px;font-weight:500!important}
+.divinity-options input{accent-color:#725575}
+.skill-requirements-editor{margin-top:20px;padding-top:16px;border-top:1px solid #e6d8c9}
+.skill-requirements-editor h4,#adminItemManagement h4{font:600 14px Cinzel;color:#4c3b50}
+.requirement-row{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:11px;margin:8px 0;background:#f7f0e7;border:1px solid #e6d8c9;border-radius:9px;font-size:11px}
+@media(max-width:650px){.divinity-options{grid-template-columns:repeat(2,minmax(0,1fr))}.requirement-row{align-items:flex-start;flex-direction:column}}
+
 </style>
 </head>
 <body>
@@ -170,6 +224,25 @@ a{color:inherit;text-decoration:none}button,input{font:inherit}.shell{width:min(
     </div>
   </section>
 
+  <section class="panel hidden" id="skillsPanel">
+    <div class="panel-line"></div>
+    <div class="content">
+      <div class="section-head">
+        <div><div class="kicker">Biblioteca de habilidades</div><h2>Compêndio de habilidades</h2><p>Consulte habilidades inatas, comuns e raras, seus requisitos e os custos de progressão em Kleos.</p></div>
+      </div>
+      <div class="skills-toolbar">
+        <input id="skillsSearch" type="search" placeholder="Pesquisar habilidade..." aria-label="Pesquisar habilidade">
+        <div class="skills-filters" id="skillsFilters">
+          <button class="active" data-skill-filter="all">Todas</button>
+          <button data-skill-filter="innate">Inatas</button>
+          <button data-skill-filter="common">Comuns</button>
+          <button data-skill-filter="rare">Raras</button>
+        </div>
+      </div>
+      <div id="skillsCatalog" class="skills-catalog"><p class="dash-muted">Carregando habilidades...</p></div>
+    </div>
+  </section>
+
   <footer class="footer">ARQUIVOS DOS SEMIDEUSES · ACAMPAMENTO MEIO-SANGUE</footer>
 </div>
 
@@ -185,6 +258,63 @@ a{color:inherit;text-decoration:none}button,input{font:inherit}.shell{width:min(
 <section class="dash-card"><h3>Usuários e cargos</h3><p class="dash-muted">Altere os cargos de jogadores e conselheiros.</p><div id="usersList" class="dash-list"><span class="dash-muted">Carregando usuários...</span></div><div id="usersStatus" class="dash-status" aria-live="polite"></div></section>
 <section class="dash-card"><h3>Fichas para avaliação</h3><p class="dash-muted">Aprove ou rejeite fichas enviadas pelos jogadores.</p><div id="charactersList" class="dash-list"><span class="dash-muted">Carregando fichas...</span></div><div id="charactersStatus" class="dash-status" aria-live="polite"></div></section>
 <section class="dash-card" id="kleosCard"><h3>Conceder Kleos</h3><form id="grantKleosForm" class="dash-form"><input id="characterSearch" type="search" placeholder="Pesquisar personagem pelo nome..." autocomplete="off"><div class="dash-row" style="justify-content:space-between"><span class="dash-muted" id="selectionCount">0 personagens selecionados</span><button class="btn btn-outline" type="button" id="selectVisible">Selecionar resultados</button></div><div id="grantCharacterList" class="dash-list" style="max-height:260px;overflow:auto;padding:2px"></div><label for="grantMode" class="dash-muted">Modo de concessão</label><select id="grantMode"><option value="uniform">Mesmo valor para todos</option><option value="individual">Valor individual por personagem</option></select><div id="uniformAmountWrap"><input id="grantAmount" type="number" min="1" step="1" placeholder="Quantidade de Kleos para cada personagem"></div><div id="individualAmounts" class="dash-list" style="display:none"></div><input id="grantReason" type="text" maxlength="500" placeholder="Motivo da concessão" required><button class="btn btn-dark" type="submit">Conceder Kleos aos selecionados</button></form><div id="kleosStatus" class="dash-status" aria-live="polite"></div></section>
+<section class="dash-card" id="adminSkillManagement">
+<h3>Gerenciar habilidades</h3>
+<p class="dash-muted">Cadastre a habilidade, defina os progenitores permitidos e configure os requisitos específicos de cada nível.</p>
+<form id="adminSkillForm" class="dash-form">
+<input id="adminSkillId" type="hidden">
+<label for="adminSkillName">Nome</label><input id="adminSkillName" required maxlength="120">
+<label for="adminSkillCategory">Categoria</label><select id="adminSkillCategory"><option value="innate">Inata</option><option value="common">Comum</option><option value="rare">Rara</option></select>
+<label for="adminSkillDescription">Descrição</label><textarea id="adminSkillDescription" required></textarea>
+<div class="divinity-picker"><strong>Progenitores permitidos</strong><p class="dash-muted">Selecione os progenitores que podem possuir esta habilidade. Para habilidades sem restrição, deixe todos desmarcados.</p><div id="adminSkillDivinityOptions" class="divinity-options"></div></div>
+<label for="adminSkillMax">Nível máximo</label><input id="adminSkillMax" type="number" min="1" max="5" value="5" required>
+<label for="adminSkillCosts">Custos por nível (JSON)</label><textarea id="adminSkillCosts" required>{"1":0,"2":20,"3":30,"4":50,"5":70}</textarea>
+<label for="adminSkillReason">Justificativa administrativa</label><input id="adminSkillReason" required minlength="3" maxlength="500">
+<div class="dash-row"><button class="btn btn-dark" type="submit" id="adminSkillSave">Cadastrar habilidade</button><button class="btn btn-outline" type="button" id="adminSkillReset">Limpar</button></div>
+</form>
+<div class="dash-row"><select id="adminSkillManageSelect"><option value="">Selecionar habilidade cadastrada...</option></select><button class="btn btn-outline" type="button" id="adminSkillLoad">Carregar</button></div>
+<div class="dash-row"><button class="btn btn-outline" type="button" id="adminSkillToggle">Ativar/desativar selecionada</button><button class="btn btn-outline" type="button" id="adminSkillMode">Alternar progressão</button></div>
+<div class="skill-requirements-editor">
+<h4>Requisitos por nível</h4>
+<p class="dash-muted">Selecione uma habilidade cadastrada para visualizar e configurar seus requisitos. Cada requisito é associado ao nível que o personagem deseja alcançar.</p>
+<div id="adminSkillRequirementsList"></div>
+<form id="adminSkillRequirementForm" class="dash-form">
+<input id="adminRequirementId" type="hidden">
+<label for="adminRequirementTarget">Nível da habilidade que terá o requisito</label><select id="adminRequirementTarget"><option value="1">Nível 1</option><option value="2">Nível 2</option><option value="3">Nível 3</option><option value="4">Nível 4</option><option value="5">Nível 5</option></select>
+<label for="adminRequirementType">Tipo de requisito</label><select id="adminRequirementType"><option value="attribute">Atributo</option><option value="skill">Outra habilidade</option></select>
+<div id="adminRequirementAttributeFields"><label for="adminRequirementAttribute">Atributo exigido</label><select id="adminRequirementAttribute"><option value="FOR">FOR — Força</option><option value="VEL">VEL — Velocidade</option><option value="AGI">AGI — Agilidade</option><option value="RES">RES — Resistência</option><option value="INT">INT — Inteligência</option><option value="PER">PER — Percepção</option><option value="POD">POD — Poder</option></select><label for="adminRequirementAttributeLevel">Nível mínimo do atributo (1 a 5)</label><input id="adminRequirementAttributeLevel" type="number" min="1" max="5" value="2"></div>
+<div id="adminRequirementSkillFields" class="hidden"><label for="adminRequirementSkill">Habilidade exigida</label><select id="adminRequirementSkill"></select><label for="adminRequirementSkillLevel">Nível mínimo da habilidade (1 a 5)</label><input id="adminRequirementSkillLevel" type="number" min="1" max="5" value="1"></div>
+<label for="adminRequirementReason">Justificativa administrativa</label><input id="adminRequirementReason" required minlength="3" maxlength="500">
+<div class="dash-row"><button class="btn btn-dark" type="submit">Salvar requisito</button><button class="btn btn-outline" type="button" id="adminRequirementReset">Limpar requisito</button></div>
+</form>
+</div>
+<div id="adminSkillStatus" class="dash-status" aria-live="polite"></div>
+</section>
+<section class="dash-card" id="adminItemManagement">
+<h3>Catálogo de itens</h3>
+<p class="dash-muted">Cadastre itens reutilizáveis no catálogo. Depois, selecione um item para distribuí-lo ao inventário de um personagem.</p>
+<form id="adminCatalogItemForm" class="dash-form">
+<input id="adminCatalogItemId" type="hidden">
+<label for="adminCatalogItemName">Nome do item</label><input id="adminCatalogItemName" required>
+<label for="adminCatalogItemCategory">Categoria</label><select id="adminCatalogItemCategory"><option value="artifact">Artefato</option><option value="special_equipment">Equipamento especial</option></select>
+<label for="adminCatalogItemDescription">Descrição</label><textarea id="adminCatalogItemDescription"></textarea>
+<label for="adminCatalogItemImage">URL da imagem (opcional)</label><input id="adminCatalogItemImage" type="url">
+<label for="adminCatalogItemOrigin">Origem (opcional)</label><input id="adminCatalogItemOrigin">
+<label for="adminCatalogItemEffects">Efeitos (opcional)</label><textarea id="adminCatalogItemEffects"></textarea>
+<label for="adminCatalogItemReason">Justificativa administrativa</label><input id="adminCatalogItemReason" required minlength="3" maxlength="500">
+<div class="dash-row"><button class="btn btn-dark" type="submit" id="adminCatalogItemSave">Cadastrar item no catálogo</button><button class="btn btn-outline" type="button" id="adminCatalogItemReset">Limpar</button></div>
+</form>
+<div class="dash-row"><select id="adminCatalogItemSelect"><option value="">Selecionar item do catálogo...</option></select><button class="btn btn-outline" type="button" id="adminCatalogItemLoad">Carregar</button><button class="btn btn-outline" type="button" id="adminCatalogItemToggle">Ativar/desativar</button></div>
+<hr>
+<h4>Distribuir item</h4>
+<form id="adminItemForm" class="dash-form">
+<label for="adminItemCharacter">Personagem</label><select id="adminItemCharacter" required><option value="">Selecione um personagem...</option></select>
+<label for="adminItemCatalogChoice">Item do catálogo</label><select id="adminItemCatalogChoice" required><option value="">Selecione um item...</option></select>
+<label for="adminItemReason">Justificativa administrativa</label><input id="adminItemReason" required minlength="3" maxlength="500">
+<button class="btn btn-dark" type="submit">Adicionar ao inventário</button>
+</form>
+<div id="adminItemStatus" class="dash-status" aria-live="polite"></div>
+</section>
 <section class="dash-card"><h3>Resumo da conta</h3><p class="dash-muted">Acesso administrativo e permissões são conferidos pelo banco de dados.</p><div id="adminSummary" class="dash-item">Acesso administrativo confirmado.</div></section>
 </div></div></div></div></div>
 <div class="overlay" id="counselorOverlay" role="dialog" aria-modal="true" aria-labelledby="counselorOverlayTitle"><div class="overlay-panel" style="max-width:650px"><div class="overlay-head"><h2 id="counselorOverlayTitle">Distribuir Kleos</h2><button class="close" data-close-overlay="counselorOverlay" aria-label="Fechar">×</button></div><div class="overlay-body" id="counselorKleosContent"><p class="dash-muted">Carregando personagens aprovados...</p></div></div></div>
@@ -529,7 +659,7 @@ async function loadSession() {
   await loadGallery();
   if (profile.role === 'admin') {
     adminArea.style.display = 'block';
-    document.getElementById('adminNav').onclick = async () => { adminArea.style.display = 'block'; openOverlay('adminOverlay'); await Promise.all([loadAdminUsers(), loadAdminCharacters()]); }; 
+    document.getElementById('adminNav').onclick = async () => { adminArea.style.display = 'block'; openOverlay('adminOverlay'); await Promise.all([loadAdminUsers(), loadAdminCharacters(), loadSkillCatalog(), loadInventoryCatalog()]); populateCharacterSelect('adminItemCharacter',true); }; 
     document.getElementById('adminSummary').textContent = 'Acesso administrativo confirmado para ' + (profile.display_name || displayName) + '.';
   } else if (profile.role === 'counselor') {
     document.getElementById('kleosNav').onclick = async () => {
@@ -557,6 +687,222 @@ supabaseClient.auth.onAuthStateChange((_event, session) => {
   setTimeout(()=>{loadSession();loadGallery();}, 0);
 });
 
+
+// Catálogo e progressão de habilidades.
+let skillCatalogRows = [];
+let skillCatalogFilter = 'all';
+function parseJsonField(value, label) {
+  try { return JSON.parse(value || '[]'); }
+  catch { throw new Error(label + ' precisa conter JSON válido.'); }
+}
+function populateCharacterSelect(selectId, includeAll=false) {
+  const el=document.getElementById(selectId);
+  if(!el) return;
+  const eligible=(galleryRows||[]).filter(c=>(includeAll || c.owner_id===currentUserId) && c.status==='approved');
+  el.innerHTML='<option value="">Selecione um personagem...</option>'+eligible.map(c=>`<option value="${escapeHtml(c.id)}">${escapeHtml(c.name)} · ${escapeHtml(c.divine_parent||'')}</option>`).join('');
+}
+function formatSkillCosts(costs) {
+  if(!costs) return 'Custos não informados';
+  if(Array.isArray(costs)) return costs.map((v,i)=>`Nível ${i+1}: ${v} Kleos`).join(' · ');
+  return Object.entries(costs).sort((a,b)=>Number(a[0])-Number(b[0])).map(([level,cost])=>`Nível ${level}: ${cost} Kleos`).join(' · ');
+}
+async function loadSkillCatalog() {
+  const target=document.getElementById('skillsCatalog');
+  target.innerHTML='<p class="dash-muted">Carregando habilidades...</p>';
+  const {data,error}=await supabaseClient.rpc('list_skill_catalog',{p_category:null,p_divinity:null,p_search:null});
+  if(error){target.innerHTML=`<p class="dash-muted">Não foi possível carregar as habilidades: ${escapeHtml(error.message)}</p>`;return;}
+  skillCatalogRows=Array.isArray(data)?data:[];
+  renderSkillCatalog();
+  populateAdminSkillSelect();
+}
+function renderSkillCatalog() {
+  const target=document.getElementById('skillsCatalog');
+  const q=(document.getElementById('skillsSearch')?.value||'').trim().toLocaleLowerCase('pt-BR');
+  const rows=skillCatalogRows.filter(x=>x.is_active&&(skillCatalogFilter==='all'||x.category===skillCatalogFilter)&&(`${x.name||''} ${x.description||''}`).toLocaleLowerCase('pt-BR').includes(q));
+  if(!rows.length){target.innerHTML='<p class="dash-muted">Nenhuma habilidade encontrada.</p>';return;}
+  const own=(galleryRows||[]).filter(c=>c.owner_id===currentUserId&&c.status==='approved');
+  const selectedId=document.getElementById('skillPurchaseCharacter')?.value||'';
+  const characterOptions=own.map(c=>`<option value="${escapeHtml(c.id)}" ${c.id===selectedId?'selected':''}>${escapeHtml(c.name)}</option>`).join('');
+  target.innerHTML=`<div class="skills-purchase-select"><label for="skillPurchaseCharacter">Comprar para</label><select id="skillPurchaseCharacter"><option value="">Selecione um personagem aprovado</option>${characterOptions}</select></div>`+rows.map(x=>{
+    const divs=(x.allowed_divinities||[]).length?(x.allowed_divinities||[]).join(', '):'Sem restrição de progenitor';
+    const reqs=x.level_requirements||[];
+    const req=reqs.length?reqs.map(r=>`Nível ${r.target_level}: ${r.requirement_type==='attribute'?`atributo ${r.attribute_code} ${r.required_attribute_level}`:`${r.required_skill_name||'outra habilidade'} nível ${r.required_skill_level}`}`).join(' · '):'Nenhum requisito de nível cadastrado';
+    return `<article class="skill-card"><div class="skill-card-head"><span class="skill-category">${({innate:'Inata',common:'Comum',rare:'Rara'})[x.category]||escapeHtml(x.category||'')}</span><span class="skill-level-cap">Até nível ${escapeHtml(x.max_level??'—')}</span></div><h3>${escapeHtml(x.name)}</h3><p>${escapeHtml(x.description||'Sem descrição cadastrada.')}</p><div class="skill-detail"><strong>Progenitores:</strong> ${escapeHtml(divs)}</div><div class="skill-detail"><strong>Requisitos por nível:</strong> ${escapeHtml(req)}</div><div class="skill-costs">${escapeHtml(formatSkillCosts(x.level_costs))}</div><button class="btn btn-dark" type="button" data-skill-buy="${escapeHtml(x.id)}" ${own.length?'':'disabled'}>Comprar / evoluir</button></article>`;
+  }).join('');
+  target.querySelectorAll('[data-skill-buy]').forEach(b=>b.addEventListener('click',()=>purchaseSkill(b.dataset.skillBuy)));
+}
+async function purchaseSkill(skillId) {
+  const characterId=document.getElementById('skillPurchaseCharacter')?.value;
+  if(!characterId){alert('Selecione um personagem aprovado para realizar a compra.');return;}
+  const {data,error}=await supabaseClient.rpc('purchase_character_skill',{p_character_id:characterId,p_skill_id:skillId});
+  if(error){alert('Não foi possível comprar/evoluir a habilidade: '+error.message);return;}
+  alert(typeof data==='object'&&data?.message?data.message:'Operação de habilidade concluída.');
+  await loadSkillCatalog();
+}
+document.getElementById('skillsSearch')?.addEventListener('input',renderSkillCatalog);
+document.querySelectorAll('[data-skill-filter]').forEach(b=>b.addEventListener('click',()=>{skillCatalogFilter=b.dataset.skillFilter;document.querySelectorAll('[data-skill-filter]').forEach(x=>x.classList.toggle('active',x===b));renderSkillCatalog();}));
+document.getElementById('skillsCatalog')?.addEventListener('change',e=>{if(e.target.id==='skillPurchaseCharacter')renderSkillCatalog();});
+function populateAdminSkillSelect(){
+  const el=document.getElementById('adminSkillManageSelect');if(!el)return;
+  el.innerHTML='<option value="">Selecionar habilidade cadastrada...</option>'+skillCatalogRows.map(x=>`<option value="${escapeHtml(x.id)}">${escapeHtml(x.name)}${x.is_active?'':' (inativa)'}</option>`).join('');
+}
+function setAdminSkillStatus(message,error=false){const el=document.getElementById('adminSkillStatus');if(el){el.textContent=message;el.style.color=error?'#9a4545':'';}}
+function resetAdminSkillForm(){
+  ['adminSkillId','adminSkillName','adminSkillDescription'].forEach(id=>document.getElementById(id).value='');document.querySelectorAll('#adminSkillDivinityOptions input').forEach(x=>x.checked=false);
+  document.getElementById('adminSkillCategory').value='innate';document.getElementById('adminSkillMax').value='5';
+  document.getElementById('adminSkillCosts').value='{"1":0,"2":20,"3":30,"4":50,"5":70}';
+  document.getElementById('adminSkillReason').value='';
+  document.getElementById('adminSkillSave').textContent='Cadastrar habilidade';
+}
+document.getElementById('adminSkillReset')?.addEventListener('click',resetAdminSkillForm);
+document.getElementById('adminSkillLoad')?.addEventListener('click',()=>{
+  const x=skillCatalogRows.find(v=>v.id===document.getElementById('adminSkillManageSelect').value);
+  if(!x){setAdminSkillStatus('Selecione uma habilidade.',true);return;}
+  document.getElementById('adminSkillId').value=x.id;document.getElementById('adminSkillName').value=x.name||'';
+  document.getElementById('adminSkillCategory').value=x.category||'innate';document.getElementById('adminSkillDescription').value=x.description||'';
+  document.querySelectorAll('#adminSkillDivinityOptions input').forEach(el=>el.checked=(x.allowed_divinities||[]).includes(el.value));
+  document.getElementById('adminSkillMax').value=x.max_level||5;document.getElementById('adminSkillCosts').value=JSON.stringify(x.level_costs||{},null,2);
+  
+  document.getElementById('adminSkillReason').value='';document.getElementById('adminSkillSave').textContent='Salvar alterações';
+});
+document.getElementById('adminSkillForm')?.addEventListener('submit',async e=>{
+  e.preventDefault();
+  try{
+    const id=document.getElementById('adminSkillId').value;
+    const args={p_name:document.getElementById('adminSkillName').value.trim(),p_description:document.getElementById('adminSkillDescription').value.trim(),p_category:document.getElementById('adminSkillCategory').value,p_allowed_divinities:[...document.querySelectorAll('#adminSkillDivinityOptions input:checked')].map(x=>x.value),p_max_level:Number(document.getElementById('adminSkillMax').value),p_level_costs:parseJsonField(document.getElementById('adminSkillCosts').value,'Custos'),p_prerequisites:[],p_reason:document.getElementById('adminSkillReason').value.trim()};
+    if(args.p_reason.length<3)throw new Error('Informe uma justificativa com pelo menos 3 caracteres.');
+    const {error}=id?await supabaseClient.rpc('admin_update_skill',{p_skill_id:id,...args}):await supabaseClient.rpc('admin_create_skill',args);
+    if(error)throw error;
+    setAdminSkillStatus(id?'Habilidade atualizada.':'Habilidade cadastrada.');
+    resetAdminSkillForm();await loadSkillCatalog();
+  }catch(err){setAdminSkillStatus(err.message||'Falha ao salvar habilidade.',true);}
+});
+document.getElementById('adminSkillToggle')?.addEventListener('click',async()=>{
+  const id=document.getElementById('adminSkillManageSelect').value;if(!id){setAdminSkillStatus('Selecione uma habilidade.',true);return;}
+  const x=skillCatalogRows.find(v=>v.id===id);const reason=prompt('Justificativa para alterar o status da habilidade:');if(!reason||reason.trim().length<3)return;
+  const {error}=await supabaseClient.rpc('admin_set_skill_active',{p_skill_id:id,p_is_active:!x?.is_active,p_reason:reason.trim()});
+  if(error){setAdminSkillStatus(error.message,true);return;}setAdminSkillStatus('Status da habilidade atualizado.');await loadSkillCatalog();
+});
+document.getElementById('adminSkillMode')?.addEventListener('click',async()=>{
+  const id=document.getElementById('adminSkillManageSelect').value;if(!id){setAdminSkillStatus('Selecione uma habilidade.',true);return;}
+  const x=skillCatalogRows.find(v=>v.id===id);const mode=x?.progression_mode==='exceptional'?'standard':'exceptional';const reason=prompt('Justificativa para alterar o modo de progressão:');if(!reason||reason.trim().length<3)return;
+  const {error}=await supabaseClient.rpc('admin_set_skill_progression_mode',{p_skill_id:id,p_progression_mode:mode,p_reason:reason.trim()});
+  if(error){setAdminSkillStatus(error.message,true);return;}setAdminSkillStatus('Modo de progressão alterado para '+mode+'.');await loadSkillCatalog();
+});
+document.getElementById('adminItemForm')?.addEventListener('submit',async e=>{
+  e.preventDefault();const characterId=document.getElementById('adminItemCharacter').value;
+  const item=inventoryCatalog.find(x=>x.id===document.getElementById('adminItemCatalogChoice').value);
+  const reason=document.getElementById('adminItemReason').value.trim();
+  if(!item){document.getElementById('adminItemStatus').textContent='Selecione um item do catálogo.';return;}
+  const {error}=await supabaseClient.rpc('admin_add_inventory_item',{p_character_id:characterId,p_item_name:item.name,p_description:item.description,p_category:item.category,p_image_url:item.image_url,p_origin:item.origin,p_effects:item.effects,p_reason:reason});
+  const status=document.getElementById('adminItemStatus');status.textContent=error?'Não foi possível distribuir o item: '+error.message:'Item distribuído ao inventário do personagem.';
+  if(!error)e.target.reset();
+});
+
+
+// Requisitos estruturados por nível e catálogo global de itens.
+const divineParentOptions=['Zeus','Poseidon','Deméter','Ares','Atena','Apolo','Caçadora de Ártemis','Hefesto','Afrodite','Hermes','Dionísio','Hades','Íris','Hipnos','Niké','Nêmesis','Hebe','Tique','Hécate','Sátiro','Náiade','Nébula','Melíade'];
+let skillRequirementRows=[], inventoryCatalog=[];
+function initAdminDivinityOptions(){
+ const el=document.getElementById('adminSkillDivinityOptions');if(!el)return;
+ el.innerHTML=divineParentOptions.map(v=>`<label><input type="checkbox" value="${escapeHtml(v)}"> ${escapeHtml(v)}</label>`).join('');
+}
+initAdminDivinityOptions();
+function updateRequirementTypeFields(){
+ const isAttribute=document.getElementById('adminRequirementType').value==='attribute';
+ document.getElementById('adminRequirementAttributeFields').classList.toggle('hidden',!isAttribute);
+ document.getElementById('adminRequirementSkillFields').classList.toggle('hidden',isAttribute);
+}
+document.getElementById('adminRequirementType')?.addEventListener('change',updateRequirementTypeFields);
+function resetRequirementForm(){
+ document.getElementById('adminRequirementId').value='';
+ document.getElementById('adminRequirementTarget').value='1';
+ document.getElementById('adminRequirementType').value='attribute';
+ document.getElementById('adminRequirementAttribute').value='FOR';
+ document.getElementById('adminRequirementAttributeLevel').value='2';
+ document.getElementById('adminRequirementSkillLevel').value='1';
+ document.getElementById('adminRequirementReason').value='';
+ updateRequirementTypeFields();
+}
+document.getElementById('adminRequirementReset')?.addEventListener('click',resetRequirementForm);
+async function loadSkillRequirements(){
+ const skillId=document.getElementById('adminSkillManageSelect').value;
+ const target=document.getElementById('adminSkillRequirementsList');
+ if(!skillId){target.innerHTML='<p class="dash-muted">Selecione uma habilidade acima.</p>';skillRequirementRows=[];return;}
+ const {data,error}=await supabaseClient.from('skill_level_requirements').select('id,skill_id,target_level,requirement_type,attribute_code,required_attribute_level,required_skill_id,required_skill_level').eq('skill_id',skillId).order('target_level');
+ if(error){target.innerHTML=`<p class="dash-muted">Erro ao carregar requisitos: ${escapeHtml(error.message)}</p>`;return;}
+ skillRequirementRows=data||[];
+ const names=new Map(skillCatalogRows.map(x=>[x.id,x.name]));
+ target.innerHTML=skillRequirementRows.length?skillRequirementRows.map(r=>`<div class="requirement-row"><div><strong>Nível ${r.target_level}</strong> · ${r.requirement_type==='attribute'?`Atributo ${r.attribute_code} nível ${r.required_attribute_level}`:`${escapeHtml(names.get(r.required_skill_id)||'Habilidade')} nível ${r.required_skill_level}`}</div><div class="dash-row"><button type="button" class="btn btn-outline" data-req-edit="${r.id}">Editar</button><button type="button" class="btn btn-outline" data-req-remove="${r.id}">Remover</button></div></div>`).join(''):'<p class="dash-muted">Esta habilidade ainda não possui requisitos por nível.</p>';
+ target.querySelectorAll('[data-req-edit]').forEach(btn=>btn.addEventListener('click',()=>{
+  const r=skillRequirementRows.find(x=>x.id===btn.dataset.reqEdit);document.getElementById('adminRequirementId').value=r.id;
+  document.getElementById('adminRequirementTarget').value=String(r.target_level);document.getElementById('adminRequirementType').value=r.requirement_type;
+  if(r.requirement_type==='attribute'){document.getElementById('adminRequirementAttribute').value=r.attribute_code;document.getElementById('adminRequirementAttributeLevel').value=r.required_attribute_level;}
+  else{document.getElementById('adminRequirementSkill').value=r.required_skill_id;document.getElementById('adminRequirementSkillLevel').value=r.required_skill_level;}
+  updateRequirementTypeFields();
+ }));
+ target.querySelectorAll('[data-req-remove]').forEach(btn=>btn.addEventListener('click',async()=>{
+  const reason=prompt('Justificativa para remover este requisito:');if(!reason||reason.trim().length<3)return;
+  const {error}=await supabaseClient.rpc('admin_remove_skill_requirement',{p_requirement_id:btn.dataset.reqRemove,p_reason:reason.trim()});
+  if(error){setAdminSkillStatus(error.message,true);return;}await loadSkillRequirements();
+ }));
+}
+document.getElementById('adminSkillManageSelect')?.addEventListener('change',async()=>{
+ const el=document.getElementById('adminRequirementSkill');
+ el.innerHTML=skillCatalogRows.filter(x=>x.id!==document.getElementById('adminSkillManageSelect').value).map(x=>`<option value="${x.id}">${escapeHtml(x.name)}</option>`).join('');
+ resetRequirementForm();await loadSkillRequirements();
+});
+document.getElementById('adminSkillRequirementForm')?.addEventListener('submit',async e=>{
+ e.preventDefault();const skillId=document.getElementById('adminSkillManageSelect').value;
+ if(!skillId){setAdminSkillStatus('Selecione primeiro a habilidade que receberá o requisito.',true);return;}
+ const type=document.getElementById('adminRequirementType').value;
+ const reason=document.getElementById('adminRequirementReason').value.trim();
+ const reqId=document.getElementById('adminRequirementId').value;
+ const args={p_target_level:Number(document.getElementById('adminRequirementTarget').value),p_requirement_type:type,p_attribute_code:type==='attribute'?document.getElementById('adminRequirementAttribute').value:null,p_required_attribute_level:type==='attribute'?Number(document.getElementById('adminRequirementAttributeLevel').value):null,p_required_skill_id:type==='skill'?(document.getElementById('adminRequirementSkill').value||null):null,p_required_skill_level:type==='skill'?Number(document.getElementById('adminRequirementSkillLevel').value):null,p_reason:reason};
+ if(reason.length<3){setAdminSkillStatus('Informe uma justificativa válida.',true);return;}
+ const {error}=reqId?await supabaseClient.rpc('admin_update_skill_requirement',{p_requirement_id:reqId,...args}):await supabaseClient.rpc('admin_add_skill_requirement',{p_skill_id:skillId,...args});
+ if(error){setAdminSkillStatus(error.message,true);return;}
+ setAdminSkillStatus(reqId?'Requisito atualizado.':'Requisito cadastrado.');resetRequirementForm();await loadSkillRequirements();
+});
+async function loadInventoryCatalog(){
+ const {data,error}=await supabaseClient.from('item_catalog').select('id,name,description,category,image_url,origin,effects,is_active').order('name');
+ if(error){document.getElementById('adminItemStatus').textContent='Erro ao carregar catálogo: '+error.message;return;}
+ inventoryCatalog=data||[];renderInventoryCatalog();
+}
+function renderInventoryCatalog(){
+ const active=inventoryCatalog.filter(x=>x.is_active);
+ const opts=items=>items.map(x=>`<option value="${x.id}">${escapeHtml(x.name)}${x.is_active?'':' (inativo)'}</option>`).join('');
+ document.getElementById('adminCatalogItemSelect').innerHTML='<option value="">Selecionar item do catálogo...</option>'+opts(inventoryCatalog);
+ document.getElementById('adminItemCatalogChoice').innerHTML='<option value="">Selecione um item...</option>'+opts(active);
+}
+function resetCatalogItemForm(){
+ ['adminCatalogItemId','adminCatalogItemName','adminCatalogItemDescription','adminCatalogItemImage','adminCatalogItemOrigin','adminCatalogItemEffects','adminCatalogItemReason'].forEach(id=>document.getElementById(id).value='');
+ document.getElementById('adminCatalogItemCategory').value='artifact';document.getElementById('adminCatalogItemSave').textContent='Cadastrar item no catálogo';
+}
+document.getElementById('adminCatalogItemReset')?.addEventListener('click',resetCatalogItemForm);
+document.getElementById('adminCatalogItemLoad')?.addEventListener('click',()=>{
+ const x=inventoryCatalog.find(v=>v.id===document.getElementById('adminCatalogItemSelect').value);if(!x)return;
+ document.getElementById('adminCatalogItemId').value=x.id;document.getElementById('adminCatalogItemName').value=x.name||'';
+ document.getElementById('adminCatalogItemCategory').value=x.category;document.getElementById('adminCatalogItemDescription').value=x.description||'';
+ document.getElementById('adminCatalogItemImage').value=x.image_url||'';document.getElementById('adminCatalogItemOrigin').value=x.origin||'';
+ document.getElementById('adminCatalogItemEffects').value=x.effects||'';document.getElementById('adminCatalogItemReason').value='';
+ document.getElementById('adminCatalogItemSave').textContent='Salvar alterações';
+});
+document.getElementById('adminCatalogItemForm')?.addEventListener('submit',async e=>{
+ e.preventDefault();const val=id=>document.getElementById(id).value.trim();const id=val('adminCatalogItemId');
+ const reason=val('adminCatalogItemReason');if(reason.length<3){document.getElementById('adminItemStatus').textContent='Informe uma justificativa válida.';return;}
+ const args={p_name:val('adminCatalogItemName'),p_description:val('adminCatalogItemDescription')||null,p_category:val('adminCatalogItemCategory'),p_image_url:val('adminCatalogItemImage')||null,p_origin:val('adminCatalogItemOrigin')||null,p_effects:val('adminCatalogItemEffects')||null,p_reason:reason};
+ const {error}=id?await supabaseClient.rpc('admin_update_catalog_item',{p_item_id:id,...args}):await supabaseClient.rpc('admin_create_catalog_item',args);
+ document.getElementById('adminItemStatus').textContent=error?'Erro ao salvar item: '+error.message:(id?'Item atualizado no catálogo.':'Item cadastrado no catálogo.');
+ if(!error){resetCatalogItemForm();await loadInventoryCatalog();}
+});
+document.getElementById('adminCatalogItemToggle')?.addEventListener('click',async()=>{
+ const id=document.getElementById('adminCatalogItemSelect').value;const x=inventoryCatalog.find(v=>v.id===id);if(!x)return;
+ const reason=prompt('Justificativa para alterar a disponibilidade do item:');if(!reason||reason.trim().length<3)return;
+ const {error}=await supabaseClient.rpc('admin_set_catalog_item_active',{p_item_id:id,p_is_active:!x.is_active,p_reason:reason.trim()});
+ if(error){document.getElementById('adminItemStatus').textContent=error.message;return;}await loadInventoryCatalog();
+});
+
 // Galeria pública, ficha em painel e navegação por perfil.
 let galleryRows = [], galleryPageIndex = 0, galleryMode = 'gallery', wizardStep = 0;
 const PAGE_SIZE = 9;
@@ -567,25 +913,25 @@ document.querySelectorAll('[data-close-overlay]').forEach(b=>b.addEventListener(
 document.querySelectorAll('.overlay').forEach(o=>o.addEventListener('click',e=>{if(e.target===o){o.classList.remove('open');if(o.id==='counselorOverlay')document.getElementById('adminArea').appendChild(document.getElementById('kleosCard'));}}));
 document.querySelectorAll('[data-close-overlay]').forEach(b=>b.addEventListener('click',()=>{if(b.dataset.closeOverlay==='counselorOverlay'){document.getElementById('adminArea').appendChild(document.getElementById('kleosCard'));document.getElementById('kleosCard').style.display='';}}));
 document.addEventListener('keydown',e=>{if(e.key==='Escape'){document.querySelectorAll('.overlay.open').forEach(o=>{o.classList.remove('open');if(o.id==='counselorOverlay')document.getElementById('adminArea').appendChild(document.getElementById('kleosCard'));});}});
-document.querySelectorAll('#portalNav [data-view]').forEach(b=>b.addEventListener('click',()=>{galleryMode=b.dataset.view;galleryPageIndex=0;document.querySelectorAll('#portalNav [data-view]').forEach(x=>x.classList.toggle('active',x===b));renderGallery();}));
+document.querySelectorAll('#portalNav [data-view]').forEach(b=>b.addEventListener('click',()=>{galleryMode=b.dataset.view;galleryPageIndex=0;document.querySelectorAll('#portalNav [data-view]').forEach(x=>x.classList.toggle('active',x===b));document.getElementById('galleryPanel').classList.toggle('hidden',galleryMode==='skills');document.getElementById('skillsPanel').classList.toggle('hidden',galleryMode!=='skills');if(galleryMode==='skills')loadSkillCatalog();else renderGallery();}));
 document.getElementById('gallerySearch').addEventListener('input',()=>{galleryPageIndex=0;renderGallery()});
 document.getElementById('galleryPrev').addEventListener('click',()=>{galleryPageIndex=Math.max(0,galleryPageIndex-1);renderGallery()});
 document.getElementById('galleryNext').addEventListener('click',()=>{galleryPageIndex++;renderGallery()});
 function imageMarkup(url,name){return url?`<img class="character-portrait" src="${escapeHtml(url)}" alt="Retrato de ${escapeHtml(name)}" loading="lazy">`:`<div class="character-placeholder">✦</div>`}
 function characterStatusLabel(status){return ({approved:'Vivo',dead:'Morto',draft:'Rascunho',pending:'Pendente',rejected:'Rejeitada'})[status]||'Em avaliação';}
 function renderGallery(){const target=document.getElementById('characterGallery');const query=document.getElementById('gallerySearch').value.trim().toLocaleLowerCase('pt-BR');let rows=galleryRows.filter(c=>String(c.name||'').toLocaleLowerCase('pt-BR').includes(query));if(galleryMode==='mine')rows=rows.filter(c=>c.owner_id===currentUserId);else rows=rows.filter(c=>['approved','dead'].includes(c.status));const pages=Math.max(1,Math.ceil(rows.length/PAGE_SIZE));galleryPageIndex=Math.min(galleryPageIndex,pages-1);const visible=rows.slice(galleryPageIndex*PAGE_SIZE,(galleryPageIndex+1)*PAGE_SIZE);document.getElementById('galleryTitle').textContent=galleryMode==='mine'?'Meus personagens':'Galeria de semideuses';document.getElementById('galleryDescription').textContent=galleryMode==='mine'?'Acompanhe suas fichas e seus respectivos status.':'Conheça os personagens aprovados e suas jornadas.';document.getElementById('galleryCount').textContent=rows.length+' personagem(ns)';document.getElementById('galleryPage').textContent=`Página ${galleryPageIndex+1} de ${pages}`;document.getElementById('galleryPrev').disabled=galleryPageIndex===0;document.getElementById('galleryNext').disabled=galleryPageIndex>=pages-1;target.innerHTML='';if(!visible.length){target.innerHTML=`<div class="gallery-empty">${galleryMode==='mine'?'Você ainda não possui personagens.':'Nenhum personagem encontrado.'}</div>`;return;}visible.forEach(c=>{const card=document.createElement('article');card.className='character-card';const status=characterStatusLabel(c.status);card.innerHTML=`${imageMarkup(c.image_url,c.name)}<div class="character-meta"><h3>${escapeHtml(c.name||'Sem nome')}</h3><p>${escapeHtml(c.divine_parent||'Progenitor não informado')}</p>${galleryMode==='mine'?`<span class="status-tag">${escapeHtml(status)}</span>`:''}</div>`;card.addEventListener('click',()=>openCharacterSheet(c.id));target.appendChild(card);});}
-async function loadGallery(){const {data,error}=await supabaseClient.from('characters').select('id,owner_id,name,divine_parent,image_url,status,history,age,birth_city,birth_country,alignment,fatal_flaw,necklace_beads_count').order('name',{ascending:true});if(error){document.getElementById('characterGallery').innerHTML=`<div class="gallery-empty">Não foi possível carregar a galeria: ${escapeHtml(error.message)}</div>`;return;}galleryRows=data||[];renderGallery();}
+async function loadGallery(){const {data,error}=await supabaseClient.from('characters').select('id,owner_id,name,divine_parent,image_url,status,history,age,birth_city,birth_country,alignment,fatal_flaw,necklace_beads_count').order('name',{ascending:true});if(error){document.getElementById('characterGallery').innerHTML=`<div class="gallery-empty">Não foi possível carregar a galeria: ${escapeHtml(error.message)}</div>`;return;}galleryRows=data||[];renderGallery();if(document.getElementById('skillsPanel')&&!document.getElementById('skillsPanel').classList.contains('hidden'))renderSkillCatalog();}
 async function openCharacterSheet(id){
  const content=document.getElementById('sheetContent');content.innerHTML='<p class="dash-muted">Carregando ficha...</p>';openOverlay('sheetOverlay');
  const c=galleryRows.find(x=>x.id===id);if(!c)return;document.getElementById('sheetTitle').textContent=c.name||'Ficha do personagem';
  const [{data:attrs},{data:skills},{data:items}]=await Promise.all([
-  supabaseClient.from('character_attributes').select('code,level').eq('character_id',id),
-  supabaseClient.from('character_skills').select('skill_id,level').eq('character_id',id),
+  supabaseClient.from('character_attributes').select('attribute_code,level').eq('character_id',id),
+  supabaseClient.from('character_skills').select('skill_id,level,skills(name,description,category)').eq('character_id',id),
   supabaseClient.from('character_inventory').select('name,category,quantity,description').eq('character_id',id)
  ]);
- const amap=Object.fromEntries((attrs||[]).map(a=>[a.code,Number(a.level)]));
+ const amap=Object.fromEntries((attrs||[]).map(a=>[a.attribute_code,Number(a.level)]));
  const attrHtml=ATTR_CODES.map(code=>{const level=Math.max(0,Math.min(5,amap[code]||0));return `<div class="attribute-row"><span class="attribute-code">${code}</span><span class="attribute-bars">${[1,2,3,4,5].map(n=>`<i class="${n<=level?'filled':''}"></i>`).join('')}</span></div>`}).join('');
- const skillHtml=(skills||[]).length?(skills||[]).map(x=>`<div class="dash-item"><strong>Habilidade</strong><span class="dash-muted">Nível ${escapeHtml(x.level)}</span></div>`).join(''):'<p class="dash-muted">Nenhuma habilidade registrada.</p>';
+ const skillHtml=(skills||[]).length?(skills||[]).map(x=>`<div class="dash-item"><strong>${escapeHtml(x.skills?.name||'Habilidade')}</strong><span class="dash-muted">${escapeHtml(x.skills?.category||'')} · Nível ${escapeHtml(x.level)}</span>${x.skills?.description?`<span class="dash-muted">${escapeHtml(x.skills.description)}</span>`:''}</div>`).join(''):'<p class="dash-muted">Nenhuma habilidade registrada.</p>';
  const itemHtml=(items||[]).length?(items||[]).map(x=>`<div class="dash-item"><strong>${escapeHtml(x.name||'Item')}</strong><span class="dash-muted">${escapeHtml(x.category)} · quantidade: ${escapeHtml(x.quantity)}</span>${x.description?`<span class="dash-muted">${escapeHtml(x.description)}</span>`:''}</div>`).join(''):'<p class="dash-muted">Nenhum item registrado.</p>';
  const state=characterStatusLabel(c.status);
  content.innerHTML=`<div class="sheet-layout">
