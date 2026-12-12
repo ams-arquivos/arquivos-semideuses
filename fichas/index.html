@@ -224,6 +224,76 @@ a{color:inherit;text-decoration:none}button,input{font:inherit}.shell{width:min(
 #adminItemManagement hr{border:0;border-top:1px solid #e6d8c8;margin:20px 0}
 @media(max-width:760px){.admin-workspace{grid-template-columns:1fr}.admin-submenu{position:static;display:flex;overflow-x:auto}.admin-submenu button{white-space:nowrap}.level-cost-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.portal-nav{top:4px}}
 
+
+/* Galeria: cartas compactas, separadas e com identidade do portal */
+.gallery-grid{grid-template-columns:repeat(auto-fill,minmax(185px,1fr));gap:15px;align-items:stretch}
+.character-card{border:0;background:transparent;overflow:visible;padding:0;box-shadow:none}
+.character-card:hover{transform:translateY(-4px);box-shadow:none}
+.character-card-frame{position:relative;height:100%;overflow:hidden;border:1px solid #8e5967;border-radius:13px;background:linear-gradient(155deg,#211722,#382330 62%,#211722);box-shadow:0 8px 22px #10091430,inset 0 0 0 3px #ffffff08;transition:border-color .2s,box-shadow .2s}
+.character-card:hover .character-card-frame{border-color:#d39a8a;box-shadow:0 13px 30px #12091455,0 0 0 1px #d39a8a55}
+.character-card .character-portrait,.character-card .character-placeholder{aspect-ratio:5/6;width:100%;object-fit:cover;display:block;border:0;border-radius:0}
+.character-card .character-portrait{mask-image:linear-gradient(to bottom,#000 70%,transparent 100%)}
+.character-card .character-meta{position:relative;margin-top:-30px;padding:0 14px 16px;color:#f6e8dc}
+.character-card .character-meta h3{font:700 16px Cinzel;color:#f4d4d5;white-space:normal;overflow:visible;text-overflow:clip;line-height:1.25;margin:0 0 6px;text-shadow:0 2px 8px #100914}
+.character-card .character-divine{margin:0;color:#e3c6b2;font:italic 12px Georgia,serif;line-height:1.4}
+.card-open-hint{display:block;padding:0 14px 12px;color:#c99b8e;font:600 9px Inter;letter-spacing:1px;text-transform:uppercase;opacity:.8}
+.character-card-frame:after{content:"";position:absolute;inset:7px;border:1px solid #e7c6a51c;border-radius:8px;pointer-events:none}
+.character-card .character-placeholder{background:radial-gradient(circle at 50% 35%,#775365,#251927 75%);color:#e5c6a0}
+.character-card .character-meta h3:after{content:"";display:block;width:36px;height:1px;margin-top:7px;background:linear-gradient(90deg,#d8a58e,transparent)}
+/* Ficha aberta: moldura escura e rubi, layout editorial inspirado na referência */
+#sheetOverlay{background:radial-gradient(ellipse at 50% 30%,#352235cc,#0c0b16ed 72%);backdrop-filter:blur(7px)}
+#sheetOverlay .overlay-panel{position:relative;width:min(1120px,96vw);max-height:92vh;padding:13px;border:1px solid #98535d;border-radius:20px;background:linear-gradient(145deg,#201722,#100f18 45%,#241720);box-shadow:0 0 0 4px #4d283b,0 0 0 6px #a15b62,0 25px 90px #000b;overflow:auto}
+#sheetOverlay .overlay-panel:before{content:"";position:absolute;inset:5px;pointer-events:none;border:1px solid #d6a08b35;border-radius:15px}
+#sheetOverlay .overlay-head{position:sticky;top:0;margin:0 5px;padding:13px 10px;background:#17121deF;border-bottom:1px solid #a56a733f;color:#f3d6d2}
+#sheetOverlay .overlay-head h2{color:#f3d6d2;font:700 18px Cinzel;letter-spacing:.4px}
+#sheetOverlay .overlay-head .close{color:#f1d7d0;background:transparent;border:1px solid #a56a7366;border-radius:8px}
+#sheetOverlay .overlay-body{padding:17px 12px 14px;color:#f0e5dc}
+#sheetOverlay .sheet-layout{grid-template-columns:minmax(215px,29%) minmax(0,1fr);gap:24px;align-items:start}
+#sheetOverlay .sheet-profile{position:sticky;top:8px;padding:10px;border:1px solid #965965;border-radius:9px;background:linear-gradient(155deg,#261a27,#15121c);box-shadow:inset 0 0 0 3px #ffffff08,0 12px 30px #0005}
+#sheetOverlay .sheet-cover{aspect-ratio:3/4;border:1px solid #b17b76;border-radius:3px;box-shadow:0 7px 20px #0008}
+#sheetOverlay .sheet-profile h3{color:#f0c8d0;font:700 21px Cinzel;margin:14px 3px 5px}
+#sheetOverlay .sheet-parent{color:#dfbcae;font:italic 13px Georgia,serif}
+#sheetOverlay .sheet-status{border-radius:4px;background:#593d4d;color:#f4d9cf;letter-spacing:.5px}
+#sheetOverlay .sheet-status.dead{background:#593238;color:#ffd7d2}
+#sheetOverlay .sheet-status.pending{background:#66513b;color:#ffe2b7}
+#sheetOverlay .sheet-tabs{gap:7px;border-bottom:1px solid #a56a7355;margin-bottom:17px}
+#sheetOverlay .sheet-tabs button{padding:9px 12px;border:1px solid #9b626d;border-radius:8px;background:#392632;color:#e5c7c1;font-size:11px}
+#sheetOverlay .sheet-tabs button.active{background:linear-gradient(130deg,#8d4c5c,#573344);border-color:#d18c8b;color:#fff0e9;box-shadow:0 3px 0 #c77b7d}
+#sheetOverlay .sheet-info-card,#sheetOverlay .attribute-row,#sheetOverlay .sheet-prose,#sheetOverlay .sheet-list .dash-item{background:linear-gradient(145deg,#211b27,#17151f);border:1px solid #704652;border-radius:9px;color:#eadbd4;box-shadow:inset 0 0 0 2px #ffffff05}
+#sheetOverlay .sheet-info-card h3,#sheetOverlay .sheet-block-title{color:#f0c8d0}
+#sheetOverlay .sheet-fact{background:#2a202c;border:1px solid #62414e;border-radius:7px}
+#sheetOverlay .sheet-fact small{color:#d09a91}
+#sheetOverlay .sheet-fact strong{color:#f1e3dc}
+#sheetOverlay .attribute-row{grid-template-columns:85px 1fr;padding:10px 12px}
+#sheetOverlay .attribute-code{color:#f0c8d0}
+#sheetOverlay .attribute-bars i{background:#473b4b}
+#sheetOverlay .attribute-bars i.filled{background:linear-gradient(90deg,#bd6577,#e3a27d)}
+#sheetOverlay .sheet-prose{line-height:1.85}
+#sheetOverlay .sheet-list .dash-item strong{color:#f0c8d0}
+#sheetOverlay .sheet-list .dash-muted{color:#c8aaa9}
+#sheetOverlay .sheet-edit-actions{padding-top:12px}
+@media(max-width:760px){
+ .gallery-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}
+ #sheetOverlay .sheet-layout{grid-template-columns:1fr}
+ #sheetOverlay .sheet-profile{position:relative;top:auto;display:grid;grid-template-columns:110px 1fr;column-gap:13px;align-items:center}
+ #sheetOverlay .sheet-cover{grid-row:span 3;aspect-ratio:3/4}
+ #sheetOverlay .sheet-profile h3{margin-top:4px}
+}
+@media(max-width:430px){.gallery-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.character-card .character-meta h3{font-size:13px}}
+/* Pré-requisitos: dois caminhos independentes, ambos podem coexistir */
+.requirement-type-intro{padding:13px 15px;background:#f3e8dc;border:1px solid #dfc7b8;border-radius:10px;color:#574454;margin:8px 0 12px}
+.requirement-type-intro strong{font:700 12px Cinzel}
+.requirement-type-intro p{font-size:11px;line-height:1.6;margin:5px 0 0;color:#77616a}
+.requirement-type-picker{display:flex;gap:9px;flex-wrap:wrap;margin:10px 0 14px}
+.requirement-type-picker button{flex:1;min-width:180px;padding:11px;border:1px solid #c8a9a2;border-radius:9px;background:#fffaf5;color:#604858;font:700 11px Inter;cursor:pointer}
+.requirement-type-picker button.active{background:#563b50;color:#fff0e6;border-color:#9d6876;box-shadow:inset 0 -3px #d59a89}
+.requirement-type-hidden{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)}
+.requirement-level-group{padding:12px;margin:10px 0;border:1px solid #e3d2c5;border-radius:11px;background:#fffaf4}
+.requirement-level-group h5{margin:0 0 8px;color:#64485d;font:700 12px Cinzel}
+.requirement-row{background:#fff;border:1px solid #eadfd5}
+.requirement-row-copy{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+.requirement-kind-tag{padding:4px 7px;border-radius:5px;background:#f0e3d9;color:#79566a;font-size:9px;font-weight:800;text-transform:uppercase;letter-spacing:.5px}
+
 </style>
 </head>
 <body>
@@ -240,6 +310,7 @@ a{color:inherit;text-decoration:none}button,input{font:inherit}.shell{width:min(
 
   <nav class="portal-nav" id="portalNav" aria-label="Navegação do portal">
     <button class="active" data-view="gallery" data-symbol="✧">Galeria</button>
+    <button data-view="skills" data-symbol="✦" id="skillsNav">Habilidades</button>
     <button data-view="mine" data-symbol="♙" class="hidden" id="myCharactersNav">Meus personagens</button>
     <button data-action="create" data-symbol="✦" class="hidden" id="createCharacterNav">Criar personagem</button>
     <span class="nav-spacer"></span>
@@ -337,13 +408,18 @@ a{color:inherit;text-decoration:none}button,input{font:inherit}.shell{width:min(
 <div class="dash-row"><select id="adminSkillManageSelect"><option value="">Selecionar habilidade cadastrada...</option></select><button class="btn btn-outline" type="button" id="adminSkillLoad">Carregar</button></div>
 <div class="dash-row"><button class="btn btn-outline" type="button" id="adminSkillToggle">Ativar/desativar selecionada</button><button class="btn btn-outline" type="button" id="adminSkillMode">Alternar progressão</button></div>
 <div class="skill-requirements-editor">
-<h4>Requisitos por nível</h4>
-<p class="dash-muted">Selecione uma habilidade cadastrada para visualizar e configurar seus requisitos. Cada requisito é associado ao nível que o personagem deseja alcançar.</p>
+<h4>Requisitos cadastrados</h4>
+<p class="dash-muted">Selecione uma habilidade cadastrada. Os requisitos aparecem agrupados por nível. Você pode adicionar quantos requisitos precisar: atributos, outras habilidades ou ambos no mesmo nível.</p>
 <div id="adminSkillRequirementsList"></div>
 <form id="adminSkillRequirementForm" class="dash-form">
 <input id="adminRequirementId" type="hidden">
 <label for="adminRequirementTarget">Nível da habilidade que terá o requisito</label><select id="adminRequirementTarget"><option value="1">Nível 1</option><option value="2">Nível 2</option><option value="3">Nível 3</option><option value="4">Nível 4</option><option value="5">Nível 5</option></select>
-<label for="adminRequirementType">Tipo de requisito</label><select id="adminRequirementType"><option value="attribute">Atributo</option><option value="skill">Outra habilidade</option></select>
+<div class="requirement-type-intro"><strong>Esta habilidade pode exigir os dois tipos de requisito.</strong><p>Adicione cada exigência separadamente. Por exemplo, para liberar o nível 3, você pode cadastrar um requisito de atributo e outro de habilidade; os dois serão exigidos.</p></div>
+<div class="requirement-type-picker" role="group" aria-label="Tipo de requisito">
+<button type="button" class="active" data-requirement-kind="attribute">＋ Requisito de atributo</button>
+<button type="button" data-requirement-kind="skill">＋ Requisito de outra habilidade</button>
+</div>
+<select id="adminRequirementType" aria-label="Tipo de requisito" class="requirement-type-hidden"><option value="attribute">Atributo</option><option value="skill">Outra habilidade</option></select>
 <div id="adminRequirementAttributeFields"><label for="adminRequirementAttribute">Atributo exigido</label><select id="adminRequirementAttribute"><option value="FOR">FOR — Força</option><option value="VEL">VEL — Velocidade</option><option value="AGI">AGI — Agilidade</option><option value="RES">RES — Resistência</option><option value="INT">INT — Inteligência</option><option value="PER">PER — Percepção</option><option value="POD">POD — Poder</option></select><label for="adminRequirementAttributeLevel">Nível mínimo do atributo (1 a 5)</label><input id="adminRequirementAttributeLevel" type="number" min="1" max="5" value="2"></div>
 <div id="adminRequirementSkillFields" class="hidden"><label for="adminRequirementSkill">Habilidade exigida</label><select id="adminRequirementSkill"></select><label for="adminRequirementSkillLevel">Nível mínimo da habilidade (1 a 5)</label><input id="adminRequirementSkillLevel" type="number" min="1" max="5" value="1"></div>
 <label for="adminRequirementReason">Justificativa administrativa</label><input id="adminRequirementReason" required minlength="3" maxlength="500">
@@ -789,7 +865,7 @@ function renderSkillCatalog() {
   target.innerHTML=`<div class="skills-purchase-select"><label for="skillPurchaseCharacter">Comprar para</label><select id="skillPurchaseCharacter"><option value="">Selecione um personagem aprovado</option>${characterOptions}</select></div>`+rows.map(x=>{
     const divs=(x.allowed_divinities||[]).length?(x.allowed_divinities||[]).join(', '):'Sem restrição de progenitor';
     const reqs=x.level_requirements||[];
-    const req=reqs.length?reqs.map(r=>`Nível ${r.target_level}: ${r.requirement_type==='attribute'?`atributo ${r.attribute_code} ${r.required_attribute_level}`:`${r.required_skill_name||'outra habilidade'} nível ${r.required_skill_level}`}`).join(' · '):'Nenhum requisito de nível cadastrado';
+    const req=reqs.length?[...new Set(reqs.map(r=>r.target_level))].sort((a,b)=>a-b).map(level=>`Nível ${level}: ${reqs.filter(r=>r.target_level===level).map(r=>r.requirement_type==='attribute'?`${r.attribute_code} ${r.required_attribute_level}`:`${r.required_skill_name||'outra habilidade'} ${r.required_skill_level}`).join(' + ')}`).join(' | '):'Nenhum requisito de nível cadastrado';
     return `<article class="skill-card"><div class="skill-card-head"><span class="skill-category">${({innate:'Inata',common:'Comum',rare:'Rara'})[x.category]||escapeHtml(x.category||'')}</span><span class="skill-level-cap">Até nível ${escapeHtml(x.max_level??'—')}</span></div><h3>${escapeHtml(x.name)}</h3><p>${escapeHtml(x.description||'Sem descrição cadastrada.')}</p><div class="skill-detail"><strong>Progenitores:</strong> ${escapeHtml(divs)}</div><div class="skill-detail"><strong>Requisitos por nível:</strong> ${escapeHtml(req)}</div><div class="skill-costs">${escapeHtml(formatSkillCosts(x.level_costs))}</div><button class="btn btn-dark" type="button" data-skill-buy="${escapeHtml(x.id)}" ${own.length?'':'disabled'}>Comprar / evoluir</button></article>`;
   }).join('');
   target.querySelectorAll('[data-skill-buy]').forEach(b=>b.addEventListener('click',()=>purchaseSkill(b.dataset.skillBuy)));
@@ -917,6 +993,11 @@ function updateRequirementTypeFields(){
  document.getElementById('adminRequirementSkillFields').classList.toggle('hidden',isAttribute);
 }
 document.getElementById('adminRequirementType')?.addEventListener('change',updateRequirementTypeFields);
+document.querySelectorAll('[data-requirement-kind]').forEach(btn=>btn.addEventListener('click',()=>{
+ document.getElementById('adminRequirementType').value=btn.dataset.requirementKind;
+ document.querySelectorAll('[data-requirement-kind]').forEach(x=>x.classList.toggle('active',x===btn));
+ updateRequirementTypeFields();
+}));
 function resetRequirementForm(){
  document.getElementById('adminRequirementId').value='';
  document.getElementById('adminRequirementTarget').value='1';
@@ -936,7 +1017,7 @@ async function loadSkillRequirements(){
  if(error){target.innerHTML=`<p class="dash-muted">Erro ao carregar requisitos: ${escapeHtml(error.message)}</p>`;return;}
  skillRequirementRows=data||[];
  const names=new Map(skillCatalogRows.map(x=>[x.id,x.name]));
- target.innerHTML=skillRequirementRows.length?skillRequirementRows.map(r=>`<div class="requirement-row"><div><strong>Nível ${r.target_level}</strong> · ${r.requirement_type==='attribute'?`Atributo ${r.attribute_code} nível ${r.required_attribute_level}`:`${escapeHtml(names.get(r.required_skill_id)||'Habilidade')} nível ${r.required_skill_level}`}</div><div class="dash-row"><button type="button" class="btn btn-outline" data-req-edit="${r.id}">Editar</button><button type="button" class="btn btn-outline" data-req-remove="${r.id}">Remover</button></div></div>`).join(''):'<p class="dash-muted">Esta habilidade ainda não possui requisitos por nível.</p>';
+ target.innerHTML=skillRequirementRows.length?[...new Set(skillRequirementRows.map(r=>r.target_level))].sort((a,b)=>a-b).map(level=>`<section class="requirement-level-group"><h5>Para alcançar o nível ${level}</h5>${skillRequirementRows.filter(r=>r.target_level===level).map(r=>`<div class="requirement-row"><div class="requirement-row-copy"><span class="requirement-kind-tag">${r.requirement_type==='attribute'?'Atributo':'Habilidade'}</span><strong>${r.requirement_type==='attribute'?`${({FOR:'Força',VEL:'Velocidade',AGI:'Agilidade',RES:'Resistência',INT:'Inteligência',PER:'Percepção',POD:'Poder'})[r.attribute_code]||r.attribute_code} nível ${r.required_attribute_level}`:`${escapeHtml(names.get(r.required_skill_id)||'Habilidade')} — nível ${r.required_skill_level}`}</strong></div><div class="dash-row"><button type="button" class="btn btn-outline" data-req-edit="${r.id}">Editar</button><button type="button" class="btn btn-outline" data-req-remove="${r.id}">Remover</button></div></div>`).join('')}</section>`).join(''):'<p class="dash-muted">Nenhum requisito cadastrado. Adicione requisitos de atributo, de habilidade ou os dois.</p>';
  target.querySelectorAll('[data-req-edit]').forEach(btn=>btn.addEventListener('click',()=>{
   const r=skillRequirementRows.find(x=>x.id===btn.dataset.reqEdit);document.getElementById('adminRequirementId').value=r.id;
   document.getElementById('adminRequirementTarget').value=String(r.target_level);document.getElementById('adminRequirementType').value=r.requirement_type;
@@ -1022,7 +1103,7 @@ document.getElementById('galleryPrev').addEventListener('click',()=>{galleryPage
 document.getElementById('galleryNext').addEventListener('click',()=>{galleryPageIndex++;renderGallery()});
 function imageMarkup(url,name){return url?`<img class="character-portrait" src="${escapeHtml(url)}" alt="Retrato de ${escapeHtml(name)}" loading="lazy">`:`<div class="character-placeholder">✦</div>`}
 function characterStatusLabel(status){return ({approved:'Vivo',dead:'Morto',draft:'Rascunho',pending:'Pendente',rejected:'Rejeitada'})[status]||'Em avaliação';}
-function renderGallery(){const target=document.getElementById('characterGallery');const query=document.getElementById('gallerySearch').value.trim().toLocaleLowerCase('pt-BR');let rows=galleryRows.filter(c=>String(c.name||'').toLocaleLowerCase('pt-BR').includes(query));if(galleryMode==='mine')rows=rows.filter(c=>c.owner_id===currentUserId);else rows=rows.filter(c=>['approved','dead'].includes(c.status));const pages=Math.max(1,Math.ceil(rows.length/PAGE_SIZE));galleryPageIndex=Math.min(galleryPageIndex,pages-1);const visible=rows.slice(galleryPageIndex*PAGE_SIZE,(galleryPageIndex+1)*PAGE_SIZE);document.getElementById('galleryTitle').textContent=galleryMode==='mine'?'Meus personagens':'Galeria de semideuses';document.getElementById('galleryDescription').textContent=galleryMode==='mine'?'Acompanhe suas fichas e seus respectivos status.':'Conheça os personagens aprovados e suas jornadas.';document.getElementById('galleryCount').textContent=rows.length+' personagem(ns)';document.getElementById('galleryPage').textContent=`Página ${galleryPageIndex+1} de ${pages}`;document.getElementById('galleryPrev').disabled=galleryPageIndex===0;document.getElementById('galleryNext').disabled=galleryPageIndex>=pages-1;target.innerHTML='';if(!visible.length){target.innerHTML=`<div class="gallery-empty">${galleryMode==='mine'?'Você ainda não possui personagens.':'Nenhum personagem encontrado.'}</div>`;return;}visible.forEach(c=>{const card=document.createElement('article');card.className='character-card';const status=characterStatusLabel(c.status);card.innerHTML=`${imageMarkup(c.image_url,c.name)}<div class="character-meta"><h3>${escapeHtml(c.name||'Sem nome')}</h3><p>${escapeHtml(c.divine_parent||'Progenitor não informado')}</p>${galleryMode==='mine'?`<span class="status-tag">${escapeHtml(status)}</span>`:''}</div>`;card.addEventListener('click',()=>openCharacterSheet(c.id));target.appendChild(card);});}
+function renderGallery(){const target=document.getElementById('characterGallery');const query=document.getElementById('gallerySearch').value.trim().toLocaleLowerCase('pt-BR');let rows=galleryRows.filter(c=>String(c.name||'').toLocaleLowerCase('pt-BR').includes(query));if(galleryMode==='mine')rows=rows.filter(c=>c.owner_id===currentUserId);else rows=rows.filter(c=>['approved','dead'].includes(c.status));const pages=Math.max(1,Math.ceil(rows.length/PAGE_SIZE));galleryPageIndex=Math.min(galleryPageIndex,pages-1);const visible=rows.slice(galleryPageIndex*PAGE_SIZE,(galleryPageIndex+1)*PAGE_SIZE);document.getElementById('galleryTitle').textContent=galleryMode==='mine'?'Meus personagens':'Galeria de semideuses';document.getElementById('galleryDescription').textContent=galleryMode==='mine'?'Acompanhe suas fichas e seus respectivos status.':'Conheça os personagens aprovados e suas jornadas.';document.getElementById('galleryCount').textContent=rows.length+' personagem(ns)';document.getElementById('galleryPage').textContent=`Página ${galleryPageIndex+1} de ${pages}`;document.getElementById('galleryPrev').disabled=galleryPageIndex===0;document.getElementById('galleryNext').disabled=galleryPageIndex>=pages-1;target.innerHTML='';if(!visible.length){target.innerHTML=`<div class="gallery-empty">${galleryMode==='mine'?'Você ainda não possui personagens.':'Nenhum personagem encontrado.'}</div>`;return;}visible.forEach(c=>{const card=document.createElement('article');card.className='character-card';const status=characterStatusLabel(c.status);card.innerHTML=`<div class="character-card-frame">${imageMarkup(c.image_url,c.name)}<div class="character-meta"><h3>${escapeHtml(c.name||'Sem nome')}</h3><p class="character-divine">${escapeHtml(c.divine_parent||'Progenitor não informado')}</p></div><span class="card-open-hint">Abrir ficha ↗</span></div>`;card.addEventListener('click',()=>openCharacterSheet(c.id));target.appendChild(card);});}
 async function loadGallery(){const {data,error}=await supabaseClient.from('characters').select('id,owner_id,name,divine_parent,image_url,status,history,age,birth_city,birth_country,alignment,fatal_flaw,necklace_beads_count').order('name',{ascending:true});if(error){document.getElementById('characterGallery').innerHTML=`<div class="gallery-empty">Não foi possível carregar a galeria: ${escapeHtml(error.message)}</div>`;return;}galleryRows=data||[];renderGallery();if(document.getElementById('skillsPanel')&&!document.getElementById('skillsPanel').classList.contains('hidden'))renderSkillCatalog();}
 async function openCharacterSheet(id){
  const content=document.getElementById('sheetContent');content.innerHTML='<p class="dash-muted">Carregando ficha...</p>';openOverlay('sheetOverlay');
