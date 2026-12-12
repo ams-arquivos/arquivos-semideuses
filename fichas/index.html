@@ -507,6 +507,11 @@ a{color:inherit;text-decoration:none}button,input{font:inherit}.shell{width:min(
 .catalog-item-detail-info h3{margin:0 0 2px;color:#f5dfbf;font:600 14px Cinzel,serif}
 .catalog-item-detail-info .catalog-item-strength-note{font-size:11px;color:#dbc9d7}
 @media(max-width:640px){.catalog-item-detail-layout{grid-template-columns:1fr;gap:18px;padding:16px}.catalog-item-detail-image{max-width:220px}.catalog-item-detail-info{border-top:1px solid rgba(255,255,255,.15);padding-top:16px}}
+
+/* Feitos dos semideuses */
+.feat-card{border:1px solid #e8d9ca!important;background:linear-gradient(145deg,#fffdf9,#f7eee5)!important}
+.feat-card strong{display:block;color:#49364d;font:600 15px Cinzel;margin-bottom:7px}
+.feat-card p{margin:0;line-height:1.75;white-space:pre-wrap}
 </style>
 </head>
 <body>
@@ -600,6 +605,7 @@ a{color:inherit;text-decoration:none}button,input{font:inherit}.shell{width:min(
 <button type="button" data-admin-target="remove-catalog">Excluir item ou habilidade</button>
 <button type="button" data-admin-target="approvals">Avaliar fichas</button>
 <button type="button" data-admin-target="users">Usuários e cargos</button>
+<button type="button" data-admin-target="feats">Gerar Feito</button>
 </aside>
 <div class="admin-content"><div class="dashboard-grid">
 <section class="dash-card admin-section" data-admin-section="remove-catalog" id="adminRemoveCatalog">
@@ -621,6 +627,20 @@ a{color:inherit;text-decoration:none}button,input{font:inherit}.shell{width:min(
 </div>
 </section>
 <section class="dash-card admin-section" data-admin-section="users"><h3>Usuários e cargos</h3><p class="dash-muted">Altere os cargos de jogadores e conselheiros.</p><div id="usersList" class="dash-list"><span class="dash-muted">Carregando usuários...</span></div><div id="usersStatus" class="dash-status" aria-live="polite"></div></section>
+<section class="dash-card admin-section" data-admin-section="feats" id="adminFeats">
+<h3>Gerar Feito</h3>
+<p class="dash-muted">Registre um feito conquistado por um semideus. O registro ficará visível na ficha pública do personagem.</p>
+<form id="adminFeatForm" class="dash-form">
+<label for="adminFeatCharacter">Personagem</label>
+<select id="adminFeatCharacter" required><option value="">Carregando personagens...</option></select>
+<label for="adminFeatTitle">Título do feito</label>
+<input id="adminFeatTitle" type="text" maxlength="120" required placeholder="Ex.: A defesa do Acampamento">
+<label for="adminFeatDescription">Descrição</label>
+<textarea id="adminFeatDescription" rows="4" maxlength="1500" required placeholder="Descreva o feito e sua importância..."></textarea>
+<button class="btn btn-dark" type="submit" id="adminFeatSubmit">Registrar feito</button>
+</form>
+<div id="adminFeatStatus" class="dash-status" role="status" aria-live="polite"></div>
+</section>
 <section class="dash-card admin-section" data-admin-section="approvals"><h3>Fichas para avaliação</h3><p class="dash-muted">Aprove ou rejeite fichas enviadas pelos jogadores.</p><div id="charactersList" class="dash-list"><span class="dash-muted">Carregando fichas...</span></div><div id="charactersStatus" class="dash-status" aria-live="polite"></div></section>
 <section class="dash-card admin-section" data-admin-section="kleos-approvals" id="kleosApprovals"><h3>Aprovar distribuição de Kleos</h3><p class="dash-muted">Revise os valores solicitados. Os saldos só serão creditados após a aprovação.</p><button type="button" class="btn btn-outline" id="refreshKleosApprovals">Atualizar solicitações</button><div id="kleosApprovalsList" class="dash-list"><p class="dash-muted">Carregando solicitações...</p></div><div id="kleosApprovalsStatus" class="dash-status" aria-live="polite"></div></section>
 <section class="dash-card admin-section" data-admin-section="kleos" id="kleosCard"><h3>Conceder Kleos</h3><form id="grantKleosForm" class="dash-form"><input id="characterSearch" type="search" placeholder="Pesquisar personagem pelo nome..." autocomplete="off"><div class="dash-row" style="justify-content:space-between"><span class="dash-muted" id="selectionCount">0 personagens selecionados</span><button class="btn btn-outline" type="button" id="selectVisible">Selecionar resultados</button></div><div id="grantCharacterList" class="dash-list" style="max-height:260px;overflow:auto;padding:2px"></div><label for="grantMode" class="dash-muted">Modo de concessão</label><select id="grantMode"><option value="uniform">Mesmo valor para todos</option><option value="individual">Valor individual por personagem</option></select><div id="uniformAmountWrap"><input id="grantAmount" type="number" min="1" step="1" placeholder="Quantidade de Kleos para cada personagem"></div><div id="individualAmounts" class="dash-list" style="display:none"></div><input id="grantReason" type="text" maxlength="500" placeholder="Motivo da concessão" required><button class="btn btn-dark" type="submit">Enviar solicitação de Kleos</button></form><div id="kleosStatus" class="dash-status" aria-live="polite"></div></section>
@@ -1118,7 +1138,7 @@ async function loadSession() {
   await loadGallery();
   if (profile.role === 'admin') {
     adminArea.style.display = 'block';
-    document.getElementById('adminNav').onclick = async () => { adminArea.style.display = 'block'; setAdminSection('kleos'); openOverlay('adminOverlay'); await Promise.all([loadAdminUsers(), loadAdminCharacters(), loadSkillCatalog(), loadInventoryCatalog()]); populateCharacterSelect('adminItemCharacter',true);populateCharacterSelect('adminGrantSkillCharacter',true);
+    document.getElementById('adminNav').onclick = async () => { adminArea.style.display = 'block'; setAdminSection('kleos'); openOverlay('adminOverlay'); await Promise.all([loadAdminUsers(), loadAdminCharacters(), loadSkillCatalog(), loadInventoryCatalog()]); populateCharacterSelect('adminItemCharacter',true);populateCharacterSelect('adminGrantSkillCharacter',true); await loadFeatCharacterOptions();
  document.getElementById('adminGrantSkillChoice').innerHTML='<option value="">Selecione uma habilidade...</option>'+skillCatalogRows.map(x=>`<option value="${x.id}">${escapeHtml(x.name)}</option>`).join(''); }; 
     document.getElementById('adminSummary').textContent = 'Acesso administrativo confirmado para ' + (profile.display_name || displayName) + '.';
   } else if (profile.role === 'counselor') {
@@ -1659,11 +1679,12 @@ async function loadGallery(){const {data,error}=await supabaseClient.from('chara
 async function openCharacterSheet(id){
  const content=document.getElementById('sheetContent');content.innerHTML='<p class="dash-muted">Carregando ficha...</p>';openOverlay('sheetOverlay');
  const c=galleryRows.find(x=>x.id===id);if(!c)return;document.getElementById('sheetTitle').textContent=c.name||'Ficha do personagem';
- const [{data:attrs},{data:skills},{data:items},{data:kleosAccount,error:kleosError}]=await Promise.all([
+ const [{data:attrs},{data:skills},{data:items},{data:kleosAccount,error:kleosError},{data:feats,error:featsError}]=await Promise.all([
   supabaseClient.from('character_attributes').select('attribute_code,level').eq('character_id',id),
   supabaseClient.from('character_skills').select('skill_id,level,skills(name,description,category,level_descriptions)').eq('character_id',id),
   supabaseClient.from('character_inventory').select('item_name,category,quantity,description,image_url').eq('character_id',id),
-  supabaseClient.from('kleos_accounts').select('total_balance,available_balance').eq('character_id',id).maybeSingle()
+  supabaseClient.from('kleos_accounts').select('total_balance,available_balance').eq('character_id',id).maybeSingle(),
+  supabaseClient.from('character_feats').select('title,description').eq('character_id',id)
  ]);
  const amap=Object.fromEntries((attrs||[]).map(a=>[a.attribute_code,Number(a.level)]));
  const attrHtml=ATTR_CODES.map(code=>{const level=Math.max(0,Math.min(5,amap[code]||0));return `<div class="attribute-row"><span class="attribute-code">${code}</span><span class="attribute-bars">${[1,2,3,4,5].map(n=>`<i class="${n<=level?'filled':''}"></i>`).join('')}</span></div>`}).join('');
@@ -1676,14 +1697,14 @@ async function openCharacterSheet(id){
  const kleosNumber=n=>new Intl.NumberFormat('pt-BR').format(n);
  content.innerHTML=`<div class="sheet-layout">
   <aside class="sheet-profile">${imageMarkup(c.image_url,c.name).replace('character-portrait','sheet-cover')}<h3>${escapeHtml(c.name||'Sem nome')}</h3><p class="sheet-parent">${escapeHtml(c.divine_parent||'Progenitor divino não informado')}</p></aside>
-  <div class="sheet-main"><div class="sheet-tabs"><button class="active" data-tab="general">Geral</button><button data-tab="history">História</button><button data-tab="skills">Habilidades</button><button data-tab="inventory">Inventário</button></div>
+  <div class="sheet-main"><div class="sheet-tabs"><button class="active" data-tab="general">Geral</button><button data-tab="history">História</button><button data-tab="skills">Habilidades</button><button data-tab="inventory">Inventário</button><button data-tab="feats">Feitos</button></div>
    <section class="sheet-section active" data-section="general"><div class="sheet-info-card"><h3>Informações pessoais</h3><div class="sheet-facts">
     <div class="sheet-fact"><small>Idade</small><strong>${escapeHtml(c.age??'—')} anos</strong></div><div class="sheet-fact"><small>Origem</small><strong>${escapeHtml([c.birth_city,c.birth_country].filter(Boolean).join(', ')||'—')}</strong></div>
     <div class="sheet-fact"><small>Alinhamento</small><strong>${escapeHtml(c.alignment||'—')}</strong></div><div class="sheet-fact"><small>Falha fatal</small><strong>${escapeHtml(c.fatal_flaw||'—')}</strong></div>
     <div class="sheet-fact"><small>Colar de contas</small><strong>${escapeHtml(c.necklace_beads_count??0)} conta(s)</strong></div><div class="sheet-fact"><small>Estado</small><strong>${c.status==='dead'?'Morto':'Vivo'}</strong></div>
    </div></div><div class="sheet-kleos-card"><h3>Kleos</h3><div class="sheet-kleos-grid"><div class="sheet-kleos-stat"><small>Kleos total</small><strong>${kleosNumber(kleosTotal)}</strong></div><div class="sheet-kleos-stat"><small>Kleos disponível</small><strong>${kleosNumber(kleosAvailable)}</strong></div><div class="sheet-kleos-stat rank"><small>Classificação</small><strong>${escapeHtml(kleosRank)}</strong></div></div>${kleosError?'<p class="dash-muted kleos-load-warning">Não foi possível carregar os dados de Kleos.</p>':''}</div><div class="sheet-block"><h3 class="sheet-block-title">Atributos</h3><div class="attribute-grid">${attrHtml}</div></div></section>
    <section class="sheet-section" data-section="history"><div class="sheet-prose">${escapeHtml(c.history||'A história deste semideus ainda não foi registrada.')}</div></section>
-   <section class="sheet-section sheet-list" data-section="skills">${skillHtml}</section><section class="sheet-section sheet-list" data-section="inventory">${itemHtml}</section>
+   <section class="sheet-section sheet-list" data-section="skills">${skillHtml}</section><section class="sheet-section sheet-list" data-section="inventory">${itemHtml}</section><section class="sheet-section sheet-list" data-section="feats">${featsError?'<p class="dash-muted">Não foi possível carregar os feitos deste personagem.</p>':(feats||[]).length?(feats||[]).map(f=>`<article class="dash-item feat-card"><strong>${escapeHtml(f.title||'Feito sem título')}</strong><p class="dash-muted">${escapeHtml(f.description||'')}</p></article>`).join(''):'<p class="dash-muted">Este semideus ainda não possui feitos registrados.</p>'}</section>
   </div></div>`;
  if(c.owner_id===currentUserId&&['draft','rejected','approved'].includes(c.status)){const edit=document.createElement('button');edit.className='btn sheet-edit-button';edit.type='button';edit.dataset.editCharacter=c.id;edit.textContent=c.status==='approved'?'Editar imagem e história':'Editar ficha';const actions=document.createElement('div');actions.className='sheet-edit-actions';actions.appendChild(edit);content.appendChild(actions);}
  if(currentUserRole==='admin'){
@@ -1692,10 +1713,35 @@ async function openCharacterSheet(id){
   if(!actions.isConnected)content.appendChild(actions);
   const del=document.createElement('button');del.className='btn sheet-delete-button';del.type='button';del.textContent='Excluir personagem';del.addEventListener('click',()=>deleteCharacterAsAdmin(c));actions.appendChild(del);
  }
- content.querySelectorAll('[data-section]').forEach(x=>{x.style.setProperty('display',x.classList.contains('active')?(x.dataset.section==='skills'||x.dataset.section==='inventory'?'grid':'block'):'none','important');});
- content.querySelectorAll('[data-tab]').forEach(b=>b.addEventListener('click',()=>{content.querySelectorAll('[data-tab]').forEach(x=>x.classList.toggle('active',x===b));content.querySelectorAll('[data-section]').forEach(x=>{const active=x.dataset.section===b.dataset.tab;x.classList.toggle('active',active);x.style.setProperty('display',active?(x.dataset.section==='skills'||x.dataset.section==='inventory'?'grid':'block'):'none','important');});}));
+ content.querySelectorAll('[data-section]').forEach(x=>{x.style.setProperty('display',x.classList.contains('active')?(['skills','inventory','feats'].includes(x.dataset.section)?'grid':'block'):'none','important');});
+ content.querySelectorAll('[data-tab]').forEach(b=>b.addEventListener('click',()=>{content.querySelectorAll('[data-tab]').forEach(x=>x.classList.toggle('active',x===b));content.querySelectorAll('[data-section]').forEach(x=>{const active=x.dataset.section===b.dataset.tab;x.classList.toggle('active',active);x.style.setProperty('display',active?(['skills','inventory','feats'].includes(x.dataset.section)?'grid':'block'):'none','important');});}));
 
 }
+async function loadFeatCharacterOptions(){
+ const select=document.getElementById('adminFeatCharacter');
+ if(!select)return;
+ select.innerHTML='<option value="">Carregando personagens...</option>';
+ const {data,error}=await supabaseClient.from('characters').select('id,name').eq('status','approved').order('name',{ascending:true});
+ if(error){select.innerHTML='<option value="">Não foi possível carregar personagens</option>';document.getElementById('adminFeatStatus').textContent='Erro ao carregar personagens: '+error.message;return;}
+ select.innerHTML='<option value="">Selecione um personagem...</option>'+(data||[]).map(c=>`<option value="${escapeHtml(c.id)}">${escapeHtml(c.name||'Sem nome')}</option>`).join('');
+}
+
+document.getElementById('adminFeatForm')?.addEventListener('submit',async event=>{
+ event.preventDefault();
+ const status=document.getElementById('adminFeatStatus');
+ const button=document.getElementById('adminFeatSubmit');
+ const characterId=document.getElementById('adminFeatCharacter').value;
+ const title=document.getElementById('adminFeatTitle').value.trim();
+ const description=document.getElementById('adminFeatDescription').value.trim();
+ if(!characterId||!title||!description){status.textContent='Preencha todos os campos.';return;}
+ button.disabled=true;button.textContent='Registrando...';status.textContent='';
+ const {error}=await supabaseClient.from('character_feats').insert({character_id:characterId,title,description});
+ if(error){status.textContent='Não foi possível registrar o feito: '+error.message;button.disabled=false;button.textContent='Registrar feito';return;}
+ status.textContent='Feito registrado com sucesso.';
+ document.getElementById('adminFeatForm').reset();
+ button.disabled=false;button.textContent='Registrar feito';
+});
+
 async function deleteCharacterAsAdmin(character){
  const name=character.name||'este personagem';
  if(!confirm(`Tem certeza de que deseja excluir "${name}"? Esta ação não poderá ser desfeita.`))return;
