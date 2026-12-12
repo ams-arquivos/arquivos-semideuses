@@ -49,10 +49,12 @@ a{color:inherit;text-decoration:none}button,input{font:inherit}.shell{width:min(
 .individual-amount-row{display:grid;grid-template-columns:1fr 110px;gap:8px;align-items:center}
 \n
 /* Galeria e navegação do portal */
-.portal-nav{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 18px;padding:10px;border:1px solid #ffffff45;border-radius:14px;background:#2b2039d9;backdrop-filter:blur(10px)}
-.portal-nav button{border:1px solid transparent;background:transparent;color:#f8eade;padding:11px 15px;border-radius:9px;font-size:11px;font-weight:700;cursor:pointer}
-.portal-nav button.active,.portal-nav button:hover{background:#ffffff19;border-color:#d8ad7280;color:#f3c991}
-.portal-nav .nav-spacer{flex:1}
+ .portal-nav{position:sticky;top:10px;z-index:30;display:flex;gap:10px;flex-wrap:nowrap;overflow-x:auto;margin:0 0 22px;padding:10px;border:1px solid #d7bd9a88;border-radius:17px;background:linear-gradient(105deg,#241b32f2,#463044f2);backdrop-filter:blur(14px);box-shadow:0 12px 28px #170f241f;scrollbar-width:thin}
+.portal-nav button{flex:0 0 auto;min-width:116px;min-height:58px;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:4px;border:1px solid #ffffff20;border-radius:12px;background:linear-gradient(145deg,#ffffff12,#ffffff05);color:#f7ecdf;padding:10px 14px;font:700 11px Cinzel;letter-spacing:.35px;cursor:pointer;transition:transform .18s,border-color .18s,background .18s}
+.portal-nav button::before{content:attr(data-symbol);font:15px Inter;color:#e4bd83}
+.portal-nav button.active,.portal-nav button:hover{transform:translateY(-2px);border-color:#d7b17c;background:linear-gradient(135deg,#e9c58f,#c88c88);color:#382b3e;box-shadow:0 5px 14px #120b1b35}
+.portal-nav button.active::before,.portal-nav button:hover::before{color:#49364d}
+.portal-nav .nav-spacer{display:none}
 .gallery-tools{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:18px}
 .gallery-tools input{flex:1;min-width:190px;padding:12px 14px;border:1px solid var(--line);border-radius:10px;background:#fff;font:13px Inter}
 .gallery-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:17px}
@@ -193,6 +195,35 @@ a{color:inherit;text-decoration:none}button,input{font:inherit}.shell{width:min(
 .requirement-row{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:11px;margin:8px 0;background:#f7f0e7;border:1px solid #e6d8c9;border-radius:9px;font-size:11px}
 @media(max-width:650px){.divinity-options{grid-template-columns:repeat(2,minmax(0,1fr))}.requirement-row{align-items:flex-start;flex-direction:column}}
 
+
+/* Identidade visual alinhada ao menu do Acampamento Meio-Sangue */
+.portal-nav button{font-family:Cinzel,serif}
+.admin-workspace{display:grid;grid-template-columns:205px minmax(0,1fr);gap:18px;align-items:start}
+.admin-submenu{position:sticky;top:92px;display:grid;gap:7px;padding:12px;background:linear-gradient(160deg,#2d2238,#493044);border:1px solid #b99a7270;border-radius:15px;box-shadow:0 10px 24px #20152a18}
+.admin-submenu button{text-align:left;padding:12px 13px;border:1px solid transparent;border-radius:9px;background:transparent;color:#f5eadc;font:600 11px Inter;cursor:pointer}
+.admin-submenu button::before{content:"✦";color:#dfb77e;margin-right:9px}
+.admin-submenu button.active,.admin-submenu button:hover{background:linear-gradient(100deg,#efd0a0,#dca5a0);color:#3d3041;border-color:#f6dcb2}
+.admin-submenu button.active::before,.admin-submenu button:hover::before{color:#5a4051}
+.admin-content{min-width:0}
+.admin-content .dashboard-grid{display:flex;flex-direction:column;gap:15px}
+.admin-content .dash-card{width:100%;padding:22px;border-radius:15px;box-shadow:0 6px 22px #3b2a4210}
+.admin-section{display:none}
+.admin-section.admin-section-active{display:block}
+#adminItemManagement.admin-section-active{display:block}
+.admin-item-catalog-area,.admin-item-distribute-area{display:none}
+.admin-item-catalog-area.active,.admin-item-distribute-area.active{display:block}
+.admin-content .dash-form{max-width:760px}
+.admin-content .dash-form textarea{min-height:88px}
+.cost-mode-box{padding:14px;border:1px solid #e3d4c4;border-radius:12px;background:#faf5ed}
+.cost-exception-toggle{display:flex!important;align-items:center;gap:9px;font-weight:700!important;color:#554157!important}
+.cost-exception-toggle input{width:auto!important;accent-color:#735477}
+.level-cost-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:9px;margin-top:12px}
+.level-cost-grid>div{padding:9px;border:1px solid #e6d8c8;border-radius:9px;background:#fff}
+.level-cost-grid label{font-size:10px!important}
+.level-cost-grid input{margin-top:5px}
+#adminItemManagement hr{border:0;border-top:1px solid #e6d8c8;margin:20px 0}
+@media(max-width:760px){.admin-workspace{grid-template-columns:1fr}.admin-submenu{position:static;display:flex;overflow-x:auto}.admin-submenu button{white-space:nowrap}.level-cost-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.portal-nav{top:4px}}
+
 </style>
 </head>
 <body>
@@ -208,12 +239,12 @@ a{color:inherit;text-decoration:none}button,input{font:inherit}.shell{width:min(
   </header>
 
   <nav class="portal-nav" id="portalNav" aria-label="Navegação do portal">
-    <button class="active" data-view="gallery">Galeria</button>
-    <button data-view="mine" class="hidden" id="myCharactersNav">Meus personagens</button>
-    <button data-action="create" class="hidden" id="createCharacterNav">Criar personagem</button>
+    <button class="active" data-view="gallery" data-symbol="✧">Galeria</button>
+    <button data-view="mine" data-symbol="♙" class="hidden" id="myCharactersNav">Meus personagens</button>
+    <button data-action="create" data-symbol="✦" class="hidden" id="createCharacterNav">Criar personagem</button>
     <span class="nav-spacer"></span>
-    <button data-action="kleos" class="hidden" id="kleosNav">Distribuir Kleos</button>
-    <button data-action="admin" class="hidden" id="adminNav">Administração</button>
+    <button data-action="kleos" data-symbol="✧" class="hidden" id="kleosNav">Distribuir Kleos</button>
+    <button data-action="admin" data-symbol="⚙" class="hidden" id="adminNav">Administração</button>
   </nav>
   <section class="panel" id="galleryPanel">
     <div class="panel-line"></div><div class="content">
@@ -254,11 +285,33 @@ a{color:inherit;text-decoration:none}button,input{font:inherit}.shell{width:min(
 <section class="wizard-step hidden" data-step="3"><div class="kicker">Etapa 4 de 4</div><h3>Revisão e envio</h3><p class="dash-muted">Revise as informações antes de enviar a ficha para avaliação. O envio é definitivo e ficará pendente de aprovação.</p><div id="characterReview" class="dash-item"></div></section>
 <div class="wizard-actions"><button type="button" class="btn btn-outline" id="wizardBack">Voltar</button><div class="dash-row"><button type="button" class="btn btn-outline" id="wizardSave">Salvar rascunho</button><button type="button" class="btn btn-dark" id="wizardNext">Continuar</button></div></div><div id="wizardStatus" class="dash-status" role="status"></div></form></div></div></div>
 
-<div class="overlay" id="adminOverlay" role="dialog" aria-modal="true" aria-labelledby="adminOverlayTitle"><div class="overlay-panel admin-overlay-panel"><div class="overlay-head"><h2 id="adminOverlayTitle">Painel administrativo</h2><button class="close" data-close-overlay="adminOverlay" aria-label="Fechar">×</button></div><div class="overlay-body"><div id="adminArea" style="display:block"><div class="dashboard-grid">
-<section class="dash-card"><h3>Usuários e cargos</h3><p class="dash-muted">Altere os cargos de jogadores e conselheiros.</p><div id="usersList" class="dash-list"><span class="dash-muted">Carregando usuários...</span></div><div id="usersStatus" class="dash-status" aria-live="polite"></div></section>
-<section class="dash-card"><h3>Fichas para avaliação</h3><p class="dash-muted">Aprove ou rejeite fichas enviadas pelos jogadores.</p><div id="charactersList" class="dash-list"><span class="dash-muted">Carregando fichas...</span></div><div id="charactersStatus" class="dash-status" aria-live="polite"></div></section>
-<section class="dash-card" id="kleosCard"><h3>Conceder Kleos</h3><form id="grantKleosForm" class="dash-form"><input id="characterSearch" type="search" placeholder="Pesquisar personagem pelo nome..." autocomplete="off"><div class="dash-row" style="justify-content:space-between"><span class="dash-muted" id="selectionCount">0 personagens selecionados</span><button class="btn btn-outline" type="button" id="selectVisible">Selecionar resultados</button></div><div id="grantCharacterList" class="dash-list" style="max-height:260px;overflow:auto;padding:2px"></div><label for="grantMode" class="dash-muted">Modo de concessão</label><select id="grantMode"><option value="uniform">Mesmo valor para todos</option><option value="individual">Valor individual por personagem</option></select><div id="uniformAmountWrap"><input id="grantAmount" type="number" min="1" step="1" placeholder="Quantidade de Kleos para cada personagem"></div><div id="individualAmounts" class="dash-list" style="display:none"></div><input id="grantReason" type="text" maxlength="500" placeholder="Motivo da concessão" required><button class="btn btn-dark" type="submit">Conceder Kleos aos selecionados</button></form><div id="kleosStatus" class="dash-status" aria-live="polite"></div></section>
-<section class="dash-card" id="adminSkillManagement">
+<div class="overlay" id="adminOverlay" role="dialog" aria-modal="true" aria-labelledby="adminOverlayTitle"><div class="overlay-panel admin-overlay-panel"><div class="overlay-head"><h2 id="adminOverlayTitle">Painel administrativo</h2><button class="close" data-close-overlay="adminOverlay" aria-label="Fechar">×</button></div><div class="overlay-body"><div id="adminArea" style="display:block">
+<div class="admin-workspace">
+<aside class="admin-submenu" aria-label="Seções administrativas">
+<button type="button" class="active" data-admin-target="kleos">Distribuir Kleos</button>
+<button type="button" data-admin-target="skill">Cadastrar habilidade</button>
+<button type="button" data-admin-target="item-catalog">Cadastrar item</button>
+<button type="button" data-admin-target="item-distribute">Distribuir item</button>
+<button type="button" data-admin-target="grant-skill">Distribuir habilidade</button>
+<button type="button" data-admin-target="approvals">Avaliar fichas</button>
+<button type="button" data-admin-target="users">Usuários e cargos</button>
+</aside>
+<div class="admin-content"><div class="dashboard-grid">
+<section class="dash-card admin-section" data-admin-section="users"><h3>Usuários e cargos</h3><p class="dash-muted">Altere os cargos de jogadores e conselheiros.</p><div id="usersList" class="dash-list"><span class="dash-muted">Carregando usuários...</span></div><div id="usersStatus" class="dash-status" aria-live="polite"></div></section>
+<section class="dash-card admin-section" data-admin-section="approvals"><h3>Fichas para avaliação</h3><p class="dash-muted">Aprove ou rejeite fichas enviadas pelos jogadores.</p><div id="charactersList" class="dash-list"><span class="dash-muted">Carregando fichas...</span></div><div id="charactersStatus" class="dash-status" aria-live="polite"></div></section>
+<section class="dash-card admin-section" data-admin-section="kleos" id="kleosCard"><h3>Conceder Kleos</h3><form id="grantKleosForm" class="dash-form"><input id="characterSearch" type="search" placeholder="Pesquisar personagem pelo nome..." autocomplete="off"><div class="dash-row" style="justify-content:space-between"><span class="dash-muted" id="selectionCount">0 personagens selecionados</span><button class="btn btn-outline" type="button" id="selectVisible">Selecionar resultados</button></div><div id="grantCharacterList" class="dash-list" style="max-height:260px;overflow:auto;padding:2px"></div><label for="grantMode" class="dash-muted">Modo de concessão</label><select id="grantMode"><option value="uniform">Mesmo valor para todos</option><option value="individual">Valor individual por personagem</option></select><div id="uniformAmountWrap"><input id="grantAmount" type="number" min="1" step="1" placeholder="Quantidade de Kleos para cada personagem"></div><div id="individualAmounts" class="dash-list" style="display:none"></div><input id="grantReason" type="text" maxlength="500" placeholder="Motivo da concessão" required><button class="btn btn-dark" type="submit">Conceder Kleos aos selecionados</button></form><div id="kleosStatus" class="dash-status" aria-live="polite"></div></section>
+<section class="dash-card admin-section" data-admin-section="grant-skill" id="adminGrantSkill">
+<h3>Distribuir habilidade</h3>
+<p class="dash-muted">Conceda uma habilidade e um nível diretamente a um personagem.</p>
+<form id="adminGrantSkillForm" class="dash-form">
+<label for="adminGrantSkillCharacter">Personagem</label><select id="adminGrantSkillCharacter" required><option value="">Selecione um personagem...</option></select>
+<label for="adminGrantSkillChoice">Habilidade</label><select id="adminGrantSkillChoice" required><option value="">Selecione uma habilidade...</option></select>
+<label for="adminGrantSkillLevel">Nível</label><input id="adminGrantSkillLevel" type="number" min="1" max="5" value="1" required>
+<label for="adminGrantSkillReason">Justificativa administrativa</label><input id="adminGrantSkillReason" required minlength="3" maxlength="500">
+<button class="btn btn-dark" type="submit">Distribuir habilidade</button>
+</form><div id="adminGrantSkillStatus" class="dash-status" aria-live="polite"></div>
+</section>
+<section class="dash-card admin-section" data-admin-section="skill" id="adminSkillManagement">
 <h3>Gerenciar habilidades</h3>
 <p class="dash-muted">Cadastre a habilidade, defina os progenitores permitidos e configure os requisitos específicos de cada nível.</p>
 <form id="adminSkillForm" class="dash-form">
@@ -268,7 +321,16 @@ a{color:inherit;text-decoration:none}button,input{font:inherit}.shell{width:min(
 <label for="adminSkillDescription">Descrição</label><textarea id="adminSkillDescription" required></textarea>
 <div class="divinity-picker"><strong>Progenitores permitidos</strong><p class="dash-muted">Selecione os progenitores que podem possuir esta habilidade. Para habilidades sem restrição, deixe todos desmarcados.</p><div id="adminSkillDivinityOptions" class="divinity-options"></div></div>
 <label for="adminSkillMax">Nível máximo</label><input id="adminSkillMax" type="number" min="1" max="5" value="5" required>
-<label for="adminSkillCosts">Custos por nível (JSON)</label><textarea id="adminSkillCosts" required>{"1":0,"2":20,"3":30,"4":50,"5":70}</textarea>
+<div class="cost-mode-box">
+<label class="cost-exception-toggle"><input type="checkbox" id="adminSkillExceptional"> Esta habilidade possui custo excepcional</label>
+<p class="dash-muted" id="skillCostExplanation">Os custos serão preenchidos automaticamente conforme a categoria escolhida.</p>
+<div id="adminSkillCostFields" class="level-cost-grid hidden">
+<div><label for="skillCost1">Nível 1</label><input id="skillCost1" type="number" min="0" value="0"></div>
+<div><label for="skillCost2">Nível 2</label><input id="skillCost2" type="number" min="0" value="20"></div>
+<div><label for="skillCost3">Nível 3</label><input id="skillCost3" type="number" min="0" value="30"></div>
+<div><label for="skillCost4">Nível 4</label><input id="skillCost4" type="number" min="0" value="50"></div>
+<div><label for="skillCost5">Nível 5</label><input id="skillCost5" type="number" min="0" value="70"></div>
+</div></div>
 <label for="adminSkillReason">Justificativa administrativa</label><input id="adminSkillReason" required minlength="3" maxlength="500">
 <div class="dash-row"><button class="btn btn-dark" type="submit" id="adminSkillSave">Cadastrar habilidade</button><button class="btn btn-outline" type="button" id="adminSkillReset">Limpar</button></div>
 </form>
@@ -290,8 +352,8 @@ a{color:inherit;text-decoration:none}button,input{font:inherit}.shell{width:min(
 </div>
 <div id="adminSkillStatus" class="dash-status" aria-live="polite"></div>
 </section>
-<section class="dash-card" id="adminItemManagement">
-<h3>Catálogo de itens</h3>
+<section class="dash-card admin-section" data-admin-section="item-catalog" id="adminItemManagement">
+<div class="admin-item-catalog-area" data-admin-subsection="item-catalog"><h3>Catálogo de itens</h3>
 <p class="dash-muted">Cadastre itens reutilizáveis no catálogo. Depois, selecione um item para distribuí-lo ao inventário de um personagem.</p>
 <form id="adminCatalogItemForm" class="dash-form">
 <input id="adminCatalogItemId" type="hidden">
@@ -305,17 +367,17 @@ a{color:inherit;text-decoration:none}button,input{font:inherit}.shell{width:min(
 <div class="dash-row"><button class="btn btn-dark" type="submit" id="adminCatalogItemSave">Cadastrar item no catálogo</button><button class="btn btn-outline" type="button" id="adminCatalogItemReset">Limpar</button></div>
 </form>
 <div class="dash-row"><select id="adminCatalogItemSelect"><option value="">Selecionar item do catálogo...</option></select><button class="btn btn-outline" type="button" id="adminCatalogItemLoad">Carregar</button><button class="btn btn-outline" type="button" id="adminCatalogItemToggle">Ativar/desativar</button></div>
-<hr>
+</div><div class="admin-item-distribute-area" data-admin-subsection="item-distribute"><hr>
 <h4>Distribuir item</h4>
 <form id="adminItemForm" class="dash-form">
 <label for="adminItemCharacter">Personagem</label><select id="adminItemCharacter" required><option value="">Selecione um personagem...</option></select>
 <label for="adminItemCatalogChoice">Item do catálogo</label><select id="adminItemCatalogChoice" required><option value="">Selecione um item...</option></select>
 <label for="adminItemReason">Justificativa administrativa</label><input id="adminItemReason" required minlength="3" maxlength="500">
 <button class="btn btn-dark" type="submit">Adicionar ao inventário</button>
-</form>
+</form></div>
 <div id="adminItemStatus" class="dash-status" aria-live="polite"></div>
 </section>
-<section class="dash-card"><h3>Resumo da conta</h3><p class="dash-muted">Acesso administrativo e permissões são conferidos pelo banco de dados.</p><div id="adminSummary" class="dash-item">Acesso administrativo confirmado.</div></section>
+</div></div></div><section class="dash-card"><h3>Resumo da conta</h3><p class="dash-muted">Acesso administrativo e permissões são conferidos pelo banco de dados.</p><div id="adminSummary" class="dash-item">Acesso administrativo confirmado.</div></section>
 </div></div></div></div></div>
 <div class="overlay" id="counselorOverlay" role="dialog" aria-modal="true" aria-labelledby="counselorOverlayTitle"><div class="overlay-panel" style="max-width:650px"><div class="overlay-head"><h2 id="counselorOverlayTitle">Distribuir Kleos</h2><button class="close" data-close-overlay="counselorOverlay" aria-label="Fechar">×</button></div><div class="overlay-body" id="counselorKleosContent"><p class="dash-muted">Carregando personagens aprovados...</p></div></div></div>
 
@@ -659,7 +721,8 @@ async function loadSession() {
   await loadGallery();
   if (profile.role === 'admin') {
     adminArea.style.display = 'block';
-    document.getElementById('adminNav').onclick = async () => { adminArea.style.display = 'block'; openOverlay('adminOverlay'); await Promise.all([loadAdminUsers(), loadAdminCharacters(), loadSkillCatalog(), loadInventoryCatalog()]); populateCharacterSelect('adminItemCharacter',true); }; 
+    document.getElementById('adminNav').onclick = async () => { adminArea.style.display = 'block'; setAdminSection('kleos'); openOverlay('adminOverlay'); await Promise.all([loadAdminUsers(), loadAdminCharacters(), loadSkillCatalog(), loadInventoryCatalog()]); populateCharacterSelect('adminItemCharacter',true);populateCharacterSelect('adminGrantSkillCharacter',true);
+ document.getElementById('adminGrantSkillChoice').innerHTML='<option value="">Selecione uma habilidade...</option>'+skillCatalogRows.map(x=>`<option value="${x.id}">${escapeHtml(x.name)}</option>`).join(''); }; 
     document.getElementById('adminSummary').textContent = 'Acesso administrativo confirmado para ' + (profile.display_name || displayName) + '.';
   } else if (profile.role === 'counselor') {
     document.getElementById('kleosNav').onclick = async () => {
@@ -749,8 +812,7 @@ function populateAdminSkillSelect(){
 function setAdminSkillStatus(message,error=false){const el=document.getElementById('adminSkillStatus');if(el){el.textContent=message;el.style.color=error?'#9a4545':'';}}
 function resetAdminSkillForm(){
   ['adminSkillId','adminSkillName','adminSkillDescription'].forEach(id=>document.getElementById(id).value='');document.querySelectorAll('#adminSkillDivinityOptions input').forEach(x=>x.checked=false);
-  document.getElementById('adminSkillCategory').value='innate';document.getElementById('adminSkillMax').value='5';
-  document.getElementById('adminSkillCosts').value='{"1":0,"2":20,"3":30,"4":50,"5":70}';
+  document.getElementById('adminSkillCategory').value='innate';document.getElementById('adminSkillMax').value='5';document.getElementById('adminSkillExceptional').checked=false;applySkillCostMode();
   document.getElementById('adminSkillReason').value='';
   document.getElementById('adminSkillSave').textContent='Cadastrar habilidade';
 }
@@ -761,7 +823,11 @@ document.getElementById('adminSkillLoad')?.addEventListener('click',()=>{
   document.getElementById('adminSkillId').value=x.id;document.getElementById('adminSkillName').value=x.name||'';
   document.getElementById('adminSkillCategory').value=x.category||'innate';document.getElementById('adminSkillDescription').value=x.description||'';
   document.querySelectorAll('#adminSkillDivinityOptions input').forEach(el=>el.checked=(x.allowed_divinities||[]).includes(el.value));
-  document.getElementById('adminSkillMax').value=x.max_level||5;document.getElementById('adminSkillCosts').value=JSON.stringify(x.level_costs||{},null,2);
+  document.getElementById('adminSkillMax').value=x.max_level||5;
+  const preset=skillCostPresets[x.category]||skillCostPresets.common;
+  const exceptional=Object.entries(x.level_costs||{}).some(([k,v])=>Number(v)!==preset[Number(k)-1]);
+  document.getElementById('adminSkillExceptional').checked=exceptional;applySkillCostMode();
+  Object.entries(x.level_costs||{}).forEach(([k,v])=>{const el=document.getElementById('skillCost'+k);if(el)el.value=v;});
   
   document.getElementById('adminSkillReason').value='';document.getElementById('adminSkillSave').textContent='Salvar alterações';
 });
@@ -769,7 +835,7 @@ document.getElementById('adminSkillForm')?.addEventListener('submit',async e=>{
   e.preventDefault();
   try{
     const id=document.getElementById('adminSkillId').value;
-    const args={p_name:document.getElementById('adminSkillName').value.trim(),p_description:document.getElementById('adminSkillDescription').value.trim(),p_category:document.getElementById('adminSkillCategory').value,p_allowed_divinities:[...document.querySelectorAll('#adminSkillDivinityOptions input:checked')].map(x=>x.value),p_max_level:Number(document.getElementById('adminSkillMax').value),p_level_costs:parseJsonField(document.getElementById('adminSkillCosts').value,'Custos'),p_prerequisites:[],p_reason:document.getElementById('adminSkillReason').value.trim()};
+    const args={p_name:document.getElementById('adminSkillName').value.trim(),p_description:document.getElementById('adminSkillDescription').value.trim(),p_category:document.getElementById('adminSkillCategory').value,p_allowed_divinities:[...document.querySelectorAll('#adminSkillDivinityOptions input:checked')].map(x=>x.value),p_max_level:Number(document.getElementById('adminSkillMax').value),p_level_costs:(()=>{const category=document.getElementById('adminSkillCategory').value;const defaults=skillCostPresets[category]||skillCostPresets.common;const exceptional=document.getElementById('adminSkillExceptional').checked;const costs={};for(let i=1;i<=Number(document.getElementById('adminSkillMax').value);i++){costs[String(i)]=exceptional?Number(document.getElementById('skillCost'+i).value):defaults[i-1];}return costs;})(),p_prerequisites:[],p_reason:document.getElementById('adminSkillReason').value.trim()};
     if(args.p_reason.length<3)throw new Error('Informe uma justificativa com pelo menos 3 caracteres.');
     const {error}=id?await supabaseClient.rpc('admin_update_skill',{p_skill_id:id,...args}):await supabaseClient.rpc('admin_create_skill',args);
     if(error)throw error;
@@ -789,6 +855,13 @@ document.getElementById('adminSkillMode')?.addEventListener('click',async()=>{
   const {error}=await supabaseClient.rpc('admin_set_skill_progression_mode',{p_skill_id:id,p_progression_mode:mode,p_reason:reason.trim()});
   if(error){setAdminSkillStatus(error.message,true);return;}setAdminSkillStatus('Modo de progressão alterado para '+mode+'.');await loadSkillCatalog();
 });
+
+document.getElementById('adminGrantSkillForm')?.addEventListener('submit',async e=>{
+ e.preventDefault();const reason=document.getElementById('adminGrantSkillReason').value.trim();
+ const {error}=await supabaseClient.rpc('admin_grant_character_skill',{p_character_id:document.getElementById('adminGrantSkillCharacter').value,p_skill_id:document.getElementById('adminGrantSkillChoice').value,p_level:Number(document.getElementById('adminGrantSkillLevel').value),p_reason:reason});
+ document.getElementById('adminGrantSkillStatus').textContent=error?'Não foi possível distribuir a habilidade: '+error.message:'Habilidade distribuída com sucesso.';
+ if(!error)e.target.reset();
+});
 document.getElementById('adminItemForm')?.addEventListener('submit',async e=>{
   e.preventDefault();const characterId=document.getElementById('adminItemCharacter').value;
   const item=inventoryCatalog.find(x=>x.id===document.getElementById('adminItemCatalogChoice').value);
@@ -807,7 +880,37 @@ function initAdminDivinityOptions(){
  const el=document.getElementById('adminSkillDivinityOptions');if(!el)return;
  el.innerHTML=divineParentOptions.map(v=>`<label><input type="checkbox" value="${escapeHtml(v)}"> ${escapeHtml(v)}</label>`).join('');
 }
+
 initAdminDivinityOptions();
+const skillCostPresets={innate:[0,20,30,50,70],common:[20,30,50],rare:[80,50,80,120,180]};
+function applySkillCostMode(){
+ const max=Number(document.getElementById('adminSkillMax').value||5);
+ for(let i=1;i<=5;i++){const cell=document.getElementById('skillCost'+i)?.parentElement;if(cell)cell.style.display=i<=max?'block':'none';}
+ const category=document.getElementById('adminSkillCategory').value;
+ const exceptional=document.getElementById('adminSkillExceptional').checked;
+ const values=skillCostPresets[category]||skillCostPresets.common;
+ const fields=document.getElementById('adminSkillCostFields');
+ fields.classList.toggle('hidden',!exceptional);
+ document.getElementById('skillCostExplanation').textContent=exceptional?'Informe os custos personalizados de cada nível.':'Custos padrão da categoria: '+values.map((v,i)=>`N${i+1}: ${v}`).join(' · ');
+ if(!exceptional) values.forEach((v,i)=>{const el=document.getElementById('skillCost'+(i+1));if(el)el.value=v;});
+}
+document.getElementById('adminSkillCategory')?.addEventListener('change',()=>{
+ const cat=document.getElementById('adminSkillCategory').value;
+ document.getElementById('adminSkillMax').value=cat==='common'?'3':'5';
+ applySkillCostMode();
+});
+document.getElementById('adminSkillExceptional')?.addEventListener('change',applySkillCostMode);
+document.getElementById('adminSkillMax')?.addEventListener('input',applySkillCostMode);
+applySkillCostMode();
+function setAdminSection(section){
+ document.querySelectorAll('[data-admin-target]').forEach(b=>b.classList.toggle('active',b.dataset.adminTarget===section));
+ document.querySelectorAll('.admin-section').forEach(el=>el.classList.toggle('admin-section-active',el.dataset.adminSection===section));
+ document.querySelectorAll('[data-admin-subsection]').forEach(el=>el.classList.toggle('active',el.dataset.adminSubsection===section));
+ if(section==='item-distribute')document.getElementById('adminItemManagement').classList.add('admin-section-active');
+}
+document.querySelectorAll('[data-admin-target]').forEach(b=>b.addEventListener('click',()=>setAdminSection(b.dataset.adminTarget)));
+setAdminSection('kleos');
+
 function updateRequirementTypeFields(){
  const isAttribute=document.getElementById('adminRequirementType').value==='attribute';
  document.getElementById('adminRequirementAttributeFields').classList.toggle('hidden',!isAttribute);
