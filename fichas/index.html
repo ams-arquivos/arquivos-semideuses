@@ -474,6 +474,24 @@ a{color:inherit;text-decoration:none}button,input{font:inherit}.shell{width:min(
 .attribute-purchase-card button{margin-top:auto}
 .attribute-purchase-card button:disabled{opacity:.55;cursor:not-allowed}
 @media(max-width:600px){.attribute-purchase-header{grid-template-columns:1fr}.attribute-balance{grid-column:auto}}
+/* Compêndio: divindades e apresentação de itens */
+.skill-divinity-list{display:flex;flex-wrap:wrap;gap:5px;margin-top:8px}
+.skill-divinity-chip{display:inline-flex;align-items:center;padding:3px 8px;border-radius:999px;background:#f1e5d6;border:1px solid #ddc8ae;color:#59465a;font-size:9px;font-weight:700;letter-spacing:.25px;line-height:1.3}
+.skill-compact-footer{display:none!important}
+.admin-item-image-preview-wrap{margin-top:8px}
+#adminCatalogItemImagePreview{width:112px;height:112px;object-fit:cover;border:1px solid #c9ad8d;border-radius:10px;background:#f4eadc}
+.catalog-item-detail-layout{display:grid;grid-template-columns:minmax(210px,34%) minmax(0,1fr);gap:24px;align-items:start;padding:22px;border-radius:16px;background:linear-gradient(145deg,#49334f,#38253e);color:#fff8ef}
+.catalog-item-detail-visual{display:flex;flex-direction:column;align-items:center;gap:10px;min-width:0}
+.catalog-item-detail-image{width:100%;max-width:260px;aspect-ratio:1/1;object-fit:cover;border:1px solid rgba(232,207,169,.8);border-radius:12px;background:#211827;box-shadow:0 5px 18px rgba(0,0,0,.22)}
+.catalog-item-no-image{display:grid;place-items:center;color:#e6d5bd;font-size:13px}
+.catalog-item-detail-visual h2{margin:3px 0 0;text-align:center;font-family:Cinzel,serif;font-size:23px;color:#fff4df}
+.catalog-item-detail-visual .catalog-item-type{padding:4px 10px;border-radius:999px;background:#f1e5d6;color:#58445a;font-size:9px;font-weight:800;letter-spacing:.5px;text-transform:uppercase}
+.catalog-item-detail-info{display:flex;flex-direction:column;gap:13px;min-width:0;padding-top:5px}
+.catalog-item-detail-info p{margin:0;line-height:1.65;color:#f6eadd;font-size:13px}
+.catalog-item-detail-info strong{color:#fff4df}
+.catalog-item-detail-info h3{margin:0 0 2px;color:#f5dfbf;font:600 14px Cinzel,serif}
+.catalog-item-detail-info .catalog-item-strength-note{font-size:11px;color:#dbc9d7}
+@media(max-width:640px){.catalog-item-detail-layout{grid-template-columns:1fr;gap:18px;padding:16px}.catalog-item-detail-image{max-width:220px}.catalog-item-detail-info{border-top:1px solid rgba(255,255,255,.15);padding-top:16px}}
 </style>
 </head>
 <body>
@@ -647,7 +665,7 @@ a{color:inherit;text-decoration:none}button,input{font:inherit}.shell{width:min(
 <label for="adminCatalogItemName">Nome do item</label><input id="adminCatalogItemName" required>
 <label for="adminCatalogItemCategory">Categoria</label><select id="adminCatalogItemCategory"><option value="artifact">Artefato</option><option value="special_equipment">Equipamento especial</option></select>
 <label for="adminCatalogItemDescription">Descrição</label><textarea id="adminCatalogItemDescription"></textarea>
-<label for="adminCatalogItemImage">URL da imagem (opcional)</label><input id="adminCatalogItemImage" type="url">
+<label for="adminCatalogItemImageMode">Imagem do item</label><select id="adminCatalogItemImageMode"><option value="upload">Enviar arquivo do computador</option><option value="url">Usar URL externa</option></select><div id="adminCatalogItemUploadWrap"><input id="adminCatalogItemFile" type="file" accept="image/jpeg,image/png,image/webp,image/gif"><small class="admin-field-help">Imagem quadrada (1:1), recomendação 1024 × 1024 px. JPEG, PNG, WebP ou GIF, até 5 MB.</small></div><div id="adminCatalogItemUrlWrap" class="hidden"><input id="adminCatalogItemImage" type="url" placeholder="https://..."></div><div class="admin-item-image-preview-wrap"><img id="adminCatalogItemImagePreview" class="hidden" alt="Prévia da imagem do item"></div>
 <label for="adminCatalogItemOrigin">Origem (opcional)</label><input id="adminCatalogItemOrigin">
 <label for="adminCatalogItemEffects">Efeitos (opcional)</label><textarea id="adminCatalogItemEffects"></textarea>
 <label for="adminCatalogItemRequiredStrength">Força mínima (FOR) — opcional</label><input id="adminCatalogItemRequiredStrength" type="number" min="1" max="100" step="1" placeholder="Ex.: 3"><small class="admin-field-help">Informativo: não impede a distribuição do item. O organizador decide se o personagem pode utilizá-lo e se haverá penalidade.</small>
@@ -1136,9 +1154,9 @@ const levels=levelNumbers.map(level=>{
  const button=ownedLevel!==null?'':already?'<button class="level-buy-button" disabled>Adquirido</button>':canBuy?`<button class="level-buy-button" data-buy-skill-level="${level}">Comprar nível ${level}</button>`:`<button class="level-buy-button" disabled>Compre o nível anterior</button>`;
  return `<article class="catalog-level-card"><div class="catalog-level-heading"><h4>Nível ${level}</h4>${button}</div><p>${escapeHtml(desc)}</p><div class="catalog-level-requirements"><small>Pré-requisitos</small><div>${reqMarkup}</div></div><small class="catalog-level-cost">Custo: ${cost===undefined?'Não informado':escapeHtml(cost)+' Kleos'}</small></article>`;
 }).join('');
-root.innerHTML=`<div class="catalog-detail-heading"><span class="skill-category">${({innate:'Inata',common:'Comum',rare:'Rara'})[x.category]||x.category}</span><span class="skill-nature ${x.skill_type==='passive'?'passive':'active'}">${x.skill_type==='passive'?'Passiva':'Ativa'}</span><h2>${escapeHtml(x.name)}</h2><p>${escapeHtml(x.description||'Sem descrição cadastrada.')}</p><p><strong>Progenitores:</strong> ${escapeHtml((x.allowed_divinities||[]).join(', ')||'Sem restrição')}</p></div><h3>${ownedLevel===null?'Progressão por nível':'Nível atual do personagem'}</h3><div class="catalog-level-list">${levels}</div>${ownedLevel===null&&ownCharacter?'':'<p class="catalog-buy-note">Para comprar, é necessário ter um personagem aprovado vinculado à sua conta.</p>'}<h3>Quem possui</h3><div class="catalog-owner-list">${ownerHtml}</div>`;
+root.innerHTML=`<div class="catalog-detail-heading"><span class="skill-category">${({innate:'Inata',common:'Comum',rare:'Rara'})[x.category]||x.category}</span><span class="skill-nature ${x.skill_type==='passive'?'passive':'active'}">${x.skill_type==='passive'?'Passiva':'Ativa'}</span><h2>${escapeHtml(x.name)}</h2><p>${escapeHtml(x.description||'Sem descrição cadastrada.')}</p><div><strong>Podem utilizar:</strong><div class="skill-divinity-list">${(x.allowed_divinities||[]).length?(x.allowed_divinities||[]).map(d=>`<span class="skill-divinity-chip">${escapeHtml(d)}</span>`).join(''):'<span class="skill-divinity-chip">Livre</span>'}</div></div></div><h3>${ownedLevel===null?'Progressão por nível':'Nível atual do personagem'}</h3><div class="catalog-level-list">${levels}</div>${ownedLevel===null&&ownCharacter?'':'<p class="catalog-buy-note">Para comprar, é necessário ter um personagem aprovado vinculado à sua conta.</p>'}<h3>Quem possui</h3><div class="catalog-owner-list">${ownerHtml}</div>`;
  if(ownedLevel===null)root.querySelectorAll('[data-buy-skill-level]').forEach(button=>button.addEventListener('click',()=>purchaseSkill(id)));
- }else{const x=publicItemRows.find(v=>v.id===id)||inventoryCatalog.find(v=>v.id===id);if(!x)return;const {data:owners}=await supabaseClient.from('character_inventory').select('character_id,quantity,characters(name,divine_parent,status)').eq('item_name',x.name);const ownerHtml=(owners||[]).filter(v=>['approved','dead'].includes(v.characters?.status)).map(v=>`<div class="catalog-owner"><strong>${escapeHtml(v.characters.name)}</strong><span>${escapeHtml(v.characters.divine_parent||'')} · quantidade ${v.quantity}</span></div>`).join('')||'<p class="catalog-empty">Nenhum personagem possui este item.</p>';root.innerHTML=`<div class="catalog-detail-heading">${x.image_url?`<img class="catalog-detail-image" src="${escapeHtml(x.image_url)}" alt="${escapeHtml(x.name)}">`:'<div class="catalog-detail-image catalog-no-image">Sem imagem</div>'}<span class="skill-category">${escapeHtml(x.category==='artifact'?'Artefato':'Equipamento especial')}</span><h2>${escapeHtml(x.name)}</h2><p>${escapeHtml(x.description||'Sem descrição cadastrada.')}</p><p><strong>Origem:</strong> ${escapeHtml(x.origin||'Não informada')}</p><p><strong>Efeitos:</strong> ${escapeHtml(x.effects||'Não informados')}</p><p><strong>Força mínima (FOR):</strong> ${x.required_strength?`Nível ${escapeHtml(x.required_strength)}`:'Não exigida'}</p><p class="dash-muted">A exigência é informativa. A autorização de uso e eventuais penalidades ficam a critério do organizador.</p></div><h3>Quem possui</h3><div class="catalog-owner-list">${ownerHtml}</div>`;}}
+ }else{const x=publicItemRows.find(v=>v.id===id)||inventoryCatalog.find(v=>v.id===id);if(!x)return;const {data:owners}=await supabaseClient.from('character_inventory').select('character_id,quantity,characters(name,divine_parent,status)').eq('item_name',x.name);const ownerHtml=(owners||[]).filter(v=>['approved','dead'].includes(v.characters?.status)).map(v=>`<div class="catalog-owner"><strong>${escapeHtml(v.characters.name)}</strong><span>${escapeHtml(v.characters.divine_parent||'')} · quantidade ${v.quantity}</span></div>`).join('')||'<p class="catalog-empty">Nenhum personagem possui este item.</p>';root.innerHTML=`<div class="catalog-item-detail-layout"><aside class="catalog-item-detail-visual">${x.image_url?`<img class="catalog-item-detail-image" src="${escapeHtml(x.image_url)}" alt="${escapeHtml(x.name)}">`:'<div class="catalog-item-detail-image catalog-item-no-image">Sem imagem</div>'}<h2>${escapeHtml(x.name)}</h2><span class="catalog-item-type">${escapeHtml(x.category==='artifact'?'Artefato':'Equipamento especial')}</span></aside><div class="catalog-item-detail-info"><h3>Informações do item</h3><p>${escapeHtml(x.description||'Sem descrição cadastrada.')}</p><p><strong>Origem:</strong> ${escapeHtml(x.origin||'Não informada')}</p><p><strong>Efeitos:</strong> ${escapeHtml(x.effects||'Não informados')}</p><p><strong>Força mínima (FOR):</strong> ${x.required_strength?`Nível ${escapeHtml(x.required_strength)}`:'Não exigida'}</p><p class="catalog-item-strength-note">A exigência é informativa. A autorização de uso e eventuais penalidades ficam a critério do organizador.</p></div></div><h3>Quem possui</h3><div class="catalog-owner-list">${ownerHtml}</div>`;}}
 let publicItemRows=[];
 async function loadPublicItemCatalog(){const t=document.getElementById('itemsCatalog');if(!t)return;const {data,error}=await supabaseClient.from('item_catalog').select('id,name,description,category,image_url,origin,effects,required_strength,is_active').eq('is_active',true).order('name');if(error){t.innerHTML=`<p class="dash-muted">${escapeHtml(error.message)}</p>`;return;}publicItemRows=data||[];renderPublicItemCatalog();}
 function renderPublicItemCatalog(){const q=(document.getElementById('itemsSearch')?.value||'').trim().toLocaleLowerCase('pt-BR'),rows=publicItemRows.filter(x=>`${x.name} ${x.description||''}`.toLocaleLowerCase('pt-BR').includes(q)),t=document.getElementById('itemsCatalog');t.innerHTML=rows.length?rows.map(x=>`<button class="catalog-tile" type="button" data-item-detail="${x.id}">${x.image_url?`<img src="${escapeHtml(x.image_url)}" alt="">`:'<span class="catalog-tile-placeholder">✦</span>'}<strong>${escapeHtml(x.name)}</strong><small>${escapeHtml(x.category==='artifact'?'Artefato':'Equipamento especial')}</small></button>`).join(''):'<p class="dash-muted">Nenhum item encontrado.</p>';t.querySelectorAll('[data-item-detail]').forEach(b=>b.addEventListener('click',()=>showCatalogDetail('item',b.dataset.itemDetail)));}
@@ -1182,7 +1200,7 @@ function renderSkillCatalog() {
       <span class="skill-compact-tags"><span class="skill-category">${({innate:'Inata',common:'Comum',rare:'Rara'})[x.category]||escapeHtml(x.category||'')}</span><span class="skill-nature ${x.skill_type==='passive'?'passive':'active'}">${x.skill_type==='passive'?'Passiva':'Ativa'}</span></span>
       <strong>${escapeHtml(x.name)}</strong>
       <span class="skill-compact-description">${escapeHtml(x.description||'Sem descrição cadastrada.')}</span>
-      <span class="skill-compact-footer">Até nível ${escapeHtml(x.max_level??'—')} · Ver habilidade</span>
+      <span class="skill-divinity-list">${(x.allowed_divinities||[]).length?(x.allowed_divinities||[]).map(d=>`<span class="skill-divinity-chip">${escapeHtml(d)}</span>`).join(''):'<span class="skill-divinity-chip">Livre</span>'}</span>
     </button>`).join('')}</div>`;
   target.querySelectorAll('[data-skill-detail-open]').forEach(b=>b.addEventListener('click',()=>showCatalogDetail('skill',b.dataset.skillDetailOpen)));
 }
@@ -1428,14 +1446,50 @@ function renderInventoryCatalog(){
 }
 function resetCatalogItemForm(){
  ['adminCatalogItemId','adminCatalogItemName','adminCatalogItemDescription','adminCatalogItemImage','adminCatalogItemOrigin','adminCatalogItemEffects','adminCatalogItemRequiredStrength','adminCatalogItemReason'].forEach(id=>document.getElementById(id).value='');
- document.getElementById('adminCatalogItemCategory').value='artifact';document.getElementById('adminCatalogItemSave').textContent='Cadastrar item no catálogo';
+ document.getElementById('adminCatalogItemCategory').value='artifact';itemImageFile.value='';itemImageMode.value='upload';updateAdminItemImageMode();previewAdminItemImage('');document.getElementById('adminCatalogItemSave').textContent='Cadastrar item no catálogo';
 }
+
+const itemImageMode=document.getElementById('adminCatalogItemImageMode');
+const itemImageFile=document.getElementById('adminCatalogItemFile');
+const itemImageUrl=document.getElementById('adminCatalogItemImage');
+const itemImagePreview=document.getElementById('adminCatalogItemImagePreview');
+function updateAdminItemImageMode(){
+ const upload=itemImageMode.value==='upload';
+ document.getElementById('adminCatalogItemUploadWrap').classList.toggle('hidden',!upload);
+ document.getElementById('adminCatalogItemUrlWrap').classList.toggle('hidden',upload);
+}
+function previewAdminItemImage(url){
+ if(url){itemImagePreview.src=url;itemImagePreview.classList.remove('hidden');}
+ else{itemImagePreview.removeAttribute('src');itemImagePreview.classList.add('hidden');}
+}
+itemImageMode?.addEventListener('change',updateAdminItemImageMode);
+itemImageFile?.addEventListener('change',()=>{
+ const file=itemImageFile.files?.[0];if(!file)return;
+ if(file.size>5242880||!allowedImageTypes.includes(file.type)){itemImageFile.value='';previewAdminItemImage('');document.getElementById('adminItemStatus').textContent='Imagem inválida. Use JPEG, PNG, WebP ou GIF com até 5 MB.';return;}
+ previewAdminItemImage(URL.createObjectURL(file));
+});
+itemImageUrl?.addEventListener('input',()=>previewAdminItemImage(itemImageUrl.value.trim()));
+async function resolveAdminItemImage(existingUrl=''){
+ if(itemImageMode.value==='url'){
+  const url=itemImageUrl.value.trim();
+  if(url&&!/^https?:\/\//i.test(url))throw Error('Informe uma URL HTTP(S) válida para a imagem.');
+  return url||null;
+ }
+ const file=itemImageFile.files?.[0];if(!file)return existingUrl||null;
+ if(file.size>5242880||!allowedImageTypes.includes(file.type))throw Error('Imagem inválida. Use JPEG, PNG, WebP ou GIF com até 5 MB.');
+ const ext={'image/jpeg':'jpg','image/png':'png','image/webp':'webp','image/gif':'gif'}[file.type];
+ const path=`items/${currentUserId}/${crypto.randomUUID()}.${ext}`;
+ const {error}=await supabaseClient.storage.from('character-images').upload(path,file,{contentType:file.type,upsert:false});
+ if(error)throw Error('Falha no envio da imagem: '+error.message);
+ return supabaseClient.storage.from('character-images').getPublicUrl(path).data.publicUrl;
+}
+
 document.getElementById('adminCatalogItemReset')?.addEventListener('click',resetCatalogItemForm);
 document.getElementById('adminCatalogItemLoad')?.addEventListener('click',()=>{
  const x=inventoryCatalog.find(v=>v.id===document.getElementById('adminCatalogItemSelect').value);if(!x)return;
  document.getElementById('adminCatalogItemId').value=x.id;document.getElementById('adminCatalogItemName').value=x.name||'';
  document.getElementById('adminCatalogItemCategory').value=x.category;document.getElementById('adminCatalogItemDescription').value=x.description||'';
- document.getElementById('adminCatalogItemImage').value=x.image_url||'';document.getElementById('adminCatalogItemOrigin').value=x.origin||'';
+ document.getElementById('adminCatalogItemImage').value=x.image_url||'';itemImageMode.value='url';itemImageFile.value='';updateAdminItemImageMode();previewAdminItemImage(x.image_url||'');document.getElementById('adminCatalogItemOrigin').value=x.origin||'';
  document.getElementById('adminCatalogItemEffects').value=x.effects||'';document.getElementById('adminCatalogItemRequiredStrength').value=x.required_strength??'';document.getElementById('adminCatalogItemReason').value='';
  document.getElementById('adminCatalogItemSave').textContent='Salvar alterações';
 });
@@ -1445,7 +1499,7 @@ document.getElementById('adminCatalogItemForm')?.addEventListener('submit',async
  const strengthRaw=val('adminCatalogItemRequiredStrength');
  const requiredStrength=strengthRaw===''?null:Number(strengthRaw);
  if(requiredStrength!==null&&(!Number.isInteger(requiredStrength)||requiredStrength<1||requiredStrength>100)){document.getElementById('adminItemStatus').textContent='A FOR mínima deve ser um número inteiro entre 1 e 100.';return;}
- const args={p_name:val('adminCatalogItemName'),p_description:val('adminCatalogItemDescription')||null,p_category:val('adminCatalogItemCategory'),p_image_url:val('adminCatalogItemImage')||null,p_origin:val('adminCatalogItemOrigin')||null,p_effects:val('adminCatalogItemEffects')||null,p_reason:reason};
+ let imageUrl;try{imageUrl=await resolveAdminItemImage(id?inventoryCatalog.find(x=>x.id===id)?.image_url||'':'');}catch(imageError){document.getElementById('adminItemStatus').textContent=imageError.message;return;}const args={p_name:val('adminCatalogItemName'),p_description:val('adminCatalogItemDescription')||null,p_category:val('adminCatalogItemCategory'),p_image_url:imageUrl,p_origin:val('adminCatalogItemOrigin')||null,p_effects:val('adminCatalogItemEffects')||null,p_reason:reason};
  let itemId=id;
  let result;
  if(id){result=await supabaseClient.rpc('admin_update_catalog_item',{p_item_id:id,...args});}
