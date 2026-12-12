@@ -595,7 +595,38 @@ body:before{content:"";position:fixed;inset:0;z-index:-1;background:linear-gradi
 </section>
 <section class="page" id="page-bestiario"><div class="kicker">Criaturas</div><h2>Bestiário</h2><p class="lead">Registros das criaturas, monstros e seres que habitam o mundo mitológico.</p></section>
 <section class="page" id="page-arsenal"><div class="kicker">Equipamentos</div><h2>Arsenal</h2><p class="lead">Armas, armaduras, artefatos e equipamentos disponíveis aos semideuses.</p></section>
-<section class="page" id="page-habilidades"><div class="kicker">Poderes</div><h2>Habilidades</h2><p class="lead">Índice para consultar habilidades, poderes e suas respectivas descrições.</p></section>
+<section class="page system-detail-page skills-page" id="page-habilidades">
+<div class="kicker">Poderes</div>
+<h2>Habilidades</h2>
+<p class="lead">As habilidades representam as capacidades divinas, reflexos biológicos e técnicas aprendidas pelos semideuses durante sua estadia no acampamento. Elas estão divididas em três categorias principais: Inatas, Comuns e Raras, permitindo que cada semideus personalize seu estilo de combate e interpretação ao longo do tempo.</p>
+
+<div class="system-subheading"><h3>Pré-Requisitos e Custo de Evolução</h3></div>
+<div class="rules-copy">
+<p>Algumas habilidades (ou seus níveis mais avançados) podem exigir pré-requisitos de atributos, como um nível mínimo em Agilidade, Percepção ou Poder. Habilidades básicas ou de utilidade inicial não possuem pré-requisitos no Nível 1.</p>
+<p>Cada categoria possui uma dinâmica própria de custos em <strong>Kleos Disponível</strong>.</p>
+</div>
+
+<div class="system-subheading"><h3>Habilidades Inatas</h3></div>
+<div class="rules-copy"><p>O Nível 1 é gratuito (já desbloqueado na criação do personagem) e possuem o menor custo do jogo para evolução. Diferente das habilidades Gerais e Raras, estão dispostas na página de cada divindade/entidade.</p></div>
+<div class="table-wrap"><table class="rules-table cost-table"><thead><tr><th>Habilidades Inatas</th><th>Nível 1</th><th>Nível 2</th><th>Nível 3</th><th>Nível 4</th><th>Nível 5</th></tr></thead><tbody><tr><th>Custo em Kleos</th><td>0</td><td>20</td><td>30</td><td>50</td><td>70</td></tr></tbody></table></div>
+
+<div class="system-subheading"><h3>Habilidades Comuns</h3></div>
+<div class="rules-copy"><p>Exigem um custo inicial mais alto de liberação (Nível 1), mas suas evoluções seguem o custo mediano dos atributos. Possuem no máximo 3 níveis.</p></div>
+<div class="table-wrap"><table class="rules-table cost-table"><thead><tr><th>Habilidades Comuns</th><th>Nível 1</th><th>Nível 2</th><th>Nível 3</th><th>Nível 4</th><th>Nível 5</th></tr></thead><tbody><tr><th>Custo em Kleos</th><td>20</td><td>30</td><td>50</td><td>X</td><td>X</td></tr></tbody></table></div>
+
+<div class="system-subheading"><h3>Habilidades Raras</h3></div>
+<div class="rules-copy"><p>Possuem o custo mais elevado em Kleos para desbloqueio e aprimoramento, exigindo obrigatoriamente que o semideus possua o atributo Poder no Nível 3 ou superior. Além disso, algumas destas habilidades contam com um limite restrito de vagas para liberação no acampamento, podendo também exigir merecimento.</p></div>
+<div class="table-wrap"><table class="rules-table cost-table"><thead><tr><th>Habilidades Raras</th><th>Nível 1</th><th>Nível 2</th><th>Nível 3</th><th>Nível 4</th><th>Nível 5</th></tr></thead><tbody><tr><th>Custo em Kleos</th><td>80</td><td>50</td><td>80</td><td>120</td><td>180</td></tr></tbody></table></div>
+
+<div class="system-subheading"><h3>Compêndio de Habilidades</h3></div>
+<div class="rules-copy"><p>As habilidades disponíveis, suas respectivas categorias, custos em Kleos e níveis de progressão estão listados na página de fichas, onde podem ser consultados pelos jogadores, assim como ter seus níveis liberados.</p></div>
+
+<div class="system-subheading"><h3>Casos Excepcionais</h3></div>
+<div class="rules-copy">
+<p>Algumas habilidades, independentemente de sua categoria (Comum, Inata ou Rara), podem apresentar quantidade de níveis e custos de evolução diferentes do padrão. Essas exceções consideram a complexidade e a dificuldade de domínio de cada capacidade.</p>
+<p>O Controle da Névoa, por exemplo, é classificado como Comum por poder ser desenvolvido por qualquer semideus mediante treino e estudo. Entretanto, sua complexidade exige maior dedicação e domínio do que habilidades como a Perícia Básica em Luta Corporal, justificando uma progressão e custos próprios.</p>
+</div>
+</section>
 <section class="page" id="page-pantheon"><button aria-label="Fechar Panteão" class="pantheon-close" id="pantheonClose">×</button><div class="pantheon-head"><div><div class="kicker">O divino e o mortal</div><h2>Panteão</h2><p class="lead">Conheça as divindades e os seres mitológicos deste universo. Selecione uma categoria ou procure um nome.</p></div><label class="search"><input aria-label="Buscar divindade" id="search" placeholder="Buscar no Panteão..." type="search"/></label></div>
 <div class="filters" id="filters"><button class="filter active" data-filter="todos">Todos</button><button class="filter" data-filter="olimpianos">Deuses olímpicos</button><button class="filter" data-filter="outros">Outras divindades</button><button class="filter" data-filter="seres">Seres mitológicos</button></div><div class="gods" id="gods"></div><div class="empty" id="empty">Nenhum registro encontrado.</div></section>
 </div></main><footer>ARQUIVOS DOS SEMIDEUSES</footer></div>
