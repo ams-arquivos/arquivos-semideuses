@@ -486,6 +486,38 @@ body:before{content:"";position:fixed;inset:0;z-index:-1;background:linear-gradi
 .guide-copy .guide-table th{background:#ead9c5;color:#604652}
 @media(max-width:650px){.guide-grid{grid-template-columns:1fr;gap:13px;margin-top:23px}.guide-card{min-height:190px;padding:21px}.guide-card .system-card-title{font-size:18px}.guide-detail-page .guide-copy{font-size:13px}.guide-copy .guide-table{font-size:11.5px}.guide-copy .guide-table th,.guide-copy .guide-table td{padding:9px}}
 
+
+/* Página inicial — portal de entrada */
+.home-page{padding:0!important;background:transparent!important;border:0!important;box-shadow:none!important}
+.home-hero-art{display:block;width:100%;height:clamp(220px,34vw,390px);object-fit:cover;object-position:center 52%;border:1px solid #d2a16d;border-radius:13px;box-shadow:0 12px 30px rgba(54,31,43,.18)}
+.home-welcome{display:grid;grid-template-columns:minmax(0,1fr) minmax(260px,.9fr);gap:30px;align-items:center;margin:28px 0 38px}
+.home-welcome-copy p{color:#57494b;font:14px/1.9 Inter,Arial,sans-serif;margin:0 0 13px}
+.home-quote{display:inline-block;margin-top:5px;padding:9px 16px;border-left:3px solid #c47a4d;background:linear-gradient(90deg,#f0d7b7,transparent);color:#70424a;font:italic 600 14px/1.6 Cinzel,Georgia,serif}
+.home-section{margin:35px 0 0}
+.home-section-title{display:flex;align-items:center;gap:13px;margin:0 0 17px;padding-bottom:11px;border-bottom:1px solid rgba(177,132,98,.48);color:#654653;font:600 clamp(20px,2.3vw,24px)/1.35 Cinzel,Georgia,serif}
+.home-section-title:after{content:"";height:1px;flex:1;background:linear-gradient(90deg,#c49a76,transparent)}
+.home-archive-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.home-archive-card{display:flex;flex-direction:column;align-items:flex-start;min-height:150px;padding:17px 16px;border:1px solid #d9b58d;border-radius:11px;background:linear-gradient(145deg,rgba(255,250,239,.98),rgba(238,220,199,.97));color:#49334f;text-align:left;text-decoration:none;cursor:pointer;transition:.2s}
+.home-archive-card:hover{transform:translateY(-3px);border-color:#b98461;box-shadow:0 10px 22px rgba(75,48,54,.13)}
+.home-archive-icon{font:24px Cinzel;color:#a66d55;margin-bottom:9px}
+.home-archive-card strong{font:600 14px Cinzel,Georgia,serif;color:#49334f}
+.home-archive-card span:last-child{margin-top:6px;color:#6e6267;font:11px/1.6 Inter,Arial,sans-serif}
+.home-steps{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;counter-reset:steps}
+.home-step{display:flex;gap:12px;align-items:flex-start;padding:13px 14px;border-radius:10px;background:rgba(235,216,192,.48);color:#57494b;font:13px/1.7 Inter,Arial,sans-serif}
+.home-step:before{counter-increment:steps;content:counter(steps);flex:0 0 27px;height:27px;display:grid;place-items:center;border-radius:50%;background:#b96d45;color:#fff4e6;font:700 12px Inter}
+.home-faq{display:grid;gap:8px}
+.home-faq details{border:1px solid #d7b895;border-radius:9px;background:rgba(255,250,240,.75);overflow:hidden}
+.home-faq summary{padding:12px 15px;color:#59404a;font:600 12px/1.5 Inter,Arial,sans-serif;cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:12px}
+.home-faq summary::-webkit-details-marker{display:none}
+.home-faq summary:after{content:"＋";color:#a45f45;font-size:16px}
+.home-faq details[open] summary:after{content:"−"}
+.home-faq details p{margin:0;padding:0 15px 13px;color:#6e6267;font:12px/1.75 Inter,Arial,sans-serif}
+.home-faq-link{display:inline-flex;margin-top:12px;color:#98634f;font:700 11px Inter,Arial,sans-serif;text-decoration:none;text-transform:uppercase;letter-spacing:.4px}
+.home-faq-link:hover{text-decoration:underline}
+.home-footer-note{margin:34px 0 4px;padding:19px;border-top:1px solid #cda77e;text-align:center;color:#704c4c;font:italic 600 15px/1.7 Cinzel,Georgia,serif}
+@media(max-width:850px){.home-archive-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.home-welcome{grid-template-columns:1fr;gap:10px}}
+@media(max-width:620px){.home-hero-art{height:210px}.home-welcome{margin:22px 0 30px}.home-welcome-copy p{font-size:13px}.home-archive-grid,.home-steps{grid-template-columns:1fr 1fr}.home-archive-card{min-height:145px;padding:14px 12px}.home-archive-card strong{font-size:12px}.home-archive-card span:last-child{font-size:10.5px}.home-step{font-size:11.5px;padding:11px 9px}}
+
 </style>
 </head>
 <body><div class="sky"><div class="sun-disc"></div><div class="distant-ridge"></div><div class="pine-line"></div></div><div class="site">
@@ -513,7 +545,53 @@ body:before{content:"";position:fixed;inset:0;z-index:-1;background:linear-gradi
 </aside>
 <section class="hero" id="hero"><img alt="Arquivos dos Semideuses" class="site-title-art" src="titulo-arquivos-semideuses.png"/></section>
 <main class="panel"><div class="topline"></div><div class="inner">
-<section class="page active" id="page-inicio"><div class="kicker">Bem-vindo, semideus</div><h2>Os arquivos estão abertos.</h2><p class="lead">Este espaço reúne as informações necessárias para explorar o universo do RPG: suas histórias, regras, criaturas, equipamentos e divindades.</p><div class="welcome"><div class="note">Navegue pelas seções do menu para consultar os materiais do acampamento. No Panteão, você encontrará os deuses, seus domínios e os caminhos reservados aos seus descendentes.</div><div aria-label="Paisagem estilizada de montanhas ao pôr do sol" class="landscape"></div></div></section>
+<section class="page active home-page" id="page-inicio">
+<div class="kicker">Bem-vindo ao Acampamento Meio-Sangue</div>
+<h2>Os arquivos estão abertos.</h2>
+<img class="home-hero-art" src="inicio-acampamento.png" alt="Vista ilustrada do Acampamento Meio-Sangue ao pôr do sol, com chalés, arena de treinamento, lago e o Pinheiro do Sacrifício"/>
+<div class="home-welcome">
+<div class="home-welcome-copy">
+<p>Entre o mundo dos mortais e o domínio dos deuses, existe um lugar onde histórias extraordinárias começam.</p>
+<p>O Acampamento Meio-Sangue é o refúgio daqueles que carregam o sangue dos antigos deuses. Um lugar de treinamento, descobertas, rivalidades e amizades, onde jovens semideuses aprendem a compreender sua natureza e encontrar seu próprio caminho.</p>
+<div class="home-quote">Sua história começa aqui. O que fará com ela?</div>
+</div>
+<div class="note">Este portal reúne os registros do acampamento: sua história, suas regras, as criaturas do mundo mitológico, os equipamentos disponíveis e as divindades que dão origem aos semideuses. Explore os arquivos e encontre o caminho para começar sua jornada.</div>
+</div>
+<section class="home-section">
+<h3 class="home-section-title">Explore os arquivos</h3>
+<div class="home-archive-grid">
+<button class="home-archive-card" data-page="ambientacao" type="button"><span class="home-archive-icon">⌖</span><strong>Ambientação</strong><span>Conheça a história do mundo e o momento atual do Acampamento.</span></button>
+<button class="home-archive-card" data-page="guias" type="button"><span class="home-archive-icon">▤</span><strong>Guias</strong><span>Orientações para criar seu personagem e participar dos confrontos.</span></button>
+<button class="home-archive-card" data-page="sistemas" type="button"><span class="home-archive-icon">✥</span><strong>Sistemas</strong><span>Regras de progressão, atributos e utilização de Kleos.</span></button>
+<button class="home-archive-card" data-page="habilidades" type="button"><span class="home-archive-icon">✧</span><strong>Habilidades</strong><span>Capacidades inatas, comuns e raras dos semideuses.</span></button>
+<button class="home-archive-card" data-page="arsenal" type="button"><span class="home-archive-icon">⚔</span><strong>Arsenal</strong><span>Armas, armaduras e equipamentos disponíveis no acampamento.</span></button>
+<button class="home-archive-card" data-page="bestiario" type="button"><span class="home-archive-icon">♧</span><strong>Bestiário</strong><span>Monstros e criaturas mitológicas que habitam este mundo.</span></button>
+<button class="home-archive-card" data-page="pantheon" type="button"><span class="home-archive-icon">♜</span><strong>Panteão</strong><span>Conheça os deuses, seus domínios e suas linhagens.</span></button>
+<a class="home-archive-card" href="fichas/"><span class="home-archive-icon">✦</span><strong>Portal de Fichas</strong><span>Crie seu personagem, consulte habilidades e acompanhe sua ficha.</span></a>
+</div>
+</section>
+<section class="home-section">
+<h3 class="home-section-title">Por onde começar?</h3>
+<div class="home-steps">
+<div class="home-step">Leia a <strong>Ambientação</strong> para conhecer o cenário do RPG.</div>
+<div class="home-step">Consulte os <strong>Guias</strong> para entender a criação de personagens e o combate.</div>
+<div class="home-step">Explore o <strong>Panteão</strong> e escolha seu parentesco divino.</div>
+<div class="home-step">Acesse o <strong>Portal de Fichas</strong> e crie seu semideus.</div>
+</div>
+</section>
+<section class="home-section">
+<h3 class="home-section-title">Perguntas frequentes</h3>
+<div class="home-faq">
+<details><summary>Preciso conhecer Percy Jackson para participar?</summary><p>Não. A Ambientação e os Guias reúnem as informações necessárias para compreender o universo e participar do RPG.</p></details>
+<details><summary>Posso escolher qualquer deus como parente divino?</summary><p>A maioria dos deuses e entidades está disponível para escolha. Algumas linhagens possuem vagas restritas e seguem um processo interno de seleção, conforme explicado no Guia de Criação.</p></details>
+<details><summary>Quantos personagens posso criar?</summary><p>Cada jogador pode manter apenas um personagem ativo por vez.</p></details>
+<details><summary>Como meu personagem evolui?</summary><p>O desenvolvimento acontece por meio de Kleos, utilizado para aprimorar atributos e adquirir ou evoluir habilidades. Consulte a página Sistemas para conhecer os custos e regras.</p></details>
+<details><summary>Onde encontro as habilidades do meu personagem?</summary><p>O compêndio de habilidades fica disponível no Portal de Fichas. As habilidades inatas também podem ser consultadas na página da respectiva divindade no Panteão.</p></details>
+</div>
+<a class="home-faq-link" href="#" data-page="guias">Consultar os guias completos →</a>
+</section>
+<div class="home-footer-note">Toda grande jornada começa com um primeiro passo.</div>
+</section>
 <section class="page systems-page" id="page-guias">
 <div class="kicker">Orientação aos jogadores</div>
 <h2>Guias</h2>
@@ -797,7 +875,7 @@ document.getElementById("drawerClose").addEventListener("click",()=>setDrawer(fa
 shade.addEventListener("click",()=>setDrawer(false));
 document.addEventListener("keydown",e=>{if(e.key==="Escape")setDrawer(false)});
 document.querySelectorAll(".nav-link").forEach(x=>x.addEventListener("click",()=>{page(x.dataset.page);setDrawer(false)}));
-document.querySelectorAll(".system-card, .system-back, .guide-card").forEach(x=>x.addEventListener("click",()=>page(x.dataset.page)));
+document.querySelectorAll(".system-card, .system-back, .guide-card, .home-archive-card, .home-faq-link").forEach(x=>x.addEventListener("click",()=>page(x.dataset.page)));
 document.getElementById("pantheon").addEventListener("click",()=>{page("pantheon");setDrawer(false)});document.getElementById("pantheonClose").addEventListener("click",()=>page("inicio"));
 document.getElementById("filters").addEventListener("click",e=>{const b=e.target.closest("[data-filter]");if(!b)return;filter=b.dataset.filter;document.querySelectorAll(".filter").forEach(x=>x.classList.toggle("active",x===b));render()});document.getElementById("search").addEventListener("input",render);grid.addEventListener("click",e=>{const c=e.target.closest("[data-god]");if(c)alert("A página individual de "+c.dataset.god+" será desenvolvida na próxima etapa.")});render();
 </script></body></html>
