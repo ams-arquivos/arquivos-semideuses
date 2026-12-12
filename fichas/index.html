@@ -338,6 +338,11 @@ a{color:inherit;text-decoration:none}button,input{font:inherit}.shell{width:min(
 #openRequirementEditor{margin:12px 0}
 @media(max-width:650px){.divinity-options{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
 
+
+.sheet-edit-actions{display:flex;justify-content:flex-end;align-items:center;gap:10px;flex-wrap:wrap;margin-top:18px;padding-top:14px;border-top:1px solid #dfc8a7}
+.sheet-delete-button{background:#7b3f49!important;color:#fff4e8!important;border:1px solid #a86c6d!important}
+.sheet-delete-button:hover{background:#63313b!important}
+.sheet-delete-button:disabled{opacity:.6;cursor:wait}
 </style>
 </head>
 <body>
@@ -1190,8 +1195,29 @@ async function openCharacterSheet(id){
    <section class="sheet-section sheet-list" data-section="skills">${skillHtml}</section><section class="sheet-section sheet-list" data-section="inventory">${itemHtml}</section>
   </div></div>`;
  if(c.owner_id===currentUserId&&['draft','rejected','approved'].includes(c.status)){const edit=document.createElement('button');edit.className='btn sheet-edit-button';edit.type='button';edit.dataset.editCharacter=c.id;edit.textContent=c.status==='approved'?'Editar imagem e história':'Editar ficha';const actions=document.createElement('div');actions.className='sheet-edit-actions';actions.appendChild(edit);content.appendChild(actions);}
+ if(currentUserRole==='admin'){
+  const actions=content.querySelector('.sheet-edit-actions')||document.createElement('div');
+  actions.className='sheet-edit-actions';
+  if(!actions.isConnected)content.appendChild(actions);
+  const del=document.createElement('button');del.className='btn sheet-delete-button';del.type='button';del.textContent='Excluir personagem';del.addEventListener('click',()=>deleteCharacterAsAdmin(c));actions.appendChild(del);
+ }
  content.querySelectorAll('[data-section]').forEach(x=>{x.style.display=x.classList.contains('active')?(x.dataset.section==='skills'||x.dataset.section==='inventory'?'grid':'block'):'none';});
  content.querySelectorAll('[data-tab]').forEach(b=>b.addEventListener('click',()=>{content.querySelectorAll('[data-tab]').forEach(x=>x.classList.toggle('active',x===b));content.querySelectorAll('[data-section]').forEach(x=>{const active=x.dataset.section===b.dataset.tab;x.classList.toggle('active',active);x.style.display=active?(x.dataset.section==='skills'||x.dataset.section==='inventory'?'grid':'block'):'none';});}));
+}
+async function deleteCharacterAsAdmin(character){
+ const name=character.name||'este personagem';
+ if(!confirm(`Tem certeza de que deseja excluir "${name}"? Esta ação não poderá ser desfeita.`))return;
+ const button=document.querySelector('.sheet-delete-button');if(button){button.disabled=true;button.textContent='Excluindo...';}
+ const {data,error}=await supabaseClient.rpc('admin_delete_character',{p_character_id:character.id});
+ if(error){alert('Não foi possível excluir o personagem: '+error.message);if(button){button.disabled=false;button.textContent='Excluir personagem';}return;}
+ if(data&&typeof data==='object'&&(data.success===false||data.error)){
+  alert(data.message||data.error||'O banco não confirmou a exclusão.');
+  if(button){button.disabled=false;button.textContent='Excluir personagem';}
+  return;
+ }
+ closeOverlay('sheetOverlay');
+ await loadGallery();
+ alert(data?.message||'Personagem excluído com sucesso.');
 }
 function setWizardStep(step){wizardStep=Math.max(0,Math.min(3,step));document.querySelectorAll('.wizard-step').forEach(s=>s.classList.toggle('hidden',Number(s.dataset.step)!==wizardStep));document.querySelectorAll('#wizardProgress span').forEach((s,i)=>s.classList.toggle('done',i<=wizardStep));document.getElementById('wizardBack').disabled=wizardStep===0;document.getElementById('wizardNext').textContent=wizardStep===3?(editingStatus==='approved'?'Salvar alterações':'Enviar ficha'):'Continuar';if(wizardStep===3)renderCharacterReview();}
 function renderCharacterReview(){const fields=[['Nome',charName.value],['Idade',charAge.value],['Cidade',charCity.value],['País',charCountry.value],['Alinhamento',charAlignment.value],['Progenitor divino',charParent.value],['Falha fatal',charFlaw.value],['Contas',charBeads.value],['Imagem',charImageMode.value==='url'?charImageUrl.value:(charImageFile.files[0]?.name||'Arquivo não selecionado')],['História',charHistory.value||'Não informada']];document.getElementById('characterReview').innerHTML=fields.map(([k,v])=>`<div><strong>${escapeHtml(k)}:</strong> ${escapeHtml(v||'—')}</div>`).join('');}
