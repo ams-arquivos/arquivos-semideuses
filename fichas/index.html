@@ -309,6 +309,35 @@ a{color:inherit;text-decoration:none}button,input{font:inherit}.shell{width:min(
 #skillsCatalog{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px}.skill-card{border:1px solid #b99a70!important;border-radius:12px!important;background:linear-gradient(150deg,#3b2a42,#271d31)!important;color:#f1e2c9!important;box-shadow:0 7px 18px #21162920}.skill-card h3{color:#f0d9b7!important}.skill-card p,.skill-card .skill-detail{color:#e6d7c4!important}.skill-card .skill-category,.skill-card .skill-level-cap{color:#e6c48e!important}.skill-card .skill-costs{color:#e4c99e!important}
 @media(max-width:600px){.level-description-fields{grid-template-columns:1fr}.catalog-owner{flex-direction:column}}
 
+
+#sheetOverlay .overlay-panel{background:#f5ead9!important;border:2px solid #b58b59!important;box-shadow:0 0 0 4px #3b2946,0 0 0 6px #c59b68,0 24px 80px #1a102c99!important}
+#sheetOverlay .overlay-head{background:linear-gradient(90deg,#33243e,#49334c)!important;border-bottom:1px solid #b58b59!important}
+#sheetOverlay .overlay-head h2{color:#f4dfba!important}
+#sheetOverlay .overlay-body{background:linear-gradient(145deg,#fff7e9,#f2e2cb)!important;color:#49364d!important}
+#sheetOverlay .sheet-profile{background:linear-gradient(155deg,#3a2944,#261b32)!important;border:1px solid #b58b59!important}
+#sheetOverlay .sheet-info-card,#sheetOverlay .attribute-row,#sheetOverlay .sheet-prose,#sheetOverlay .sheet-list .dash-item{background:#fff8ec!important;border:1px solid #dfc8a7!important;color:#49364d!important;box-shadow:0 5px 15px #4a34400c!important}
+#sheetOverlay .sheet-info-card h3,#sheetOverlay .sheet-block-title{color:#684b61!important}
+#sheetOverlay .sheet-fact{background:#f7eddf!important;border:1px solid #e4d1b4!important}
+#sheetOverlay .sheet-fact small{color:#967452!important}#sheetOverlay .sheet-fact strong{color:#49364d!important}
+#sheetOverlay .attribute-code{color:#694d65!important}#sheetOverlay .attribute-bars i{background:#e8dccb!important}#sheetOverlay .attribute-bars i.filled{background:linear-gradient(90deg,#c18b56,#e2bd7f)!important}
+#sheetOverlay .sheet-prose{color:#554451!important}#sheetOverlay .sheet-list .dash-item strong{color:#694d65!important}#sheetOverlay .sheet-list .dash-muted{color:#786779!important}
+#sheetOverlay .sheet-tabs button{background:#4b3650!important;color:#f8e9d0!important;border:1px solid #b58b59!important}#sheetOverlay .sheet-tabs button.active{background:linear-gradient(130deg,#78556b,#9b705b)!important;color:#fff5e5!important;border-color:#cba36d!important}
+#sheetOverlay .sheet-status{background:none!important;border:0!important;padding:0!important;font:inherit!important;font-weight:800!important;color:#34784c!important;box-shadow:none!important}
+#sheetOverlay .sheet-status.dead{color:#55505a!important}#sheetOverlay .sheet-status.pending{color:#a36f37!important}
+.divinity-picker{padding:16px 17px!important;border:1px solid #d8c19e!important;border-radius:14px!important;background:linear-gradient(145deg,#fff9ee,#f3e7d4)!important;box-shadow:inset 0 1px #fff}
+.divinity-picker>strong{display:block;font:700 13px Cinzel!important;color:#60465e!important;letter-spacing:.4px}
+.divinity-picker>p{margin:6px 0 12px!important;line-height:1.55}
+.divinity-options{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:7px!important}
+.divinity-options label{display:flex!important;align-items:center!important;gap:9px!important;min-height:36px;padding:7px 10px;border:1px solid #e4d2b8;border-radius:8px;background:#fffaf2;color:#554451!important;font-size:11px!important;line-height:1.3;cursor:pointer}
+.divinity-options label:has(input:checked){background:#eee0c9;border-color:#b58b59;color:#49364d!important;box-shadow:inset 3px 0 #b58b59}
+.divinity-options input{appearance:none;width:15px;height:15px;flex:0 0 15px;margin:0;border:1.5px solid #a98b6b;border-radius:4px;background:#fff}
+.divinity-options input:checked{background:#76566e;border-color:#76566e;box-shadow:inset 0 0 0 3px #fff}
+.requirement-editor-panel{margin-top:12px;padding:16px;border:1px solid #d8c19e;border-radius:12px;background:linear-gradient(145deg,#fff9ee,#f4e8d6);box-shadow:0 5px 15px #49364d0d}
+.requirement-editor-panel h4{margin-top:0}.requirement-editor-panel label{display:block;margin:10px 0 5px;font-size:11px;font-weight:700;color:#654d61}
+.requirement-editor-panel select,.requirement-editor-panel input{width:100%;min-height:38px;padding:8px 10px;border:1px solid #d8c2a6;border-radius:8px;background:#fffaf3;color:#49364d}
+#openRequirementEditor{margin:12px 0}
+@media(max-width:650px){.divinity-options{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
+
 </style>
 </head>
 <body>
@@ -424,24 +453,22 @@ a{color:inherit;text-decoration:none}button,input{font:inherit}.shell{width:min(
 <div class="dash-row"><button class="btn btn-dark" type="submit" id="adminSkillSave">Cadastrar habilidade</button><button class="btn btn-outline" type="button" id="adminSkillReset">Limpar</button></div>
 </form>
 <div class="skill-requirements-editor">
-<h4>Requisitos cadastrados</h4>
+<h4>Pré-requisitos</h4><p class="dash-muted">Uma habilidade pode exigir atributos e outras habilidades ao mesmo tempo. Cadastre cada exigência separadamente.</p>
+<button type="button" class="btn btn-dark" id="openRequirementEditor">＋ Adicionar pré-requisito</button>
+<div id="requirementEditorPanel" class="requirement-editor-panel hidden"><h4>Novo pré-requisito</h4>
 <p class="dash-muted">Selecione uma habilidade cadastrada. Os requisitos aparecem agrupados por nível. Você pode adicionar quantos requisitos precisar: atributos, outras habilidades ou ambos no mesmo nível.</p>
 <div id="adminSkillRequirementsList"></div>
 <form id="adminSkillRequirementForm" class="dash-form">
 <input id="adminRequirementId" type="hidden">
 <label for="adminRequirementTarget">Nível da habilidade que terá o requisito</label><select id="adminRequirementTarget"><option value="1">Nível 1</option><option value="2">Nível 2</option><option value="3">Nível 3</option><option value="4">Nível 4</option><option value="5">Nível 5</option></select>
 <div class="requirement-type-intro"><strong>Esta habilidade pode exigir os dois tipos de requisito.</strong><p>Adicione cada exigência separadamente. Por exemplo, para liberar o nível 3, você pode cadastrar um requisito de atributo e outro de habilidade; os dois serão exigidos.</p></div>
-<div class="requirement-type-picker" role="group" aria-label="Tipo de requisito">
-<button type="button" class="active" data-requirement-kind="attribute">＋ Requisito de atributo</button>
-<button type="button" data-requirement-kind="skill">＋ Requisito de outra habilidade</button>
-</div>
-<select id="adminRequirementType" aria-label="Tipo de requisito" class="requirement-type-hidden"><option value="attribute">Atributo</option><option value="skill">Outra habilidade</option></select>
-<div id="adminRequirementAttributeFields"><label for="adminRequirementAttribute">Atributo exigido</label><select id="adminRequirementAttribute"><option value="FOR">FOR — Força</option><option value="VEL">VEL — Velocidade</option><option value="AGI">AGI — Agilidade</option><option value="RES">RES — Resistência</option><option value="INT">INT — Inteligência</option><option value="PER">PER — Percepção</option><option value="POD">POD — Poder</option></select><label for="adminRequirementAttributeLevel">Nível mínimo do atributo (1 a 5)</label><input id="adminRequirementAttributeLevel" type="number" min="1" max="5" value="2"></div>
-<div id="adminRequirementSkillFields" class="hidden"><label for="adminRequirementSkill">Habilidade exigida</label><select id="adminRequirementSkill"></select><label for="adminRequirementSkillLevel">Nível mínimo da habilidade (1 a 5)</label><input id="adminRequirementSkillLevel" type="number" min="1" max="5" value="1"></div>
+<label for="adminRequirementType">Tipo de pré-requisito</label><select id="adminRequirementType"><option value="attribute">Atributo</option><option value="skill">Outra habilidade</option></select>
+<div id="adminRequirementAttributeFields"><label for="adminRequirementAttribute">Atributo exigido</label><select id="adminRequirementAttribute"><option value="FOR">FOR — Força</option><option value="VEL">VEL — Velocidade</option><option value="AGI">AGI — Agilidade</option><option value="RES">RES — Resistência</option><option value="INT">INT — Inteligência</option><option value="PER">PER — Percepção</option><option value="POD">POD — Poder</option></select><label for="adminRequirementAttributeLevel">Nível mínimo do atributo (1 a 5)</label><select id="adminRequirementAttributeLevel"><option value="1">Nível 1</option><option value="2" selected>Nível 2</option><option value="3">Nível 3</option><option value="4">Nível 4</option><option value="5">Nível 5</option></select></div>
+<div id="adminRequirementSkillFields" class="hidden"><label for="adminRequirementSkill">Habilidade exigida</label><select id="adminRequirementSkill"></select><label for="adminRequirementSkillLevel">Nível mínimo da habilidade (1 a 5)</label><select id="adminRequirementSkillLevel"><option value="1" selected>Nível 1</option><option value="2">Nível 2</option><option value="3">Nível 3</option><option value="4">Nível 4</option><option value="5">Nível 5</option></select></div>
 <label for="adminRequirementReason">Justificativa administrativa</label><input id="adminRequirementReason" required minlength="3" maxlength="500">
 <div class="dash-row"><button class="btn btn-dark" type="submit">Salvar requisito</button><button class="btn btn-outline" type="button" id="adminRequirementReset">Limpar requisito</button></div>
 </form>
-</div>
+</div></div>
 <div class="dash-row"><select id="adminSkillManageSelect"><option value="">Selecionar habilidade cadastrada...</option></select><button class="btn btn-outline" type="button" id="adminSkillLoad">Carregar</button></div>
 <div class="dash-row"><button class="btn btn-outline" type="button" id="adminSkillToggle">Ativar/desativar selecionada</button><button class="btn btn-outline" type="button" id="adminSkillMode">Alternar progressão</button></div>
 <div id="adminSkillStatus" class="dash-status" aria-live="polite"></div>
@@ -1018,6 +1045,8 @@ function setAdminSection(section){
 document.querySelectorAll('[data-admin-target]').forEach(b=>b.addEventListener('click',()=>setAdminSection(b.dataset.adminTarget)));
 setAdminSection('kleos');
 
+document.getElementById('openRequirementEditor')?.addEventListener('click',()=>{document.getElementById('requirementEditorPanel').classList.remove('hidden');document.getElementById('openRequirementEditor').classList.add('hidden');});
+function closeRequirementEditor(){document.getElementById('requirementEditorPanel')?.classList.add('hidden');document.getElementById('openRequirementEditor')?.classList.remove('hidden');}
 function updateRequirementTypeFields(){
  const isAttribute=document.getElementById('adminRequirementType').value==='attribute';
  document.getElementById('adminRequirementAttributeFields').classList.toggle('hidden',!isAttribute);
@@ -1039,7 +1068,7 @@ function resetRequirementForm(){
  document.getElementById('adminRequirementReason').value='';
  updateRequirementTypeFields();
 }
-document.getElementById('adminRequirementReset')?.addEventListener('click',resetRequirementForm);
+document.getElementById('adminRequirementReset')?.addEventListener('click',()=>{resetRequirementForm();closeRequirementEditor();});
 async function loadSkillRequirements(){
  const skillId=document.getElementById('adminSkillManageSelect').value;
  const target=document.getElementById('adminSkillRequirementsList');
@@ -1050,7 +1079,7 @@ async function loadSkillRequirements(){
  const names=new Map(skillCatalogRows.map(x=>[x.id,x.name]));
  target.innerHTML=skillRequirementRows.length?[...new Set(skillRequirementRows.map(r=>r.target_level))].sort((a,b)=>a-b).map(level=>`<section class="requirement-level-group"><h5>Para alcançar o nível ${level}</h5>${skillRequirementRows.filter(r=>r.target_level===level).map(r=>`<div class="requirement-row"><div class="requirement-row-copy"><span class="requirement-kind-tag">${r.requirement_type==='attribute'?'Atributo':'Habilidade'}</span><strong>${r.requirement_type==='attribute'?`${({FOR:'Força',VEL:'Velocidade',AGI:'Agilidade',RES:'Resistência',INT:'Inteligência',PER:'Percepção',POD:'Poder'})[r.attribute_code]||r.attribute_code} nível ${r.required_attribute_level}`:`${escapeHtml(names.get(r.required_skill_id)||'Habilidade')} — nível ${r.required_skill_level}`}</strong></div><div class="dash-row"><button type="button" class="btn btn-outline" data-req-edit="${r.id}">Editar</button><button type="button" class="btn btn-outline" data-req-remove="${r.id}">Remover</button></div></div>`).join('')}</section>`).join(''):'<p class="dash-muted">Nenhum requisito cadastrado. Adicione requisitos de atributo, de habilidade ou os dois.</p>';
  target.querySelectorAll('[data-req-edit]').forEach(btn=>btn.addEventListener('click',()=>{
-  const r=skillRequirementRows.find(x=>x.id===btn.dataset.reqEdit);document.getElementById('adminRequirementId').value=r.id;
+  const r=skillRequirementRows.find(x=>x.id===btn.dataset.reqEdit);document.getElementById('requirementEditorPanel').classList.remove('hidden');document.getElementById('openRequirementEditor').classList.add('hidden');document.getElementById('adminRequirementId').value=r.id;
   document.getElementById('adminRequirementTarget').value=String(r.target_level);document.getElementById('adminRequirementType').value=r.requirement_type;
   if(r.requirement_type==='attribute'){document.getElementById('adminRequirementAttribute').value=r.attribute_code;document.getElementById('adminRequirementAttributeLevel').value=r.required_attribute_level;}
   else{document.getElementById('adminRequirementSkill').value=r.required_skill_id;document.getElementById('adminRequirementSkillLevel').value=r.required_skill_level;}
@@ -1077,7 +1106,7 @@ document.getElementById('adminSkillRequirementForm')?.addEventListener('submit',
  if(reason.length<3){setAdminSkillStatus('Informe uma justificativa válida.',true);return;}
  const {error}=reqId?await supabaseClient.rpc('admin_update_skill_requirement',{p_requirement_id:reqId,...args}):await supabaseClient.rpc('admin_add_skill_requirement',{p_skill_id:skillId,...args});
  if(error){setAdminSkillStatus(error.message,true);return;}
- setAdminSkillStatus(reqId?'Requisito atualizado.':'Requisito cadastrado.');resetRequirementForm();await loadSkillRequirements();
+ setAdminSkillStatus(reqId?'Requisito atualizado.':'Requisito cadastrado.');resetRequirementForm();closeRequirementEditor();await loadSkillRequirements();
 });
 async function loadInventoryCatalog(){
  const {data,error}=await supabaseClient.from('item_catalog').select('id,name,description,category,image_url,origin,effects,is_active').order('name');
