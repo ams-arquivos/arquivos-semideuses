@@ -441,6 +441,19 @@ a{color:inherit;text-decoration:none}button,input{font:inherit}.shell{width:min(
 .level-buy-button:disabled{background:#e9dfd3;color:#8e8178;border-color:#ddd0c0;cursor:not-allowed}
 .catalog-level-cost{display:block;margin-top:8px;color:#765a3e;font-weight:800}
 .catalog-buy-note{font-size:11px;color:#7a6878}
+/* Ajustes de espaçamento e apresentação */
+.skill-compact-tags{gap:9px;margin-bottom:5px}
+.catalog-detail-heading .skill-category,.catalog-detail-heading .skill-nature{margin-bottom:10px}
+.character-card .character-meta{border-top:0!important}
+.character-card .character-meta:before,.character-card .character-meta:after{display:none!important;content:none!important}
+.character-card-frame:after{border:0!important}
+#grantCharacterList{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;max-height:300px;overflow:auto}
+#grantCharacterList .character-choice{min-width:0;padding:6px 8px;gap:7px;min-height:34px}
+#grantCharacterList .character-choice span{font-size:11px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#grantCharacterList .character-choice small{display:none}
+#grantCharacterList .character-choice input{flex:0 0 15px;width:15px;height:15px}
+@media(max-width:850px){#grantCharacterList{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){#grantCharacterList{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -539,7 +552,7 @@ a{color:inherit;text-decoration:none}button,input{font:inherit}.shell{width:min(
 </section>
 <section class="dash-card admin-section" data-admin-section="users"><h3>Usuários e cargos</h3><p class="dash-muted">Altere os cargos de jogadores e conselheiros.</p><div id="usersList" class="dash-list"><span class="dash-muted">Carregando usuários...</span></div><div id="usersStatus" class="dash-status" aria-live="polite"></div></section>
 <section class="dash-card admin-section" data-admin-section="approvals"><h3>Fichas para avaliação</h3><p class="dash-muted">Aprove ou rejeite fichas enviadas pelos jogadores.</p><div id="charactersList" class="dash-list"><span class="dash-muted">Carregando fichas...</span></div><div id="charactersStatus" class="dash-status" aria-live="polite"></div></section>
-<section class="dash-card admin-section" data-admin-section="kleos" id="kleosCard"><h3>Conceder Kleos</h3><form id="grantKleosForm" class="dash-form"><input id="characterSearch" type="search" placeholder="Pesquisar personagem pelo nome..." autocomplete="off"><div class="dash-row" style="justify-content:space-between"><span class="dash-muted" id="selectionCount">0 personagens selecionados</span><button class="btn btn-outline" type="button" id="selectVisible">Selecionar resultados</button></div><div id="grantCharacterList" class="dash-list" style="max-height:260px;overflow:auto;padding:2px"></div><label for="grantMode" class="dash-muted">Modo de concessão</label><select id="grantMode"><option value="uniform">Mesmo valor para todos</option><option value="individual">Valor individual por personagem</option></select><div id="uniformAmountWrap"><input id="grantAmount" type="number" min="1" step="1" placeholder="Quantidade de Kleos para cada personagem"></div><div id="individualAmounts" class="dash-list" style="display:none"></div><input id="grantReason" type="text" maxlength="500" placeholder="Motivo da concessão" required><button class="btn btn-dark" type="submit">Conceder Kleos aos selecionados</button></form><div id="kleosStatus" class="dash-status" aria-live="polite"></div></section>
+<section class="dash-card admin-section" data-admin-section="kleos-approvals" id="kleosApprovals"><h3>Aprovar distribuição de Kleos</h3><p class="dash-muted">As concessões pendentes aparecerão aqui para aprovação ou rejeição.</p><div id="kleosApprovalsList" class="dash-list"><p class="dash-muted">Aguardando configuração da tabela e das funções de aprovação no Supabase.</p></div><div id="kleosApprovalsStatus" class="dash-status" aria-live="polite"></div></section>\n<section class="dash-card admin-section" data-admin-section="kleos" id="kleosCard"><h3>Conceder Kleos</h3><form id="grantKleosForm" class="dash-form"><input id="characterSearch" type="search" placeholder="Pesquisar personagem pelo nome..." autocomplete="off"><div class="dash-row" style="justify-content:space-between"><span class="dash-muted" id="selectionCount">0 personagens selecionados</span><button class="btn btn-outline" type="button" id="selectVisible">Selecionar resultados</button></div><div id="grantCharacterList" class="dash-list" style="max-height:260px;overflow:auto;padding:2px"></div><label for="grantMode" class="dash-muted">Modo de concessão</label><select id="grantMode"><option value="uniform">Mesmo valor para todos</option><option value="individual">Valor individual por personagem</option></select><div id="uniformAmountWrap"><input id="grantAmount" type="number" min="1" step="1" placeholder="Quantidade de Kleos para cada personagem"></div><div id="individualAmounts" class="dash-list" style="display:none"></div><input id="grantReason" type="text" maxlength="500" placeholder="Motivo da concessão" required><button class="btn btn-dark" type="submit">Conceder Kleos aos selecionados</button></form><div id="kleosStatus" class="dash-status" aria-live="polite"></div></section>
 <section class="dash-card admin-section" data-admin-section="grant-skill" id="adminGrantSkill">
 <h3>Distribuir habilidade</h3>
 <p class="dash-muted">Conceda uma habilidade e um nível diretamente a um personagem.</p>
@@ -599,6 +612,7 @@ a{color:inherit;text-decoration:none}button,input{font:inherit}.shell{width:min(
 <label for="adminCatalogItemImage">URL da imagem (opcional)</label><input id="adminCatalogItemImage" type="url">
 <label for="adminCatalogItemOrigin">Origem (opcional)</label><input id="adminCatalogItemOrigin">
 <label for="adminCatalogItemEffects">Efeitos (opcional)</label><textarea id="adminCatalogItemEffects"></textarea>
+<label for="adminCatalogItemRequiredStrength">Força mínima (FOR) — opcional</label><input id="adminCatalogItemRequiredStrength" type="number" min="1" max="100" step="1" placeholder="Ex.: 3"><small class="admin-field-help">Informativo: não impede a distribuição do item. O organizador decide se o personagem pode utilizá-lo e se haverá penalidade.</small>
 <label for="adminCatalogItemReason">Justificativa administrativa</label><input id="adminCatalogItemReason" required minlength="3" maxlength="500">
 <div class="dash-row"><button class="btn btn-dark" type="submit" id="adminCatalogItemSave">Cadastrar item no catálogo</button><button class="btn btn-outline" type="button" id="adminCatalogItemReset">Limpar</button></div>
 </form>
@@ -616,7 +630,7 @@ a{color:inherit;text-decoration:none}button,input{font:inherit}.shell{width:min(
 </section>
 </div></div></div><section class="dash-card"><h3>Resumo da conta</h3><p class="dash-muted">Acesso administrativo e permissões são conferidos pelo banco de dados.</p><div id="adminSummary" class="dash-item">Acesso administrativo confirmado.</div></section>
 </div></div></div></div></div>
-<div class="overlay" id="counselorOverlay" role="dialog" aria-modal="true" aria-labelledby="counselorOverlayTitle"><div class="overlay-panel" style="max-width:650px"><div class="overlay-head"><h2 id="counselorOverlayTitle">Distribuir Kleos</h2><button class="close" data-close-overlay="counselorOverlay" aria-label="Fechar">×</button></div><div class="overlay-body" id="counselorKleosContent"><p class="dash-muted">Carregando personagens aprovados...</p></div></div></div>
+<div class="overlay" id="kleosResultOverlay" role="dialog" aria-modal="true" aria-labelledby="kleosResultTitle"><div class="overlay-panel" style="max-width:440px"><div class="overlay-head"><h2 id="kleosResultTitle">Resultado da concessão</h2><button class="close" type="button" data-close-overlay="kleosResultOverlay" aria-label="Fechar">×</button></div><div class="overlay-body"><p id="kleosResultMessage" class="dash-muted" role="status" aria-live="polite"></p><button type="button" class="btn btn-dark" data-close-overlay="kleosResultOverlay">Entendi</button></div></div></div>\n<div class="overlay" id="counselorOverlay" role="dialog" aria-modal="true" aria-labelledby="counselorOverlayTitle"><div class="overlay-panel" style="max-width:650px"><div class="overlay-head"><h2 id="counselorOverlayTitle">Distribuir Kleos</h2><button class="close" data-close-overlay="counselorOverlay" aria-label="Fechar">×</button></div><div class="overlay-body" id="counselorKleosContent"><p class="dash-muted">Carregando personagens aprovados...</p></div></div></div>
 
 <div class="modal-backdrop" id="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
   <div class="modal">
@@ -694,6 +708,14 @@ function setText(id, message) {
   if (element) element.textContent = message;
 }
 
+function showKleosResult(success, message) {
+  const title=document.getElementById('kleosResultTitle');
+  const body=document.getElementById('kleosResultMessage');
+  title.textContent=success?'Kleos distribuídos':'Falha na distribuição de Kleos';
+  body.textContent=message;
+  openOverlay('kleosResultOverlay');
+}
+
 async function loadAdminUsers() {
   const target = document.getElementById('usersList');
   const { data, error } = await supabaseClient
@@ -763,9 +785,7 @@ function renderGrantCharacterList() {
       });
       const name = document.createElement('span');
       name.textContent = character.name || 'Personagem sem nome';
-      const status = document.createElement('small');
-      status.textContent = character.status || '';
-      label.append(checkbox, name, status);
+      label.append(checkbox, name);
       target.appendChild(label);
     });
   }
@@ -902,17 +922,21 @@ document.getElementById('grantKleosForm').addEventListener('submit', async event
   button.disabled=true;
   setText('kleosStatus','Processando concessão de Kleos...');
   try{
-    const {error}=await supabaseClient.rpc('admin_bulk_grant_kleos',{p_grants:grants,p_reason:reason});
+    const {data,error}=await supabaseClient.rpc('admin_bulk_grant_kleos',{p_grants:grants,p_reason:reason});
     if(error)throw error;
-    setText('kleosStatus',`Concessão registrada para ${grants.length} personagem(ns). Cada movimentação foi registrada individualmente no histórico.`);
+    setText('kleosStatus',`Concessão registrada para ${grants.length} personagem(ns).`);
     selectedCharacterIds.clear();
     form.reset();
     document.getElementById('uniformAmountWrap').style.display='block';
     document.getElementById('individualAmounts').style.display='none';
     renderGrantCharacterList();
     await loadAdminCharacters();
+    await loadGallery();
+    showKleosResult(true,`A concessão foi registrada com sucesso para ${grants.length} personagem(ns). Os saldos serão atualizados após a confirmação do banco de dados.`);
   }catch(error){
-    setText('kleosStatus','Erro ao conceder Kleos: '+(error?.message||String(error)));
+    const message='Não foi possível distribuir os Kleos. '+(error?.message||String(error));
+    setText('kleosStatus',message);
+    showKleosResult(false,message);
   }finally{
     button.disabled=false;
   }
@@ -1013,9 +1037,9 @@ const levels=levelNumbers.map(level=>{
 }).join('');
 root.innerHTML=`<div class="catalog-detail-heading"><span class="skill-category">${({innate:'Inata',common:'Comum',rare:'Rara'})[x.category]||x.category}</span><span class="skill-nature ${x.skill_type==='passive'?'passive':'active'}">${x.skill_type==='passive'?'Passiva':'Ativa'}</span><h2>${escapeHtml(x.name)}</h2><p>${escapeHtml(x.description||'Sem descrição cadastrada.')}</p><p><strong>Progenitores:</strong> ${escapeHtml((x.allowed_divinities||[]).join(', ')||'Sem restrição')}</p></div><h3>${ownedLevel===null?'Progressão por nível':'Nível atual do personagem'}</h3><div class="catalog-level-list">${levels}</div>${ownedLevel===null&&ownCharacter?'':'<p class="catalog-buy-note">Para comprar, é necessário ter um personagem aprovado vinculado à sua conta.</p>'}<h3>Quem possui</h3><div class="catalog-owner-list">${ownerHtml}</div>`;
  if(ownedLevel===null)root.querySelectorAll('[data-buy-skill-level]').forEach(button=>button.addEventListener('click',()=>purchaseSkill(id)));
- }else{const x=publicItemRows.find(v=>v.id===id)||inventoryCatalog.find(v=>v.id===id);if(!x)return;const {data:owners}=await supabaseClient.from('character_inventory').select('character_id,quantity,characters(name,divine_parent,status)').eq('item_name',x.name);const ownerHtml=(owners||[]).filter(v=>['approved','dead'].includes(v.characters?.status)).map(v=>`<div class="catalog-owner"><strong>${escapeHtml(v.characters.name)}</strong><span>${escapeHtml(v.characters.divine_parent||'')} · quantidade ${v.quantity}</span></div>`).join('')||'<p class="catalog-empty">Nenhum personagem possui este item.</p>';root.innerHTML=`<div class="catalog-detail-heading">${x.image_url?`<img class="catalog-detail-image" src="${escapeHtml(x.image_url)}" alt="${escapeHtml(x.name)}">`:'<div class="catalog-detail-image catalog-no-image">Sem imagem</div>'}<span class="skill-category">${escapeHtml(x.category==='artifact'?'Artefato':'Equipamento especial')}</span><h2>${escapeHtml(x.name)}</h2><p>${escapeHtml(x.description||'Sem descrição cadastrada.')}</p><p><strong>Origem:</strong> ${escapeHtml(x.origin||'Não informada')}</p><p><strong>Efeitos:</strong> ${escapeHtml(x.effects||'Não informados')}</p></div><h3>Quem possui</h3><div class="catalog-owner-list">${ownerHtml}</div>`;}}
+ }else{const x=publicItemRows.find(v=>v.id===id)||inventoryCatalog.find(v=>v.id===id);if(!x)return;const {data:owners}=await supabaseClient.from('character_inventory').select('character_id,quantity,characters(name,divine_parent,status)').eq('item_name',x.name);const ownerHtml=(owners||[]).filter(v=>['approved','dead'].includes(v.characters?.status)).map(v=>`<div class="catalog-owner"><strong>${escapeHtml(v.characters.name)}</strong><span>${escapeHtml(v.characters.divine_parent||'')} · quantidade ${v.quantity}</span></div>`).join('')||'<p class="catalog-empty">Nenhum personagem possui este item.</p>';root.innerHTML=`<div class="catalog-detail-heading">${x.image_url?`<img class="catalog-detail-image" src="${escapeHtml(x.image_url)}" alt="${escapeHtml(x.name)}">`:'<div class="catalog-detail-image catalog-no-image">Sem imagem</div>'}<span class="skill-category">${escapeHtml(x.category==='artifact'?'Artefato':'Equipamento especial')}</span><h2>${escapeHtml(x.name)}</h2><p>${escapeHtml(x.description||'Sem descrição cadastrada.')}</p><p><strong>Origem:</strong> ${escapeHtml(x.origin||'Não informada')}</p><p><strong>Efeitos:</strong> ${escapeHtml(x.effects||'Não informados')}</p><p><strong>Força mínima (FOR):</strong> ${x.required_strength?`Nível ${escapeHtml(x.required_strength)}`:'Não exigida'}</p><p class="dash-muted">A exigência é informativa. A autorização de uso e eventuais penalidades ficam a critério do organizador.</p></div><h3>Quem possui</h3><div class="catalog-owner-list">${ownerHtml}</div>`;}}
 let publicItemRows=[];
-async function loadPublicItemCatalog(){const t=document.getElementById('itemsCatalog');if(!t)return;const {data,error}=await supabaseClient.from('item_catalog').select('id,name,description,category,image_url,origin,effects,is_active').eq('is_active',true).order('name');if(error){t.innerHTML=`<p class="dash-muted">${escapeHtml(error.message)}</p>`;return;}publicItemRows=data||[];renderPublicItemCatalog();}
+async function loadPublicItemCatalog(){const t=document.getElementById('itemsCatalog');if(!t)return;const {data,error}=await supabaseClient.from('item_catalog').select('id,name,description,category,image_url,origin,effects,required_strength,is_active').eq('is_active',true).order('name');if(error){t.innerHTML=`<p class="dash-muted">${escapeHtml(error.message)}</p>`;return;}publicItemRows=data||[];renderPublicItemCatalog();}
 function renderPublicItemCatalog(){const q=(document.getElementById('itemsSearch')?.value||'').trim().toLocaleLowerCase('pt-BR'),rows=publicItemRows.filter(x=>`${x.name} ${x.description||''}`.toLocaleLowerCase('pt-BR').includes(q)),t=document.getElementById('itemsCatalog');t.innerHTML=rows.length?rows.map(x=>`<button class="catalog-tile" type="button" data-item-detail="${x.id}">${x.image_url?`<img src="${escapeHtml(x.image_url)}" alt="">`:'<span class="catalog-tile-placeholder">✦</span>'}<strong>${escapeHtml(x.name)}</strong><small>${escapeHtml(x.category==='artifact'?'Artefato':'Equipamento especial')}</small></button>`).join(''):'<p class="dash-muted">Nenhum item encontrado.</p>';t.querySelectorAll('[data-item-detail]').forEach(b=>b.addEventListener('click',()=>showCatalogDetail('item',b.dataset.itemDetail)));}
 document.getElementById('itemsSearch')?.addEventListener('input',renderPublicItemCatalog);
 
@@ -1291,7 +1315,7 @@ document.getElementById('adminSkillRequirementForm')?.addEventListener('submit',
  setAdminSkillStatus(reqId?'Requisito atualizado.':'Requisito cadastrado.');resetRequirementForm();closeRequirementEditor();await loadSkillRequirements();
 });
 async function loadInventoryCatalog(){
- const {data,error}=await supabaseClient.from('item_catalog').select('id,name,description,category,image_url,origin,effects,is_active').order('name');
+ const {data,error}=await supabaseClient.from('item_catalog').select('id,name,description,category,image_url,origin,effects,required_strength,is_active').order('name');
  if(error){document.getElementById('adminItemStatus').textContent='Erro ao carregar catálogo: '+error.message;return;}
  inventoryCatalog=data||[];renderInventoryCatalog();populateCatalogRemovalSelectors();
 }
@@ -1302,7 +1326,7 @@ function renderInventoryCatalog(){
  document.getElementById('adminItemCatalogChoice').innerHTML='<option value="">Selecione um item...</option>'+opts(active);
 }
 function resetCatalogItemForm(){
- ['adminCatalogItemId','adminCatalogItemName','adminCatalogItemDescription','adminCatalogItemImage','adminCatalogItemOrigin','adminCatalogItemEffects','adminCatalogItemReason'].forEach(id=>document.getElementById(id).value='');
+ ['adminCatalogItemId','adminCatalogItemName','adminCatalogItemDescription','adminCatalogItemImage','adminCatalogItemOrigin','adminCatalogItemEffects','adminCatalogItemRequiredStrength','adminCatalogItemReason'].forEach(id=>document.getElementById(id).value='');
  document.getElementById('adminCatalogItemCategory').value='artifact';document.getElementById('adminCatalogItemSave').textContent='Cadastrar item no catálogo';
 }
 document.getElementById('adminCatalogItemReset')?.addEventListener('click',resetCatalogItemForm);
@@ -1311,16 +1335,26 @@ document.getElementById('adminCatalogItemLoad')?.addEventListener('click',()=>{
  document.getElementById('adminCatalogItemId').value=x.id;document.getElementById('adminCatalogItemName').value=x.name||'';
  document.getElementById('adminCatalogItemCategory').value=x.category;document.getElementById('adminCatalogItemDescription').value=x.description||'';
  document.getElementById('adminCatalogItemImage').value=x.image_url||'';document.getElementById('adminCatalogItemOrigin').value=x.origin||'';
- document.getElementById('adminCatalogItemEffects').value=x.effects||'';document.getElementById('adminCatalogItemReason').value='';
+ document.getElementById('adminCatalogItemEffects').value=x.effects||'';document.getElementById('adminCatalogItemRequiredStrength').value=x.required_strength??'';document.getElementById('adminCatalogItemReason').value='';
  document.getElementById('adminCatalogItemSave').textContent='Salvar alterações';
 });
 document.getElementById('adminCatalogItemForm')?.addEventListener('submit',async e=>{
  e.preventDefault();const val=id=>document.getElementById(id).value.trim();const id=val('adminCatalogItemId');
  const reason=val('adminCatalogItemReason');if(reason.length<3){document.getElementById('adminItemStatus').textContent='Informe uma justificativa válida.';return;}
+ const strengthRaw=val('adminCatalogItemRequiredStrength');
+ const requiredStrength=strengthRaw===''?null:Number(strengthRaw);
+ if(requiredStrength!==null&&(!Number.isInteger(requiredStrength)||requiredStrength<1||requiredStrength>100)){document.getElementById('adminItemStatus').textContent='A FOR mínima deve ser um número inteiro entre 1 e 100.';return;}
  const args={p_name:val('adminCatalogItemName'),p_description:val('adminCatalogItemDescription')||null,p_category:val('adminCatalogItemCategory'),p_image_url:val('adminCatalogItemImage')||null,p_origin:val('adminCatalogItemOrigin')||null,p_effects:val('adminCatalogItemEffects')||null,p_reason:reason};
- const {error}=id?await supabaseClient.rpc('admin_update_catalog_item',{p_item_id:id,...args}):await supabaseClient.rpc('admin_create_catalog_item',args);
- document.getElementById('adminItemStatus').textContent=error?'Erro ao salvar item: '+error.message:(id?'Item atualizado no catálogo.':'Item cadastrado no catálogo.');
- if(!error){resetCatalogItemForm();await loadInventoryCatalog();}
+ let itemId=id;
+ let result;
+ if(id){result=await supabaseClient.rpc('admin_update_catalog_item',{p_item_id:id,...args});}
+ else {result=await supabaseClient.rpc('admin_create_catalog_item',args);itemId=result.data;}
+ if(result.error){document.getElementById('adminItemStatus').textContent='Erro ao salvar item: '+result.error.message;return;}
+ if(!itemId){document.getElementById('adminItemStatus').textContent='Item salvo, mas não foi possível identificar seu ID para registrar a FOR mínima. Atualize o catálogo e tente editar o item.';await loadInventoryCatalog();return;}
+ const strengthResult=await supabaseClient.rpc('admin_set_catalog_item_strength',{p_item_id:itemId,p_required_strength:requiredStrength,p_reason:reason});
+ if(strengthResult.error){document.getElementById('adminItemStatus').textContent='Item salvo, mas houve erro ao registrar a FOR mínima: '+strengthResult.error.message;await loadInventoryCatalog();return;}
+ document.getElementById('adminItemStatus').textContent=id?'Item atualizado no catálogo.':'Item cadastrado no catálogo.';
+ resetCatalogItemForm();await loadInventoryCatalog();
 });
 document.getElementById('adminCatalogItemToggle')?.addEventListener('click',async()=>{
  const id=document.getElementById('adminCatalogItemSelect').value;const x=inventoryCatalog.find(v=>v.id===id);if(!x)return;
