@@ -523,6 +523,7 @@ a{color:inherit;text-decoration:none}button,input{font:inherit}.shell{width:min(
 <div class="admin-workspace">
 <aside class="admin-submenu" aria-label="Seções administrativas">
 <button type="button" class="active" data-admin-target="kleos">Distribuir Kleos</button>
+<button type="button" data-admin-target="kleos-approvals">Aprovar distribuição de Kleos</button>
 <button type="button" data-admin-target="skill">Cadastrar habilidade</button>
 <button type="button" data-admin-target="item-catalog">Cadastrar item</button>
 <button type="button" data-admin-target="item-distribute">Distribuir item</button>
@@ -552,7 +553,7 @@ a{color:inherit;text-decoration:none}button,input{font:inherit}.shell{width:min(
 </section>
 <section class="dash-card admin-section" data-admin-section="users"><h3>Usuários e cargos</h3><p class="dash-muted">Altere os cargos de jogadores e conselheiros.</p><div id="usersList" class="dash-list"><span class="dash-muted">Carregando usuários...</span></div><div id="usersStatus" class="dash-status" aria-live="polite"></div></section>
 <section class="dash-card admin-section" data-admin-section="approvals"><h3>Fichas para avaliação</h3><p class="dash-muted">Aprove ou rejeite fichas enviadas pelos jogadores.</p><div id="charactersList" class="dash-list"><span class="dash-muted">Carregando fichas...</span></div><div id="charactersStatus" class="dash-status" aria-live="polite"></div></section>
-<section class="dash-card admin-section" data-admin-section="kleos-approvals" id="kleosApprovals"><h3>Aprovar distribuição de Kleos</h3><p class="dash-muted">As concessões pendentes aparecerão aqui para aprovação ou rejeição.</p><div id="kleosApprovalsList" class="dash-list"><p class="dash-muted">Aguardando configuração da tabela e das funções de aprovação no Supabase.</p></div><div id="kleosApprovalsStatus" class="dash-status" aria-live="polite"></div></section>\n<section class="dash-card admin-section" data-admin-section="kleos" id="kleosCard"><h3>Conceder Kleos</h3><form id="grantKleosForm" class="dash-form"><input id="characterSearch" type="search" placeholder="Pesquisar personagem pelo nome..." autocomplete="off"><div class="dash-row" style="justify-content:space-between"><span class="dash-muted" id="selectionCount">0 personagens selecionados</span><button class="btn btn-outline" type="button" id="selectVisible">Selecionar resultados</button></div><div id="grantCharacterList" class="dash-list" style="max-height:260px;overflow:auto;padding:2px"></div><label for="grantMode" class="dash-muted">Modo de concessão</label><select id="grantMode"><option value="uniform">Mesmo valor para todos</option><option value="individual">Valor individual por personagem</option></select><div id="uniformAmountWrap"><input id="grantAmount" type="number" min="1" step="1" placeholder="Quantidade de Kleos para cada personagem"></div><div id="individualAmounts" class="dash-list" style="display:none"></div><input id="grantReason" type="text" maxlength="500" placeholder="Motivo da concessão" required><button class="btn btn-dark" type="submit">Conceder Kleos aos selecionados</button></form><div id="kleosStatus" class="dash-status" aria-live="polite"></div></section>
+<section class="dash-card admin-section" data-admin-section="kleos-approvals" id="kleosApprovals"><h3>Aprovar distribuição de Kleos</h3><p class="dash-muted">Revise os valores solicitados. Os saldos só serão creditados após a aprovação.</p><button type="button" class="btn btn-outline" id="refreshKleosApprovals">Atualizar solicitações</button><div id="kleosApprovalsList" class="dash-list"><p class="dash-muted">Carregando solicitações...</p></div><div id="kleosApprovalsStatus" class="dash-status" aria-live="polite"></div></section>\n<section class="dash-card admin-section" data-admin-section="kleos" id="kleosCard"><h3>Conceder Kleos</h3><form id="grantKleosForm" class="dash-form"><input id="characterSearch" type="search" placeholder="Pesquisar personagem pelo nome..." autocomplete="off"><div class="dash-row" style="justify-content:space-between"><span class="dash-muted" id="selectionCount">0 personagens selecionados</span><button class="btn btn-outline" type="button" id="selectVisible">Selecionar resultados</button></div><div id="grantCharacterList" class="dash-list" style="max-height:260px;overflow:auto;padding:2px"></div><label for="grantMode" class="dash-muted">Modo de concessão</label><select id="grantMode"><option value="uniform">Mesmo valor para todos</option><option value="individual">Valor individual por personagem</option></select><div id="uniformAmountWrap"><input id="grantAmount" type="number" min="1" step="1" placeholder="Quantidade de Kleos para cada personagem"></div><div id="individualAmounts" class="dash-list" style="display:none"></div><input id="grantReason" type="text" maxlength="500" placeholder="Motivo da concessão" required><button class="btn btn-dark" type="submit">Conceder Kleos aos selecionados</button></form><div id="kleosStatus" class="dash-status" aria-live="polite"></div></section>
 <section class="dash-card admin-section" data-admin-section="grant-skill" id="adminGrantSkill">
 <h3>Distribuir habilidade</h3>
 <p class="dash-muted">Conceda uma habilidade e um nível diretamente a um personagem.</p>
@@ -708,10 +709,10 @@ function setText(id, message) {
   if (element) element.textContent = message;
 }
 
-function showKleosResult(success, message) {
+function showKleosResult(success, message, successTitle='Solicitação enviada') {
   const title=document.getElementById('kleosResultTitle');
   const body=document.getElementById('kleosResultMessage');
-  title.textContent=success?'Kleos distribuídos':'Falha na distribuição de Kleos';
+  title.textContent=success?successTitle:'Operação não concluída';
   body.textContent=message;
   openOverlay('kleosResultOverlay');
 }
@@ -820,6 +821,68 @@ function renderIndividualAmounts() {
   });
 }
 
+
+async function loadPendingKleosRequests(){
+  const target=document.getElementById('kleosApprovalsList');
+  if(!target)return;
+  target.textContent='Carregando solicitações...';
+  const {data,error}=await supabaseClient.rpc('admin_list_pending_kleos_requests');
+  if(error){target.textContent='Não foi possível carregar as solicitações: '+error.message;return;}
+  const requests=Array.isArray(data)?data:[];
+  target.innerHTML='';
+  if(!requests.length){target.textContent='Não há solicitações pendentes.';return;}
+  requests.forEach(request=>{
+    const card=document.createElement('article');
+    card.className='dash-item';
+    const heading=document.createElement('div');
+    const title=document.createElement('strong');
+    title.textContent='Solicitação de Kleos';
+    const meta=document.createElement('p');
+    meta.className='dash-muted';
+    meta.textContent=`${request.distribution_mode==='individual'?'Valores individuais':'Mesmo valor para todos'} · ${new Date(request.created_at).toLocaleString('pt-BR')} · ${request.reason}`;
+    heading.append(title,meta);
+    card.append(heading);
+    const amounts={};
+    (request.items||[]).forEach(item=>{
+      const row=document.createElement('label');
+      row.className='individual-amount-row';
+      const name=document.createElement('span');
+      name.textContent=item.character_name||'Personagem';
+      const input=document.createElement('input');
+      input.type='number';input.min='1';input.step='1';input.required=true;
+      input.value=item.requested_amount;input.dataset.requestItemId=item.id;
+      input.setAttribute('aria-label',`Kleos aprovados para ${name.textContent}`);
+      row.append(name,input);card.append(row);
+    });
+    const actions=document.createElement('div');actions.className='dash-row';
+    const approve=document.createElement('button');approve.type='button';approve.className='btn btn-dark';approve.textContent='Aprovar e creditar';
+    approve.addEventListener('click',async()=>{
+      const inputs=[...card.querySelectorAll('input[data-request-item-id]')];
+      if(inputs.some(input=>!Number.isInteger(Number(input.value))||Number(input.value)<=0)){
+        setText('kleosApprovalsStatus','Informe valores inteiros positivos para todos os personagens.');return;
+      }
+      const amounts={};inputs.forEach(input=>amounts[input.dataset.requestItemId]=Number(input.value));
+      approve.disabled=true;reject.disabled=true;
+      const result=await supabaseClient.rpc('approve_kleos_request',{p_request_id:request.id,p_amounts:amounts});
+      if(result.error){setText('kleosApprovalsStatus','Erro ao aprovar: '+result.error.message);approve.disabled=false;reject.disabled=false;return;}
+      setText('kleosApprovalsStatus','Solicitação aprovada. Os saldos foram atualizados.');
+      showKleosResult(true,'Solicitação aprovada. Os Kleos foram creditados nas contas dos personagens.','Kleos creditados');
+      await loadPendingKleosRequests();await loadGallery();await loadAdminCharacters();
+    });
+    const reject=document.createElement('button');reject.type='button';reject.className='btn btn-outline';reject.textContent='Rejeitar';
+    reject.addEventListener('click',async()=>{
+      if(!confirm('Rejeitar esta solicitação de distribuição de Kleos?'))return;
+      approve.disabled=true;reject.disabled=true;
+      const result=await supabaseClient.rpc('reject_kleos_request',{p_request_id:request.id});
+      if(result.error){setText('kleosApprovalsStatus','Erro ao rejeitar: '+result.error.message);approve.disabled=false;reject.disabled=false;return;}
+      setText('kleosApprovalsStatus','Solicitação rejeitada. Nenhum Kleos foi creditado.');
+      await loadPendingKleosRequests();
+    });
+    actions.append(approve,reject);card.append(actions);target.append(card);
+  });
+}
+document.getElementById('refreshKleosApprovals')?.addEventListener('click',loadPendingKleosRequests);
+
 async function loadAdminCharacters(approvedOnly = false) {
   const target = document.getElementById('charactersList');
   const { data, error } = await supabaseClient
@@ -854,6 +917,7 @@ async function loadAdminCharacters(approvedOnly = false) {
   });
   if (!adminCharacters.length) target.textContent = 'Ainda não existem fichas cadastradas.';
   renderGrantCharacterList();
+  loadPendingKleosRequests();
 }
 
 document.getElementById('characterSearch').addEventListener('input', renderGrantCharacterList);
@@ -922,9 +986,9 @@ document.getElementById('grantKleosForm').addEventListener('submit', async event
   button.disabled=true;
   setText('kleosStatus','Processando concessão de Kleos...');
   try{
-    const {data,error}=await supabaseClient.rpc('admin_bulk_grant_kleos',{p_grants:grants,p_reason:reason});
+    const {data,error}=await supabaseClient.rpc('admin_create_kleos_request',{p_grants:grants,p_reason:reason,p_distribution_mode:document.getElementById('grantMode').value});
     if(error)throw error;
-    setText('kleosStatus',`Concessão registrada para ${grants.length} personagem(ns).`);
+    setText('kleosStatus',`Solicitação enviada para aprovação (${grants.length} personagem(ns)).`);
     selectedCharacterIds.clear();
     form.reset();
     document.getElementById('uniformAmountWrap').style.display='block';
@@ -932,9 +996,9 @@ document.getElementById('grantKleosForm').addEventListener('submit', async event
     renderGrantCharacterList();
     await loadAdminCharacters();
     await loadGallery();
-    showKleosResult(true,`A concessão foi registrada com sucesso para ${grants.length} personagem(ns). Os saldos serão atualizados após a confirmação do banco de dados.`);
+    showKleosResult(true,`A solicitação de distribuição foi enviada para aprovação para ${grants.length} personagem(ns). Os saldos só serão atualizados depois que um administrador aprovar a solicitação.`);
   }catch(error){
-    const message='Não foi possível distribuir os Kleos. '+(error?.message||String(error));
+    const message='Não foi possível enviar a solicitação de Kleos. '+(error?.message||String(error));
     setText('kleosStatus',message);
     showKleosResult(false,message);
   }finally{
