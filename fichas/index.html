@@ -460,6 +460,20 @@ a{color:inherit;text-decoration:none}button,input{font:inherit}.shell{width:min(
 .catalog-detail-heading .skill-nature{margin:0!important;flex:0 0 auto}
 .catalog-detail-heading h2{flex:0 0 100%;margin:2px 0 0}
 .catalog-detail-heading p{flex:0 0 100%;margin-top:0}
+/* Evolução de atributos */
+.attribute-purchase-header{display:grid;grid-template-columns:1fr minmax(220px,360px);gap:9px 14px;align-items:center;padding:16px;border:1px solid #dfcbb5;border-radius:13px;background:#fff9ef;margin-bottom:18px}
+.attribute-purchase-header label{font:600 13px Cinzel;color:#49364d}
+.attribute-purchase-header select{width:100%;padding:10px;border:1px solid #d9c7b5;border-radius:9px;background:#fffdf9;color:#49364d}
+.attribute-balance{grid-column:1/-1;color:#765a3e;font-weight:800;font-size:12px}
+.attribute-purchase-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(225px,1fr));gap:13px}
+.attribute-purchase-card{padding:16px;border:1px solid #d8c2a5;border-radius:13px;background:linear-gradient(145deg,#fffdf8,#f4e9da);display:flex;flex-direction:column;gap:10px}
+.attribute-purchase-card h3{font:600 15px Cinzel;color:#49364d;margin:0}
+.attribute-purchase-card .attribute-code{font-size:10px;letter-spacing:1px;color:#9a7954;font-weight:800}
+.attribute-purchase-card .attribute-level{font:700 14px Cinzel;color:#49364d}
+.attribute-purchase-card .attribute-next{font-size:11px;color:#76656d;min-height:30px}
+.attribute-purchase-card button{margin-top:auto}
+.attribute-purchase-card button:disabled{opacity:.55;cursor:not-allowed}
+@media(max-width:600px){.attribute-purchase-header{grid-template-columns:1fr}.attribute-balance{grid-column:auto}}
 </style>
 </head>
 <body>
@@ -478,6 +492,7 @@ a{color:inherit;text-decoration:none}button,input{font:inherit}.shell{width:min(
     <button class="active" data-view="gallery" data-symbol="✧">Galeria</button>
     <button data-view="mine" data-symbol="♙" class="hidden" id="myCharactersNav">Meus personagens</button>
     <button data-view="skills" data-symbol="✦" id="skillsNav">Habilidades</button>
+    <button data-view="attributes" data-symbol="✧" id="attributesNav">Atributos</button>
     <button data-view="items" data-symbol="⚔" id="itemsNav">Itens</button>
     <button data-action="create" data-symbol="✦" class="hidden" id="createCharacterNav">Criar personagem</button>
     <span class="nav-spacer"></span>
@@ -512,7 +527,22 @@ a{color:inherit;text-decoration:none}button,input{font:inherit}.shell{width:min(
     </div>
   </section>
 
-  <section class="panel hidden" id="itemsPanel"><div class="panel-line"></div><div class="content"><div class="section-head"><div><div class="kicker">Arsenal do acampamento</div><h2>Catálogo de itens</h2><p>Conheça os artefatos e equipamentos especiais registrados no acervo.</p></div></div><div class="skills-toolbar"><input id="itemsSearch" type="search" placeholder="Pesquisar item..." aria-label="Pesquisar item"></div><div id="itemsCatalog" class="skills-catalog"><p class="dash-muted">Carregando itens...</p></div></div></section>
+  <section class="panel hidden" id="attributesPanel">
+  <div class="panel-line"></div>
+  <div class="content">
+    <div class="section-head">
+      <div><div class="kicker">Desenvolvimento do semideus</div><h2>Evolução de atributos</h2><p>Invista Kleos para aprimorar os atributos do seu personagem. Cada evolução aumenta um nível.</p></div>
+    </div>
+    <div class="attribute-purchase-header">
+      <label for="attributeCharacterSelect">Personagem</label>
+      <select id="attributeCharacterSelect"><option value="">Carregando personagem...</option></select>
+      <div class="attribute-balance" id="attributeBalance">Saldo disponível: — Kleos</div>
+    </div>
+    <div id="attributePurchaseGrid" class="attribute-purchase-grid"><p class="dash-muted">Carregando atributos...</p></div>
+    <div id="attributePurchaseStatus" class="dash-status" role="status" aria-live="polite"></div>
+  </div>
+</section>
+<section class="panel hidden" id="itemsPanel"><div class="panel-line"></div><div class="content"><div class="section-head"><div><div class="kicker">Arsenal do acampamento</div><h2>Catálogo de itens</h2><p>Conheça os artefatos e equipamentos especiais registrados no acervo.</p></div></div><div class="skills-toolbar"><input id="itemsSearch" type="search" placeholder="Pesquisar item..." aria-label="Pesquisar item"></div><div id="itemsCatalog" class="skills-catalog"><p class="dash-muted">Carregando itens...</p></div></div></section>
 <footer class="footer">ARQUIVOS DOS SEMIDEUSES · ACAMPAMENTO MEIO-SANGUE</footer>
 </div>
 
@@ -983,14 +1013,8 @@ document.getElementById('grantKleosForm').addEventListener('submit', async event
     grants=inputs.map(input=>({character_id:input.dataset.characterId,amount:Number(input.value)}));
   }
 
-  const confirmation=grants.map(grant=>{
-    const character=adminCharacters.find(item=>item.id===grant.character_id);
-    return `${character?.name||'Personagem'}: ${grant.amount} Kleos`;
-  }).join('\n');
-  if(!confirm(`Confirmar concessão de Kleos?\n\n${confirmation}\n\nMotivo: ${reason}`))return;
-
   button.disabled=true;
-  setText('kleosStatus','Processando concessão de Kleos...');
+  setText('kleosStatus','Enviando solicitação para aprovação...');showKleosResult(true,'A solicitação está sendo enviada. Aguarde a confirmação.','Enviando solicitação');
   try{
     const {data,error}=await supabaseClient.rpc('admin_create_kleos_request',{p_grants:grants,p_reason:reason,p_distribution_mode:mode});
     if(error)throw error;
@@ -1471,7 +1495,75 @@ document.querySelectorAll('[data-close-overlay]').forEach(b=>b.addEventListener(
 document.querySelectorAll('.overlay').forEach(o=>o.addEventListener('click',e=>{if(e.target===o){o.classList.remove('open');if(o.id==='counselorOverlay')document.getElementById('adminArea').appendChild(document.getElementById('kleosCard'));}}));
 document.querySelectorAll('[data-close-overlay]').forEach(b=>b.addEventListener('click',()=>{if(b.dataset.closeOverlay==='counselorOverlay'){document.getElementById('adminArea').appendChild(document.getElementById('kleosCard'));document.getElementById('kleosCard').style.display='';}}));
 document.addEventListener('keydown',e=>{if(e.key==='Escape'){document.querySelectorAll('.overlay.open').forEach(o=>{o.classList.remove('open');if(o.id==='counselorOverlay')document.getElementById('adminArea').appendChild(document.getElementById('kleosCard'));});}});
-document.querySelectorAll('#portalNav [data-view]').forEach(b=>b.addEventListener('click',()=>{galleryMode=b.dataset.view;galleryPageIndex=0;document.querySelectorAll('#portalNav [data-view]').forEach(x=>x.classList.toggle('active',x===b));document.getElementById('galleryPanel').classList.toggle('hidden',!['gallery','mine'].includes(galleryMode));document.getElementById('skillsPanel').classList.toggle('hidden',galleryMode!=='skills');document.getElementById('itemsPanel').classList.toggle('hidden',galleryMode!=='items');if(galleryMode==='skills')loadSkillCatalog();else if(galleryMode==='items')loadPublicItemCatalog();else renderGallery();}));
+
+const ATTRIBUTE_LABELS={FOR:'Força',VEL:'Velocidade',AGI:'Agilidade',RES:'Resistência',INT:'Inteligência',PER:'Percepção',POD:'Poder'};
+let attributePurchaseCharacters=[];
+let attributeCostRows=[];
+async function loadAttributePurchasePanel(){
+ const select=document.getElementById('attributeCharacterSelect');
+ const grid=document.getElementById('attributePurchaseGrid');
+ const balance=document.getElementById('attributeBalance');
+ if(!select||!grid)return;
+ grid.innerHTML='<p class="dash-muted">Carregando atributos...</p>';
+ const [{data:characters,error:characterError},{data:costs,error:costError}]=await Promise.all([
+  supabaseClient.from('characters').select('id,name,status').eq('owner_id',currentUserId).eq('status','approved').order('name'),
+  supabaseClient.from('progression_costs').select('level,cost').eq('progression_type','attribute').order('level')
+ ]);
+ if(characterError){grid.textContent='Não foi possível carregar seus personagens: '+characterError.message;return;}
+ if(costError){grid.textContent='Não foi possível carregar os custos dos atributos: '+costError.message;return;}
+ attributePurchaseCharacters=characters||[];attributeCostRows=costs||[];
+ if(!attributePurchaseCharacters.length){select.innerHTML='<option value="">Nenhum personagem aprovado</option>';balance.textContent='Saldo disponível: — Kleos';grid.innerHTML='<p class="dash-muted">Você precisa ter um personagem aprovado para evoluir atributos.</p>';return;}
+ const previous=select.value;
+ select.innerHTML=attributePurchaseCharacters.map(c=>`<option value="${escapeHtml(c.id)}">${escapeHtml(c.name)}</option>`).join('');
+ if(attributePurchaseCharacters.some(c=>c.id===previous))select.value=previous;
+ select.onchange=renderAttributePurchaseCards;
+ await renderAttributePurchaseCards();
+}
+async function renderAttributePurchaseCards(){
+ const select=document.getElementById('attributeCharacterSelect');
+ const grid=document.getElementById('attributePurchaseGrid');
+ const characterId=select?.value;
+ if(!characterId)return;
+ grid.innerHTML='<p class="dash-muted">Atualizando níveis...</p>';
+ const [{data:attributes,error:attributeError},{data:account,error:accountError}]=await Promise.all([
+  supabaseClient.from('character_attributes').select('attribute_code,level').eq('character_id',characterId),
+  supabaseClient.from('kleos_accounts').select('available_balance,total_balance').eq('character_id',characterId).maybeSingle()
+ ]);
+ if(attributeError){grid.textContent='Não foi possível carregar os atributos: '+attributeError.message;return;}
+ if(accountError){grid.textContent='Não foi possível carregar o saldo de Kleos: '+accountError.message;return;}
+ const levels=Object.fromEntries((attributes||[]).map(a=>[a.attribute_code,Number(a.level)]));
+ const balance=Number(account?.available_balance||0);
+ document.getElementById('attributeBalance').textContent=`Saldo disponível: ${balance.toLocaleString('pt-BR')} Kleos`;
+ grid.innerHTML='';
+ ['FOR','VEL','AGI','RES','INT','PER','POD'].forEach(code=>{
+  const current=Math.max(1,Number(levels[code]||1));
+  const next=current+1;
+  const costRow=attributeCostRows.find(x=>Number(x.level)===next);
+  const cost=costRow?Number(costRow.cost):null;
+  const card=document.createElement('article');card.className='attribute-purchase-card';
+  const title=document.createElement('h3');title.textContent=ATTRIBUTE_LABELS[code];
+  const codeLabel=document.createElement('span');codeLabel.className='attribute-code';codeLabel.textContent=code;
+  const level=document.createElement('div');level.className='attribute-level';level.textContent=`Nível atual: ${current}/5`;
+  const nextText=document.createElement('div');nextText.className='attribute-next';
+  const button=document.createElement('button');button.type='button';button.className='btn btn-dark';
+  if(current>=5){nextText.textContent='Nível máximo atingido.';button.textContent='Nível máximo';button.disabled=true;}
+  else if(cost===null){nextText.textContent=`Custo do nível ${next} não cadastrado.`;button.textContent='Indisponível';button.disabled=true;}
+  else{nextText.textContent=`Próximo nível: ${next} · Custo: ${cost} Kleos`;button.textContent=`Evoluir para nível ${next}`;button.disabled=balance<cost;button.addEventListener('click',()=>purchaseAttribute(characterId,code,button));}
+  card.append(codeLabel,title,level,nextText,button);grid.append(card);
+ });
+}
+async function purchaseAttribute(characterId,code,button){
+ if(!confirm(`Confirmar evolução de ${ATTRIBUTE_LABELS[code]}? O custo será consultado e descontado pelo banco de dados.`))return;
+ button.disabled=true;button.textContent='Processando...';
+ const {data,error}=await supabaseClient.rpc('purchase_character_attribute',{p_character_id:characterId,p_attribute_code:code});
+ if(error){alert('Não foi possível evoluir o atributo: '+error.message);button.disabled=false;button.textContent='Tentar novamente';return;}
+ const cost=data?.cost??'';
+ alert(`${ATTRIBUTE_LABELS[code]} evoluiu para o nível ${data?.new_level??'seguinte'}. Custo: ${cost} Kleos.`);
+ await renderAttributePurchaseCards();
+ await loadGallery();
+}
+
+document.querySelectorAll('#portalNav [data-view]').forEach(b=>b.addEventListener('click',()=>{galleryMode=b.dataset.view;galleryPageIndex=0;document.querySelectorAll('#portalNav [data-view]').forEach(x=>x.classList.toggle('active',x===b));document.getElementById('galleryPanel').classList.toggle('hidden',!['gallery','mine'].includes(galleryMode));document.getElementById('skillsPanel').classList.toggle('hidden',galleryMode!=='skills');document.getElementById('itemsPanel').classList.toggle('hidden',galleryMode!=='items');document.getElementById('attributesPanel').classList.toggle('hidden',galleryMode!=='attributes');if(galleryMode==='skills')loadSkillCatalog();else if(galleryMode==='items')loadPublicItemCatalog();else if(galleryMode==='attributes')loadAttributePurchasePanel();else renderGallery();}));
 document.getElementById('gallerySearch').addEventListener('input',()=>{galleryPageIndex=0;renderGallery()});
 document.getElementById('galleryPrev').addEventListener('click',()=>{galleryPageIndex=Math.max(0,galleryPageIndex-1);renderGallery()});
 document.getElementById('galleryNext').addEventListener('click',()=>{galleryPageIndex++;renderGallery()});
