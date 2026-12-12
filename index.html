@@ -490,8 +490,8 @@ body:before{content:"";position:fixed;inset:0;z-index:-1;background:linear-gradi
 /* Página inicial — portal de entrada */
 .home-page{padding:0!important;background:transparent!important;border:0!important;box-shadow:none!important}
 .home-hero-art{display:block;width:100%;height:clamp(220px,34vw,390px);object-fit:cover;object-position:center 52%;border:1px solid #d2a16d;border-radius:13px;box-shadow:0 12px 30px rgba(54,31,43,.18)}
-.home-welcome{display:grid;grid-template-columns:minmax(0,1fr) minmax(260px,.9fr);gap:30px;align-items:center;margin:28px 0 38px}
-.home-welcome-copy p{color:#57494b;font:14px/1.9 Inter,Arial,sans-serif;margin:0 0 13px}
+.home-welcome{display:block;margin:28px 0 38px}
+.home-welcome-copy{max-width:950px;margin:0 auto}.home-welcome-copy p{color:#57494b;font:14px/1.9 Inter,Arial,sans-serif;margin:0 0 13px}
 .home-quote{display:inline-block;margin-top:5px;padding:9px 16px;border-left:3px solid #c47a4d;background:linear-gradient(90deg,#f0d7b7,transparent);color:#70424a;font:italic 600 14px/1.6 Cinzel,Georgia,serif}
 .home-section{margin:35px 0 0}
 .home-section-title{display:flex;align-items:center;gap:13px;margin:0 0 17px;padding-bottom:11px;border-bottom:1px solid rgba(177,132,98,.48);color:#654653;font:600 clamp(20px,2.3vw,24px)/1.35 Cinzel,Georgia,serif}
@@ -515,7 +515,7 @@ body:before{content:"";position:fixed;inset:0;z-index:-1;background:linear-gradi
 .home-faq-link{display:inline-flex;margin-top:12px;color:#98634f;font:700 11px Inter,Arial,sans-serif;text-decoration:none;text-transform:uppercase;letter-spacing:.4px}
 .home-faq-link:hover{text-decoration:underline}
 .home-footer-note{margin:34px 0 4px;padding:19px;border-top:1px solid #cda77e;text-align:center;color:#704c4c;font:italic 600 15px/1.7 Cinzel,Georgia,serif}
-@media(max-width:850px){.home-archive-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.home-welcome{grid-template-columns:1fr;gap:10px}}
+@media(max-width:850px){.home-archive-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:620px){.home-hero-art{height:210px}.home-welcome{margin:22px 0 30px}.home-welcome-copy p{font-size:13px}.home-archive-grid,.home-steps{grid-template-columns:1fr 1fr}.home-archive-card{min-height:145px;padding:14px 12px}.home-archive-card strong{font-size:12px}.home-archive-card span:last-child{font-size:10.5px}.home-step{font-size:11.5px;padding:11px 9px}}
 
 </style>
@@ -551,11 +551,11 @@ body:before{content:"";position:fixed;inset:0;z-index:-1;background:linear-gradi
 <img class="home-hero-art" src="inicio-acampamento.png" alt="Vista ilustrada do Acampamento Meio-Sangue ao pôr do sol, com chalés, arena de treinamento, lago e o Pinheiro do Sacrifício"/>
 <div class="home-welcome">
 <div class="home-welcome-copy">
-<p>Entre o mundo dos mortais e o domínio dos deuses, existe um lugar onde histórias extraordinárias começam.</p>
-<p>O Acampamento Meio-Sangue é o refúgio daqueles que carregam o sangue dos antigos deuses. Um lugar de treinamento, descobertas, rivalidades e amizades, onde jovens semideuses aprendem a compreender sua natureza e encontrar seu próprio caminho.</p>
+<p>Entre o mundo dos mortais e o domínio dos deuses, existe um lugar onde histórias extraordinárias começam. Escondido dos olhos comuns, o Acampamento Meio-Sangue é o refúgio daqueles que carregam o sangue dos antigos deuses — um espaço onde jovens semideuses descobrem suas origens e aprendem a lidar com tudo aquilo que as acompanha.</p>
+<p>Em meio aos chalés, à arena de treinamento e às margens do lago, cada campista constrói sua própria trajetória. Há habilidades a desenvolver, amizades a conquistar, rivalidades entre chalés e mistérios que ainda aguardam para ser descobertos. Embora o mundo divino atravesse um período de calmaria, a vida no acampamento está longe de ser monótona: são as escolhas e iniciativas de seus moradores que dão movimento a esse universo.</p>
+<p>Este portal reúne os registros necessários para explorar esse mundo: sua história, as regras que orientam o desenvolvimento dos personagens, as habilidades, os equipamentos, as criaturas mitológicas e as divindades que compõem o Panteão. Consulte os arquivos, conheça os recursos disponíveis e encontre as informações que acompanharão a jornada do seu semideus.</p>
 <div class="home-quote">Sua história começa aqui. O que fará com ela?</div>
 </div>
-<div class="note">Este portal reúne os registros do acampamento: sua história, suas regras, as criaturas do mundo mitológico, os equipamentos disponíveis e as divindades que dão origem aos semideuses. Explore os arquivos e encontre o caminho para começar sua jornada.</div>
 </div>
 <section class="home-section">
 <h3 class="home-section-title">Explore os arquivos</h3>
@@ -568,15 +568,6 @@ body:before{content:"";position:fixed;inset:0;z-index:-1;background:linear-gradi
 <button class="home-archive-card" data-page="bestiario" type="button"><span class="home-archive-icon">♧</span><strong>Bestiário</strong><span>Monstros e criaturas mitológicas que habitam este mundo.</span></button>
 <button class="home-archive-card" data-page="pantheon" type="button"><span class="home-archive-icon">♜</span><strong>Panteão</strong><span>Conheça os deuses, seus domínios e suas linhagens.</span></button>
 <a class="home-archive-card" href="fichas/"><span class="home-archive-icon">✦</span><strong>Portal de Fichas</strong><span>Crie seu personagem, consulte habilidades e acompanhe sua ficha.</span></a>
-</div>
-</section>
-<section class="home-section">
-<h3 class="home-section-title">Por onde começar?</h3>
-<div class="home-steps">
-<div class="home-step">Leia a <strong>Ambientação</strong> para conhecer o cenário do RPG.</div>
-<div class="home-step">Consulte os <strong>Guias</strong> para entender a criação de personagens e o combate.</div>
-<div class="home-step">Explore o <strong>Panteão</strong> e escolha seu parentesco divino.</div>
-<div class="home-step">Acesse o <strong>Portal de Fichas</strong> e crie seu semideus.</div>
 </div>
 </section>
 <section class="home-section">
