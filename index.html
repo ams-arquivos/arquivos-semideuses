@@ -547,6 +547,7 @@ body:before{content:"";position:fixed;inset:0;z-index:-1;background:linear-gradi
 .zeus-info-label{display:block;font:700 9px Inter;letter-spacing:1.1px;text-transform:uppercase;color:#927b5c;margin-bottom:8px}
 .zeus-info-value{display:block;font:600 12px/1.65 Cinzel,serif;color:#463a3a}
 .zeus-copy p{font-size:13px;line-height:1.9;color:#5b5351;margin:0 0 12px}
+.zeus-descendants>p{font:13px/1.9 Inter,Arial,sans-serif;color:#5b5351;margin:0 0 12px}
 .zeus-skills-intro{font-size:13px;line-height:1.8;color:#655a57;margin:-3px 0 14px}
 .zeus-skills-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}
 .zeus-skill-card h4{font:600 13px Cinzel;color:#4b3948;margin:0 0 8px}
@@ -554,6 +555,15 @@ body:before{content:"";position:fixed;inset:0;z-index:-1;background:linear-gradi
 .zeus-compendium-note{border-left:3px solid #bd985e;padding:7px 0 7px 14px;margin-top:16px;color:#514b48;font-size:12px;line-height:1.8}
 @media(max-width:760px){.zeus-hero{grid-template-columns:1fr}.zeus-art{height:300px;min-height:0}.zeus-identity-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:480px){.zeus-intro{padding:20px}.zeus-skills-grid{grid-template-columns:1fr}.zeus-identity-grid{gap:8px}.zeus-info-card{padding:12px 10px}.zeus-info-value{font-size:11px}}
+
+
+/* Páginas individuais de Hera, Poseidon e Deméter */
+.god-detail-page{padding-top:24px!important}
+.god-detail-page .zeus-hero{grid-template-columns:minmax(260px,.86fr) minmax(0,1.14fr)}
+.god-detail-page .zeus-art{aspect-ratio:1/1;min-height:0;max-height:470px;object-fit:cover;object-position:center}
+.god-detail-page .availability-note{margin-top:17px;padding:13px 15px;border:1px solid #d7b98d;border-left:4px solid #a87950;border-radius:8px;background:#f5ead8;color:#5d4a3d;font:600 12px/1.75 Inter,Arial,sans-serif}
+.god-detail-page .availability-note strong{font-family:Cinzel,Georgia,serif}
+@media(max-width:760px){.god-detail-page .zeus-hero{grid-template-columns:1fr}.god-detail-page .zeus-art{height:auto;width:100%;max-height:none;aspect-ratio:1/1}}
 
 </style>
 </head>
@@ -946,6 +956,113 @@ body:before{content:"";position:fixed;inset:0;z-index:-1;background:linear-gradi
 
 </div>
 </section>
+
+<section class="page zeus-page god-detail-page" id="page-hera">
+<button class="zeus-back" type="button" data-page="pantheon">← Voltar ao Panteão</button>
+<div class="zeus-hero">
+<img class="zeus-art" src="hera.webp" alt="Representação ilustrada de Hera com seu cetro e manto adornado por penas de pavão"/>
+<div class="zeus-intro">
+<div class="zeus-eyebrow">Rainha do Olimpo · Deusa olímpica</div>
+<h2 class="zeus-name">Hera</h2>
+<div class="zeus-subtitle">Deusa do Casamento, da Família e das Mulheres</div>
+<p>Hera é a rainha do Olimpo, uma divindade de presença majestosa, orgulho imenso e autoridade difícil de contestar. Valoriza os vínculos, os juramentos e a dignidade da família, mas sua visão de lealdade é exigente e raramente tolera desrespeito. Inteligente, perspicaz e implacável quando contrariada, não costuma esquecer uma afronta — tampouco deixa de defender aquilo que considera sagrado.</p>
+<div class="availability-note"><strong>Sem descendentes semideuses:</strong> Hera não possui filhos semideuses no universo deste RPG. Esta página tem caráter exclusivamente informativo; não há criação de personagens filhos da deusa.</div>
+</div>
+</div>
+<div class="zeus-section"><h3>Identidade Divina</h3><div class="zeus-identity-grid">
+<div class="zeus-info-card"><span class="zeus-info-label">Domínios</span><span class="zeus-info-value">Casamento, família, parto, céu e mulheres</span></div>
+<div class="zeus-info-card"><span class="zeus-info-label">Símbolos</span><span class="zeus-info-value">Pavão, diadema, cetro, romã e lírio</span></div>
+<div class="zeus-info-card"><span class="zeus-info-label">Animal sagrado</span><span class="zeus-info-value">Pavão e vaca</span></div>
+<div class="zeus-info-card"><span class="zeus-info-label">Cores</span><span class="zeus-info-value">Branco, dourado, azul-real e púrpura</span></div>
+</div></div>
+<div class="zeus-section zeus-copy"><h3>Sobre a Divindade</h3>
+<p>Filha de Cronos e Reia, Hera é uma das principais divindades olímpicas e esposa de Zeus. Como rainha dos deuses, ocupa uma posição central na ordem do Olimpo e representa a união matrimonial, a proteção da família e os compromissos que sustentam esses laços. Também está associada ao parto, às mulheres e ao céu.</p>
+<p>Hera é orgulhosa, formal e profundamente consciente de sua posição. Não aprecia ser diminuída ou tratada com leviandade, e costuma responder a afrontas com uma frieza calculada. Sua inteligência e capacidade de observação fazem dela uma figura difícil de enganar; por trás da postura régia, há uma vontade obstinada e uma memória longa para promessas quebradas.</p>
+<p>Seus ideais de casamento e fidelidade, contudo, convivem com as contradições de sua própria relação com Zeus. A deusa pode ser protetora e justa com aqueles que respeitam seus princípios, mas também severa e vingativa quando acredita que sua honra ou os vínculos que protege foram violados.</p>
+</div>
+</section>
+
+<section class="page zeus-page god-detail-page" id="page-poseidon">
+<button class="zeus-back" type="button" data-page="pantheon">← Voltar ao Panteão</button>
+<div class="zeus-hero">
+<img class="zeus-art" src="poseidon.webp" alt="Representação ilustrada de Poseidon segurando seu tridente"/>
+<div class="zeus-intro">
+<div class="zeus-eyebrow">Os Três Grandes · Deus dos Mares</div>
+<h2 class="zeus-name">Poseidon</h2>
+<div class="zeus-cabin-number"><span>Chalé</span><strong>Nº 3</strong></div>
+<div class="zeus-subtitle">Senhor dos Oceanos, das Tempestades e dos Terremotos</div>
+<p>Poseidon é uma divindade poderosa, imprevisível e de temperamento tão vasto quanto o próprio mar. Pode ser descontraído, bem-humorado e surpreendentemente acessível, mas sua tranquilidade não deve ser confundida com fraqueza. Quando provocado, torna-se colérico e devastador; quando demonstra afeto, porém, costuma fazê-lo com sinceridade e lealdade.</p>
+<div class="availability-note"><strong>Vagas limitadas:</strong> por ser um dos Três Grandes, Poseidon possui um limite rigoroso de descendentes. A criação de filhos dessa divindade depende de vaga disponível e aprovação conforme as regras especiais do RPG.</div>
+</div>
+</div>
+<div class="zeus-section"><h3>Identidade Divina</h3><div class="zeus-identity-grid">
+<div class="zeus-info-card"><span class="zeus-info-label">Domínios</span><span class="zeus-info-value">Mar, tempestades, terremotos, secas, inundações e cavalos</span></div>
+<div class="zeus-info-card"><span class="zeus-info-label">Símbolos</span><span class="zeus-info-value">Tridente, golfinho, cavalo, touro e ondas</span></div>
+<div class="zeus-info-card"><span class="zeus-info-label">Animal sagrado</span><span class="zeus-info-value">Cavalo, golfinho e touro</span></div>
+<div class="zeus-info-card"><span class="zeus-info-label">Cores</span><span class="zeus-info-value">Azul-marinho, turquesa, verde-mar e branco</span></div>
+</div></div>
+<div class="zeus-section zeus-copy"><h3>Sobre a Divindade</h3>
+<p>Filho de Cronos e Reia, Poseidon recebeu o domínio dos mares após a derrota dos Titãs e a divisão dos reinos entre os irmãos. Seu poder, entretanto, não se limita às águas: ele também governa as tempestades, os terremotos, as secas, as inundações e os cavalos. Sua força é antiga e indomável, capaz de transformar a calmaria em catástrofe.</p>
+<p>Ao contrário da imagem austera de alguns deuses olímpicos, Poseidon pode demonstrar um humor descontraído e uma postura mais informal. É, ainda assim, orgulhoso e impulsivo, e sua paciência tem limites. A natureza de seu temperamento lembra o oceano: às vezes acolhedora e serena, às vezes turbulenta e impossível de conter. Apesar disso, demonstra afeto genuíno por aqueles que considera importantes e tende a valorizar coragem, honestidade e lealdade.</p>
+<p>Poseidon não é um soberano distante de tudo o que acontece em seu domínio. Tem interesse por suas criaturas e por aquilo que nasce do mar, mas também carrega antigas rivalidades e ressentimentos. Sua relação com os outros deuses pode oscilar entre a camaradagem e a disputa, especialmente quando sua autoridade é questionada.</p>
+</div>
+<div class="zeus-section zeus-descendants"><h3>Os Filhos de Poseidon</h3>
+<p>Os descendentes de Poseidon carregam uma ligação natural com as águas e com as forças que se movem sob sua superfície. Essa herança pode se manifestar de diferentes formas, desde uma afinidade instintiva com ambientes aquáticos até a capacidade de influenciar correntes e fenômenos marítimos.</p>
+<div class="zeus-descendant-grid">
+<article class="zeus-descendant-card"><h4>Herança divina</h4><p>A água é o elemento mais associado à linhagem. Seus descendentes podem apresentar facilidade para nadar, permanecer submersos e perceber mudanças no movimento das águas, além de uma conexão particular com o mar.</p></article>
+<article class="zeus-descendant-card"><h4>Características</h4><p>Podem demonstrar espírito independente, coragem, lealdade e um temperamento intenso. Essas tendências não determinam a personalidade de cada personagem, que permanece individual.</p></article>
+<article class="zeus-descendant-card"><h4>Poderes e aptidões</h4><p>Seus dons podem envolver hidrocinese, resistência e adaptação ao ambiente aquático, além de afinidade com criaturas marinhas. A extensão dessas capacidades depende das habilidades adquiridas e de seus níveis.</p></article>
+<article class="zeus-descendant-card"><h4>Particularidade da linhagem</h4><p>Por ser um dos Três Grandes, Poseidon está sujeito a um limite rigoroso de descendentes. A criação de filhos dessa divindade depende de vaga disponível e aprovação conforme as regras especiais do RPG.</p></article>
+</div></div>
+<div class="zeus-section"><h3>Habilidades Inatas</h3><p class="zeus-skills-intro">As habilidades inatas representam manifestações naturais da herança divina de Poseidon. Consulte o Compêndio de Habilidades, disponível no Portal dos Semideuses, para conhecer seus requisitos e níveis de progressão.</p>
+<div class="zeus-skills-grid">
+<article class="zeus-skill-card"><h4>Hidrocinese</h4><p>Capacidade de influenciar e manipular água, conduzindo pequenos volumes e alterando seu movimento conforme o domínio desenvolvido.</p></article>
+<article class="zeus-skill-card"><h4>Respiração Aquática</h4><p>Capacidade de respirar e permanecer submerso sem depender do ar, permitindo explorar ambientes aquáticos.</p></article>
+<article class="zeus-skill-card"><h4>Adaptação Marinha</h4><p>Maior resistência e desenvoltura em ambientes aquáticos, favorecendo a movimentação e a permanência sob a água.</p></article>
+<article class="zeus-skill-card"><h4>Comunicação Marinha</h4><p>Facilidade sobrenatural para compreender e se comunicar com determinadas criaturas marinhas, respeitando os limites da habilidade.</p></article>
+</div></div>
+</section>
+
+<section class="page zeus-page god-detail-page" id="page-demeter">
+<button class="zeus-back" type="button" data-page="pantheon">← Voltar ao Panteão</button>
+<div class="zeus-hero">
+<img class="zeus-art" src="demeter.webp" alt="Representação ilustrada de Deméter entre espigas de trigo e vegetação"/>
+<div class="zeus-intro">
+<div class="zeus-eyebrow">Deusa olímpica · Senhora das Colheitas</div>
+<h2 class="zeus-name">Deméter</h2>
+<div class="zeus-cabin-number"><span>Chalé</span><strong>Nº 4</strong></div>
+<div class="zeus-subtitle">Deusa da Agricultura, da Colheita e da Fertilidade</div>
+<p>Deméter é uma divindade maternal, prática e profundamente ligada aos ciclos da natureza. Pode ser acolhedora e generosa com aqueles que respeitam a terra e valorizam o que ela oferece, mas também é firme, obstinada e capaz de uma ira silenciosa quando algo ameaça aquilo que protege. Sua serenidade é a de quem conhece o tempo das sementes — e sua cólera, a de uma estação que se recusa a florescer.</p>
+<div class="availability-note"><strong>Deusa livre:</strong> Deméter não possui limite especial de descendentes no RPG. Qualquer jogador pode criar um personagem filho da deusa, seguindo as regras gerais de criação.</div>
+</div>
+</div>
+<div class="zeus-section"><h3>Identidade Divina</h3><div class="zeus-identity-grid">
+<div class="zeus-info-card"><span class="zeus-info-label">Domínios</span><span class="zeus-info-value">Agricultura, colheita, fertilidade, terra, estações, grãos, pão, nutrição, lei sagrada e ciclo da vida e da morte</span></div>
+<div class="zeus-info-card"><span class="zeus-info-label">Símbolos</span><span class="zeus-info-value">Espigas de trigo, tocha, foice, cornucópia e papoula</span></div>
+<div class="zeus-info-card"><span class="zeus-info-label">Animal sagrado</span><span class="zeus-info-value">Porca e serpente</span></div>
+<div class="zeus-info-card"><span class="zeus-info-label">Cores</span><span class="zeus-info-value">Verde, dourado, amarelo-trigo e marrom-terra</span></div>
+</div></div>
+<div class="zeus-section zeus-copy"><h3>Sobre a Divindade</h3>
+<p>Filha de Cronos e Reia, Deméter é responsável pela fertilidade da terra e pela prosperidade das colheitas. Seu domínio sustenta a vida dos mortais: é por meio de seus dons que os campos produzem grãos, que o alimento chega às mesas e que a natureza atravessa seus ciclos de crescimento, abundância e recolhimento. Também está ligada às estações do ano, à lei sagrada e aos mistérios que envolvem a vida e a morte.</p>
+<p>Deméter costuma ser retratada como uma deusa maternal e cuidadosa, mas não deve ser confundida com uma figura frágil ou passiva. É determinada, protetora e extremamente ligada àquilo que considera parte de sua responsabilidade. Sua afeição pode ser generosa, enquanto sua desaprovação tende a ser firme e difícil de contornar. A deusa conhece o valor da paciência e do cultivo, mas também sabe interromper a abundância quando é levada ao limite.</p>
+<p>Seu vínculo com a natureza não é apenas contemplativo: Deméter representa tanto a fartura quanto a escassez, lembrando que toda colheita depende de equilíbrio, cuidado e respeito aos ciclos naturais. Sua personalidade combina acolhimento, pragmatismo e uma força antiga que se manifesta quando a vida que sustenta é ameaçada.</p>
+</div>
+<div class="zeus-section zeus-descendants"><h3>Os Filhos de Deméter</h3>
+<p>Os descendentes de Deméter herdam uma afinidade especial com a terra fértil, as plantas e os ciclos de crescimento. Sua ligação com a natureza pode aparecer na facilidade para reconhecer espécies vegetais, cuidar de jardins e perceber as condições do solo, desenvolvendo-se em manifestações sobrenaturais conforme suas habilidades.</p>
+<div class="zeus-descendant-grid">
+<article class="zeus-descendant-card"><h4>Herança divina</h4><p>A fertilidade e o cultivo são marcas centrais dessa linhagem. Os filhos da deusa podem demonstrar sensibilidade à saúde das plantas, à qualidade do solo e às mudanças naturais das estações.</p></article>
+<article class="zeus-descendant-card"><h4>Características</h4><p>É comum associá-los à paciência, ao cuidado e à persistência, embora também possam ser teimosos e protetores. Essas características são possibilidades narrativas, não traços obrigatórios.</p></article>
+<article class="zeus-descendant-card"><h4>Poderes e aptidões</h4><p>Seus dons podem envolver fitocinese, influência sobre o crescimento vegetal e percepção da natureza. A extensão de cada manifestação depende das habilidades adquiridas e de seus níveis.</p></article>
+<article class="zeus-descendant-card"><h4>Particularidade da linhagem</h4><p>Deméter é uma deusa livre no RPG. Não há limite especial de vagas para seus descendentes, e qualquer jogador pode criar um filho da deusa seguindo as regras gerais de criação.</p></article>
+</div></div>
+<div class="zeus-section"><h3>Habilidades Inatas</h3><p class="zeus-skills-intro">As habilidades inatas representam manifestações naturais da herança divina de Deméter. Consulte o Compêndio de Habilidades, disponível no Portal dos Semideuses, para conhecer seus requisitos e níveis de progressão.</p>
+<div class="zeus-skills-grid">
+<article class="zeus-skill-card"><h4>Fitocinese</h4><p>Capacidade de influenciar plantas e estimular seu crescimento, movimento ou desenvolvimento dentro dos limites de domínio do semideus.</p></article>
+<article class="zeus-skill-card"><h4>Comunicação Vegetal</h4><p>Sensibilidade sobrenatural que permite perceber sinais e impressões transmitidos pela vegetação, conforme o nível da habilidade.</p></article>
+<article class="zeus-skill-card"><h4>Afinidade Agrícola</h4><p>Conhecimento instintivo sobre cultivo, sementes, solos e condições favoráveis ao desenvolvimento das plantas.</p></article>
+<article class="zeus-skill-card"><h4>Percepção Natural</h4><p>Maior sensibilidade a alterações no ambiente natural, especialmente em áreas de vegetação e solo fértil.</p></article>
+</div></div>
+</section>
 </div></main><footer>ARQUIVOS DOS SEMIDEUSES</footer></div>
 <script>
 const entries=[
@@ -963,5 +1080,5 @@ document.addEventListener("keydown",e=>{if(e.key==="Escape")setDrawer(false)});
 document.querySelectorAll(".nav-link").forEach(x=>x.addEventListener("click",()=>{page(x.dataset.page);setDrawer(false)}));
 document.querySelectorAll(".system-card, .system-back, .guide-card, .home-archive-card, .home-faq-link, .zeus-back").forEach(x=>x.addEventListener("click",()=>page(x.dataset.page)));
 document.getElementById("pantheon").addEventListener("click",()=>{page("pantheon");setDrawer(false)});document.getElementById("pantheonClose").addEventListener("click",()=>page("inicio"));
-document.getElementById("filters").addEventListener("click",e=>{const b=e.target.closest("[data-filter]");if(!b)return;filter=b.dataset.filter;document.querySelectorAll(".filter").forEach(x=>x.classList.toggle("active",x===b));render()});document.getElementById("search").addEventListener("input",render);grid.addEventListener("click",e=>{const c=e.target.closest("[data-god]");if(c&&c.dataset.god==="Zeus")page("zeus")});render();
+document.getElementById("filters").addEventListener("click",e=>{const b=e.target.closest("[data-filter]");if(!b)return;filter=b.dataset.filter;document.querySelectorAll(".filter").forEach(x=>x.classList.toggle("active",x===b));render()});document.getElementById("search").addEventListener("input",render);grid.addEventListener("click",e=>{const c=e.target.closest("[data-god]");if(c&&["Zeus","Hera","Poseidon","Deméter"].includes(c.dataset.god))page(c.dataset.god.toLocaleLowerCase("pt-BR").normalize("NFD").replace(/[\u0300-\u036f]/g,""))});render();
 </script></body></html>
