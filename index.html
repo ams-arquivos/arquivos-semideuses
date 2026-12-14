@@ -571,6 +571,13 @@ body:before{content:"";position:fixed;inset:0;z-index:-1;background:linear-gradi
 .being-detail-page .zeus-cabin-number strong{font-size:13px;letter-spacing:.2px}
 .being-detail-page .zeus-descendant-card h4{color:#79523f}
 @media(max-width:620px){.being-detail-page .zeus-cabin-number strong{font-size:12px}}
+
+/* Navegação interna da Ambientação */
+.ambient-choice-grid{max-width:920px;margin:30px auto 10px;grid-template-columns:repeat(2,minmax(0,1fr))}
+.ambient-choice-grid .home-archive-card{min-height:190px}
+.ambient-return{display:flex;justify-content:center;margin:28px 0 8px}
+@media(max-width:650px){.ambient-choice-grid{grid-template-columns:1fr}}
+
 </style>
 </head>
 <body><div class="sky"><div class="sun-disc"></div><div class="distant-ridge"></div><div class="pine-line"></div></div><div class="site">
@@ -838,6 +845,48 @@ body:before{content:"";position:fixed;inset:0;z-index:-1;background:linear-gradi
 <aside class="system-example strength-note"><span class="example-label">Observação — Equipamentos e Força</span>Utilizar equipamentos que exijam um nível de Força superior ao seu reduz em <strong>1 quadrado de movimentação do seu atributo Velocidade para cada nível de Força de diferença</strong>. A Velocidade final do semideus em combate nunca poderá ser menor que 1 quadrado por turno.</aside>
 </section>
 <section class="page ambient-page" id="page-ambientacao">
+<div class="kicker">Acampamento Meio-Sangue</div>
+<h2 class="ambient-title">Ambientação</h2>
+<p class="lead ambient-intro">Explore a história que trouxe o Acampamento Meio-Sangue até o presente e conheça sua organização, rotina e estrutura atual.</p>
+<div class="home-archive-grid ambient-choice-grid">
+<button class="home-archive-card" data-page="ambientacao-cronicas" type="button"><span class="home-archive-icon">✦</span><strong>História do Acampamento</strong><span>As Cinzas da Colina e O Peso da Calmaria: os acontecimentos que moldaram esta geração.</span></button>
+<button class="home-archive-card" data-page="ambientacao-estrutura" type="button"><span class="home-archive-icon">⌂</span><strong>Estrutura e Atividades</strong><span>Conheça a direção, a organização, os espaços e a vida cotidiana do Acampamento.</span></button>
+</div>
+</section>
+
+<section class="page ambient-page" id="page-ambientacao-estrutura">
+<button class="zeus-back" type="button" data-page="ambientacao">← Voltar à Ambientação</button>
+<div class="kicker">Acampamento Meio-Sangue · Organização atual</div>
+<h2 class="ambient-title">Estrutura e Atividades</h2>
+<p class="lead ambient-intro">O Acampamento Meio-Sangue atravessa um período de reorganização. Sua estrutura busca acolher semideuses e seres da natureza, oferecendo espaço para convivência, treinamento e participação nas atividades coletivas.</p>
+<article class="chronicle">
+<header class="chronicle-heading"><h3>A Direção do Acampamento</h3></header>
+<div class="chronicle-text">
+<p>Após decisão de Zeus, Dionísio foi retirado de seu castigo e deixou a direção do Acampamento Meio-Sangue. Desde então, a administração passou a ser responsabilidade exclusiva de Quíron, que coordena a rotina, a orientação dos campistas e a organização das atividades.</p>
+<p>Quíron conduz o funcionamento do acampamento com o apoio dos conselheiros e das estruturas de representação dos campistas. O Conselho do Acampamento constitui um espaço de participação nas questões coletivas, permitindo que diferentes grupos tenham voz nos assuntos que afetam a comunidade.</p>
+</div>
+</article>
+<div class="chronicle-divider"><span>✦</span></div>
+<article class="chronicle">
+<header class="chronicle-heading"><h3>Participação dos Seres</h3></header>
+<div class="chronicle-text">
+<p>Uma das mudanças mais importantes foi a ampliação da participação dos seres da natureza na vida do Acampamento. Sátiros e ninfas, assim que desejarem, podem integrar as atividades oferecidas aos campistas, participar de treinamentos, eventos e missões, respeitando as condições e a organização de cada atividade.</p>
+<p>Essa integração também se estende à representação: os seres podem ocupar um lugar no Conselho do Acampamento, contribuindo com opiniões e decisões sobre a convivência, a segurança e os rumos da comunidade. A participação deixa de ser restrita à proteção ou ao acompanhamento dos semideuses e passa a reconhecer esses seres como parte ativa do Acampamento.</p>
+</div>
+</article>
+<div class="chronicle-divider"><span>✦</span></div>
+<article class="chronicle">
+<header class="chronicle-heading"><h3>Rotina e Atividades</h3></header>
+<div class="chronicle-text">
+<p>A rotina reúne atividades de treinamento, aprendizado e convivência. Os campistas podem desenvolver suas habilidades, praticar combate, aprimorar o uso de equipamentos, participar de atividades coletivas e estabelecer vínculos com os demais moradores do Acampamento.</p>
+<p>As missões também fazem parte da dinâmica do lugar. Semideuses e seres que desejarem participar podem ser convocados ou formar grupos para cumprir tarefas e expedições, conforme a proposta de cada missão e a avaliação de seus responsáveis. Essas jornadas permitem que os participantes contribuam diretamente para a proteção do mundo mitológico e para os interesses do Acampamento.</p>
+<p>Fora das atividades organizadas, os espaços permanecem disponíveis para a convivência e as interações livres. O cotidiano é construído pelas escolhas dos próprios personagens, pelas relações entre chalés e grupos e pelos acontecimentos que surgem de suas ações.</p>
+</div>
+</article>
+<div class="ambient-return"><button class="system-back" type="button" data-page="ambientacao">Voltar às opções de Ambientação</button></div>
+</section>
+
+<section class="page ambient-page" id="page-ambientacao-cronicas">
 <div class="kicker">Crônicas do Acampamento Meio-Sangue</div>
 <h2 class="ambient-title">Ambientação</h2>
 <p class="lead ambient-intro">Conheça os acontecimentos que marcaram a história do Acampamento Meio-Sangue, desde a guerra contra os Titãs até os anos de calmaria que moldaram uma nova geração de semideuses.</p>
@@ -1787,7 +1836,7 @@ body:before{content:"";position:fixed;inset:0;z-index:-1;background:linear-gradi
 <h2 class="zeus-name">Melíades</h2>
 <div class="zeus-cabin-number"><span>Vínculo</span><strong>Conselho dos Seres</strong></div>
 <div class="zeus-subtitle">Ninfas vinculadas aos freixos e às árvores da natureza</div>
-<p>As melíades são ninfas associadas aos freixos, árvores tradicionalmente relacionadas à força, à resistência e à proteção. Como espíritos da natureza, possuem uma ligação profunda com a vida vegetal e com os ambientes em que essas árvores crescem. Sua existência representa uma expressão antiga da vitalidade das florestas.</p>
+<p>As melíades são as ninfas primordiais dentre as dríades, filhas de Urano e Gaia. Desaparecidas por muito tempo, retornaram ao mundo quando, durante uma missão, semideuses encontraram sementes consideradas mágicas e as plantaram no Acampamento Meio-Sangue. Dessas sementes nasceram as novas melíades. Ainda jovens, elas não alcançaram seu poder total — aquele que as tornaria as mais poderosas dentre as dríades.</p>
 </div>
 </div>
 <div class="zeus-section"><h3>Identidade do Ser</h3><div class="zeus-identity-grid">
@@ -1797,14 +1846,14 @@ body:before{content:"";position:fixed;inset:0;z-index:-1;background:linear-gradi
 <div class="zeus-info-card"><span class="zeus-info-label">Vínculo</span><span class="zeus-info-value">Conselho dos Seres</span></div>
 </div></div>
 <div class="zeus-section zeus-copy"><h3>Sobre a Espécie</h3>
-<p>As melíades são espíritos femininos da natureza cuja origem está ligada aos freixos. Sua aparência é geralmente humanoide, podendo apresentar traços vegetais sutis, como marcas semelhantes a veios de madeira, folhas nos cabelos ou tonalidades que remetem à casca e à folhagem da árvore.</p>
-<p>Por estarem vinculadas a uma espécie arbórea, as melíades possuem sensibilidade especial à saúde das árvores e aos ciclos de crescimento da vegetação. Sua relação com a natureza é mais profunda do que simples afinidade: os freixos fazem parte de sua identidade espiritual.</p>
-<p>Embora compartilhem uma origem comum, cada melíade possui personalidade e trajetória próprias. Algumas podem atuar como guardiãs de bosques e árvores antigas; outras podem viver entre mortais ou acompanhar comunidades que preservam ambientes naturais.</p>
+<p>As melíades são as ninfas primordiais dentre as dríades, filhas de Urano e Gaia, e possuem uma ligação ancestral com os freixos. Após permanecerem desaparecidas por eras, voltaram a nascer quando semideuses encontraram sementes mágicas durante uma missão e as plantaram no Acampamento Meio-Sangue.</p>
+<p>As melíades que renasceram são jovens e ainda não manifestaram todo o poder de sua linhagem. Embora sejam destinadas a se tornar as mais poderosas dentre as dríades, suas capacidades ainda estão em desenvolvimento. Sua aparência pode apresentar traços vegetais sutis, como marcas semelhantes a veios de madeira, folhas nos cabelos ou tonalidades que remetem à casca e à folhagem das árvores.</p>
+<p>Cada melíade possui personalidade e trajetória próprias. Sua relação com a natureza é profunda, especialmente com os freixos, e sua existência representa o retorno de uma linhagem primordial que permaneceu ausente por muito tempo.</p>
 </div>
 <div class="zeus-section zeus-descendants"><h3>Características e Aptidões</h3>
 <p>As melíades são ninfas associadas aos freixos, árvores tradicionalmente relacionadas à força, à resistência e à proteção. Como espíritos da natureza, possuem uma ligação profunda com a vida vegetal e com os ambientes em que essas árvores crescem. Sua existência representa uma expressão antiga da vitalidade das florestas.</p>
 <div class="zeus-descendant-grid">
-<article class="zeus-descendant-card"><h4>Natureza da espécie</h4><p>A ligação com os freixos define a natureza das melíades. Elas reconhecem sinais de saúde, dano e transformação nas árvores, especialmente naquelas com as quais possuem vínculo.</p></article>
+<article class="zeus-descendant-card"><h4>Natureza da espécie</h4><p>A ligação com os freixos define a natureza das melíades. Elas reconhecem sinais de saúde, dano e transformação nas árvores, especialmente naquelas com as quais possuem vínculo. Diferentemente das demais dríades, são as únicas capazes de se afastar muito de sua árvore sem sofrer as limitações impostas por esse vínculo.</p></article>
 <article class="zeus-descendant-card"><h4>Características</h4><p>Podem apresentar traços físicos inspirados na madeira e na folhagem. Paciência, firmeza e senso de proteção podem aparecer, mas não são características obrigatórias.</p></article>
 <article class="zeus-descendant-card"><h4>Poderes e aptidões</h4><p>Podem desenvolver sensibilidade vegetal, influência limitada sobre raízes e galhos e resistência relacionada à natureza arbórea. A extensão dessas capacidades depende de habilidades e progressão.</p></article>
 <article class="zeus-descendant-card"><h4>Particularidade do ser</h4><p>As melíades possuem vagas limitadas no RPG, assim como os descendentes dos Três Grandes. A criação de personagens dessa espécie depende de vaga disponível e aprovação conforme as regras especiais do Conselho dos Seres.</p></article>
