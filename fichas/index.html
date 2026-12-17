@@ -512,6 +512,9 @@ a{color:inherit;text-decoration:none}button,input{font:inherit}.shell{width:min(
 .feat-card{border:1px solid #e8d9ca!important;background:linear-gradient(145deg,#fffdf9,#f7eee5)!important}
 .feat-card strong{display:block;color:#49364d;font:600 15px Cinzel;margin-bottom:7px}
 .feat-card p{margin:0;line-height:1.75;white-space:pre-wrap}
+#portalNav button{white-space:nowrap}
+#portalNav{flex-wrap:nowrap}
+@media(max-width:760px){#portalNav{flex-wrap:wrap}}
 </style>
 </head>
 <body>
@@ -531,7 +534,7 @@ a{color:inherit;text-decoration:none}button,input{font:inherit}.shell{width:min(
     <button data-view="skills" data-symbol="✦" id="skillsNav">Habilidades</button>
     <button data-view="items" data-symbol="⚔" id="itemsNav">Itens</button>
     <span class="nav-spacer"></span>
-    <button data-action="my-page" data-symbol="♙" id="myPageNav" class="hidden">Minha página</button>
+    <button data-action="my-page" data-symbol="♙" id="myPageNav" class="hidden">Minha Página</button>
     <button data-action="kleos" data-symbol="✧" class="hidden" id="kleosNav">Distribuir Kleos</button>
     <button data-action="admin" data-symbol="⚙" class="hidden" id="adminNav">Administração</button>
   </nav>
@@ -591,20 +594,20 @@ a{color:inherit;text-decoration:none}button,input{font:inherit}.shell{width:min(
 <section class="wizard-step hidden" data-step="3"><div class="kicker">Etapa 4 de 4</div><h3>Revisão e envio</h3><p class="dash-muted">Revise as informações antes de enviar a ficha para avaliação. O envio é definitivo e ficará pendente de aprovação.</p><div id="characterReview" class="dash-item"></div></section>
 <div class="wizard-actions"><button type="button" class="btn btn-outline" id="wizardBack">Voltar</button><div class="dash-row"><button type="button" class="btn btn-outline" id="wizardSave">Salvar rascunho</button><button type="button" class="btn btn-dark" id="wizardNext">Continuar</button></div></div><div id="wizardStatus" class="dash-status" role="status"></div></form></div></div></div>
 
-<div class="overlay" id="myPageOverlay" role="dialog" aria-modal="true" aria-labelledby="myPageTitle"><div class="overlay-panel admin-overlay-panel"><div class="overlay-head"><h2 id="myPageTitle">Minha página</h2><button class="close" data-close-overlay="myPageOverlay" aria-label="Fechar">×</button></div><div class="overlay-body"><div class="admin-workspace"><aside class="admin-submenu" aria-label="Menu do jogador"><button type="button" class="active" data-player-target="create">Criar personagem</button><button type="button" data-player-target="character">Meu personagem</button><button type="button" data-player-target="attributes">Distribuir atributos</button></aside><div class="admin-content"><section class="player-section" data-player-section="create"><h3>Criar personagem</h3><p class="dash-muted">Crie uma ficha, salve como rascunho ou envie para avaliação.</p><button type="button" class="btn btn-dark" id="playerCreateCharacter">Abrir formulário de personagem</button><div id="playerCreateStatus" class="dash-status"></div></section><section class="player-section hidden" data-player-section="character"><h3>Meu personagem</h3><div id="playerCharacterContent" class="dash-list">Carregando personagem...</div></section><section class="player-section hidden" data-player-section="attributes"><h3>Distribuir atributos</h3><p class="dash-muted">Selecione seu personagem para consultar os níveis e evoluir atributos com Kleos.</p><div id="playerAttributesContent"></div></section></div></div></div></div></div>
+<div class="overlay" id="myPageOverlay" role="dialog" aria-modal="true" aria-labelledby="myPageTitle"><div class="overlay-panel admin-overlay-panel"><div class="overlay-head"><h2 id="myPageTitle">Minha Página</h2><button class="close" data-close-overlay="myPageOverlay" aria-label="Fechar">×</button></div><div class="overlay-body"><div class="admin-workspace"><aside class="admin-submenu" aria-label="Menu do jogador"><button type="button" class="active" data-player-target="create">Criar Personagem</button><button type="button" data-player-target="character">Meu Personagem</button><button type="button" data-player-target="attributes">Kleos</button></aside><div class="admin-content"><section class="player-section" data-player-section="create"><h3>Criar Personagem</h3><p class="dash-muted">Crie uma ficha, salve como rascunho ou envie para avaliação.</p><button type="button" class="btn btn-dark" id="playerCreateCharacter">Abrir formulário de personagem</button><div id="playerCreateStatus" class="dash-status"></div></section><section class="player-section hidden" data-player-section="character"><h3>Meu Personagem</h3><div id="playerCharacterContent" class="dash-list">Carregando personagem...</div></section><section class="player-section hidden" data-player-section="attributes"><h3>Kleos</h3><p class="dash-muted">Selecione seu personagem para consultar os níveis e evoluir atributos com Kleos.</p><div id="playerAttributesContent"></div></section></div></div></div></div></div>
 <div class="overlay" id="adminOverlay" role="dialog" aria-modal="true" aria-labelledby="adminOverlayTitle"><div class="overlay-panel admin-overlay-panel"><div class="overlay-head"><h2 id="adminOverlayTitle">Painel administrativo</h2><button class="close" data-close-overlay="adminOverlay" aria-label="Fechar">×</button></div><div class="overlay-body"><div id="adminArea" style="display:block">
 <div class="admin-workspace">
 <aside class="admin-submenu" aria-label="Seções administrativas">
-<button type="button" class="active" data-admin-target="kleos">Distribuir Kleos</button>
-<button type="button" data-admin-target="kleos-approvals">Aprovar distribuição de Kleos</button>
-<button type="button" data-admin-target="skill">Cadastrar habilidade</button>
-<button type="button" data-admin-target="item-catalog">Cadastrar item</button>
-<button type="button" data-admin-target="item-distribute">Distribuir item</button>
-<button type="button" data-admin-target="grant-skill">Distribuir habilidade</button>
-<button type="button" data-admin-target="remove-catalog">Excluir item ou habilidade</button>
-<button type="button" data-admin-target="approvals">Avaliar fichas</button>
-<button type="button" data-admin-target="users">Usuários e cargos</button>
-<button type="button" data-admin-target="feats">Gerar Feito</button>
+<button type="button" data-admin-target="feats">Cadastro de Feito</button>
+<button type="button" class="active" data-admin-target="kleos">Distribuição de Kleos</button>
+<button type="button" data-admin-target="kleos-approvals">Aprovação de Kleos</button>
+<button type="button" data-admin-target="skill">Cadastro de Habilidade</button>
+<button type="button" data-admin-target="item-catalog">Cadastro de Item</button>
+<button type="button" data-admin-target="item-distribute">Distribuição de Item</button>
+<button type="button" data-admin-target="grant-skill">Distribuição de Habilidade</button>
+<button type="button" data-admin-target="remove-catalog">Exclusão de Item/Habilidade</button>
+<button type="button" data-admin-target="approvals">Avaliação de Ficha</button>
+<button type="button" data-admin-target="users">Usuários e Cargos</button>
 </aside>
 <div class="admin-content"><div class="dashboard-grid">
 <section class="dash-card admin-section" data-admin-section="remove-catalog" id="adminRemoveCatalog">
