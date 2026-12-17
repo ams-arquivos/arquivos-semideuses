@@ -528,12 +528,10 @@ a{color:inherit;text-decoration:none}button,input{font:inherit}.shell{width:min(
 
   <nav class="portal-nav" id="portalNav" aria-label="Navegação do portal">
     <button class="active" data-view="gallery" data-symbol="✧">Galeria</button>
-    <button data-view="mine" data-symbol="♙" class="hidden" id="myCharactersNav">Meus personagens</button>
     <button data-view="skills" data-symbol="✦" id="skillsNav">Habilidades</button>
-    <button data-view="attributes" data-symbol="✧" id="attributesNav">Atributos</button>
     <button data-view="items" data-symbol="⚔" id="itemsNav">Itens</button>
-    <button data-action="create" data-symbol="✦" class="hidden" id="createCharacterNav">Criar personagem</button>
     <span class="nav-spacer"></span>
+    <button data-action="my-page" data-symbol="♙" id="myPageNav" class="hidden">Minha página</button>
     <button data-action="kleos" data-symbol="✧" class="hidden" id="kleosNav">Distribuir Kleos</button>
     <button data-action="admin" data-symbol="⚙" class="hidden" id="adminNav">Administração</button>
   </nav>
@@ -593,6 +591,7 @@ a{color:inherit;text-decoration:none}button,input{font:inherit}.shell{width:min(
 <section class="wizard-step hidden" data-step="3"><div class="kicker">Etapa 4 de 4</div><h3>Revisão e envio</h3><p class="dash-muted">Revise as informações antes de enviar a ficha para avaliação. O envio é definitivo e ficará pendente de aprovação.</p><div id="characterReview" class="dash-item"></div></section>
 <div class="wizard-actions"><button type="button" class="btn btn-outline" id="wizardBack">Voltar</button><div class="dash-row"><button type="button" class="btn btn-outline" id="wizardSave">Salvar rascunho</button><button type="button" class="btn btn-dark" id="wizardNext">Continuar</button></div></div><div id="wizardStatus" class="dash-status" role="status"></div></form></div></div></div>
 
+<div class="overlay" id="myPageOverlay" role="dialog" aria-modal="true" aria-labelledby="myPageTitle"><div class="overlay-panel admin-overlay-panel"><div class="overlay-head"><h2 id="myPageTitle">Minha página</h2><button class="close" data-close-overlay="myPageOverlay" aria-label="Fechar">×</button></div><div class="overlay-body"><div class="admin-workspace"><aside class="admin-submenu" aria-label="Menu do jogador"><button type="button" class="active" data-player-target="create">Criar personagem</button><button type="button" data-player-target="character">Meu personagem</button><button type="button" data-player-target="attributes">Distribuir atributos</button></aside><div class="admin-content"><section class="player-section" data-player-section="create"><h3>Criar personagem</h3><p class="dash-muted">Crie uma ficha, salve como rascunho ou envie para avaliação.</p><button type="button" class="btn btn-dark" id="playerCreateCharacter">Abrir formulário de personagem</button><div id="playerCreateStatus" class="dash-status"></div></section><section class="player-section hidden" data-player-section="character"><h3>Meu personagem</h3><div id="playerCharacterContent" class="dash-list">Carregando personagem...</div></section><section class="player-section hidden" data-player-section="attributes"><h3>Distribuir atributos</h3><p class="dash-muted">Selecione seu personagem para consultar os níveis e evoluir atributos com Kleos.</p><div id="playerAttributesContent"></div></section></div></div></div></div></div>
 <div class="overlay" id="adminOverlay" role="dialog" aria-modal="true" aria-labelledby="adminOverlayTitle"><div class="overlay-panel admin-overlay-panel"><div class="overlay-head"><h2 id="adminOverlayTitle">Painel administrativo</h2><button class="close" data-close-overlay="adminOverlay" aria-label="Fechar">×</button></div><div class="overlay-body"><div id="adminArea" style="display:block">
 <div class="admin-workspace">
 <aside class="admin-submenu" aria-label="Seções administrativas">
@@ -641,7 +640,7 @@ a{color:inherit;text-decoration:none}button,input{font:inherit}.shell{width:min(
 </form>
 <div id="adminFeatStatus" class="dash-status" role="status" aria-live="polite"></div>
 </section>
-<section class="dash-card admin-section" data-admin-section="approvals"><h3>Fichas para avaliação</h3><p class="dash-muted">Aprove ou rejeite fichas enviadas pelos jogadores.</p><div id="charactersList" class="dash-list"><span class="dash-muted">Carregando fichas...</span></div><div id="charactersStatus" class="dash-status" aria-live="polite"></div></section>
+<section class="dash-card admin-section" data-admin-section="approvals"><h3>Avaliar fichas</h3><p class="dash-muted">Aprove ou rejeite fichas enviadas pelos jogadores e pedidos de exclusão.</p><h4>Criação e revisão de personagens</h4><div id="charactersList" class="dash-list"><span class="dash-muted">Carregando fichas...</span></div><div id="charactersStatus" class="dash-status" aria-live="polite"></div><h4 style="margin-top:22px">Solicitações de exclusão</h4><div id="characterDeletionRequests" class="dash-list"><span class="dash-muted">Carregando solicitações...</span></div><div id="characterDeletionStatus" class="dash-status" aria-live="polite"></div></section>
 <section class="dash-card admin-section" data-admin-section="kleos-approvals" id="kleosApprovals"><h3>Aprovar distribuição de Kleos</h3><p class="dash-muted">Revise os valores solicitados. Os saldos só serão creditados após a aprovação.</p><button type="button" class="btn btn-outline" id="refreshKleosApprovals">Atualizar solicitações</button><div id="kleosApprovalsList" class="dash-list"><p class="dash-muted">Carregando solicitações...</p></div><div id="kleosApprovalsStatus" class="dash-status" aria-live="polite"></div></section>
 <section class="dash-card admin-section" data-admin-section="kleos" id="kleosCard"><h3>Conceder Kleos</h3><form id="grantKleosForm" class="dash-form"><input id="characterSearch" type="search" placeholder="Pesquisar personagem pelo nome..." autocomplete="off"><div class="dash-row" style="justify-content:space-between"><span class="dash-muted" id="selectionCount">0 personagens selecionados</span><button class="btn btn-outline" type="button" id="selectVisible">Selecionar resultados</button></div><div id="grantCharacterList" class="dash-list" style="max-height:260px;overflow:auto;padding:2px"></div><label for="grantMode" class="dash-muted">Modo de concessão</label><select id="grantMode"><option value="uniform">Mesmo valor para todos</option><option value="individual">Valor individual por personagem</option></select><div id="uniformAmountWrap"><input id="grantAmount" type="number" min="1" step="1" placeholder="Quantidade de Kleos para cada personagem"></div><div id="individualAmounts" class="dash-list" style="display:none"></div><input id="grantReason" type="text" maxlength="500" placeholder="Motivo da concessão" required><button class="btn btn-dark" type="submit">Enviar solicitação de Kleos</button></form><div id="kleosStatus" class="dash-status" aria-live="polite"></div></section>
 <section class="dash-card admin-section" data-admin-section="grant-skill" id="adminGrantSkill">
@@ -1131,14 +1130,13 @@ async function loadSession() {
   }
 
   currentUserRole = profile.role;
-  document.getElementById('myCharactersNav').classList.remove('hidden');
-  document.getElementById('createCharacterNav').classList.remove('hidden');
+  document.getElementById('myPageNav').classList.remove('hidden');
   if (profile.role === 'counselor') document.getElementById('kleosNav').classList.remove('hidden');
   if (profile.role === 'admin') document.getElementById('adminNav').classList.remove('hidden');
   await loadGallery();
   if (profile.role === 'admin') {
     adminArea.style.display = 'block';
-    document.getElementById('adminNav').onclick = async () => { adminArea.style.display = 'block'; setAdminSection('kleos'); openOverlay('adminOverlay'); await Promise.all([loadAdminUsers(), loadAdminCharacters(), loadSkillCatalog(), loadInventoryCatalog()]); populateCharacterSelect('adminItemCharacter',true);populateCharacterSelect('adminGrantSkillCharacter',true); await loadFeatCharacterOptions();
+    document.getElementById('adminNav').onclick = async () => { adminArea.style.display = 'block'; setAdminSection('kleos'); openOverlay('adminOverlay'); await Promise.all([loadAdminUsers(), loadAdminCharacters(), loadSkillCatalog(), loadInventoryCatalog(), loadCharacterDeletionRequests()]); populateCharacterSelect('adminItemCharacter',true);populateCharacterSelect('adminGrantSkillCharacter',true); await loadFeatCharacterOptions();
  document.getElementById('adminGrantSkillChoice').innerHTML='<option value="">Selecione uma habilidade...</option>'+skillCatalogRows.map(x=>`<option value="${x.id}">${escapeHtml(x.name)}</option>`).join(''); }; 
     document.getElementById('adminSummary').textContent = 'Acesso administrativo confirmado para ' + (profile.display_name || displayName) + '.';
   } else if (profile.role === 'counselor') {
@@ -1601,14 +1599,16 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'){document.querySelec
 const ATTRIBUTE_LABELS={FOR:'Força',VEL:'Velocidade',AGI:'Agilidade',RES:'Resistência',INT:'Inteligência',PER:'Percepção',POD:'Poder'};
 let attributePurchaseCharacter=null;
 let attributeCostRows=[];
-async function loadAttributePurchasePanel(){
+async function loadAttributePurchasePanel(preferredCharacterId=null){
  const grid=document.getElementById('attributePurchaseGrid');
  const balance=document.getElementById('attributeBalance');
  const name=document.getElementById('attributeCharacterName');
  if(!grid)return;
  grid.innerHTML='<p class="dash-muted">Carregando atributos...</p>';
  const [{data:character,error:characterError},{data:costs,error:costError}]=await Promise.all([
-  supabaseClient.from('characters').select('id,name,status').eq('owner_id',currentUserId).eq('status','approved').order('created_at',{ascending:false}).limit(1).maybeSingle(),
+  (preferredCharacterId
+    ? supabaseClient.from('characters').select('id,name,status').eq('id',preferredCharacterId).eq('owner_id',currentUserId).eq('status','approved').maybeSingle()
+    : supabaseClient.from('characters').select('id,name,status').eq('owner_id',currentUserId).eq('status','approved').order('created_at',{ascending:false}).limit(1).maybeSingle()),
   supabaseClient.from('progression_costs').select('level,cost').eq('progression_type','attribute').order('level')
  ]);
  if(characterError){grid.textContent='Não foi possível localizar seu personagem ativo: '+characterError.message;return;}
@@ -1707,6 +1707,12 @@ async function openCharacterSheet(id){
    <section class="sheet-section sheet-list" data-section="skills">${skillHtml}</section><section class="sheet-section sheet-list" data-section="inventory">${itemHtml}</section><section class="sheet-section sheet-list" data-section="feats">${featsError?'<p class="dash-muted">Não foi possível carregar os feitos deste personagem.</p>':(feats||[]).length?(feats||[]).map(f=>`<article class="dash-item feat-card"><strong>${escapeHtml(f.title||'Feito sem título')}</strong><p class="dash-muted">${escapeHtml(f.description||'')}</p></article>`).join(''):'<p class="dash-muted">Este semideus ainda não possui feitos registrados.</p>'}</section>
   </div></div>`;
  if(c.owner_id===currentUserId&&['draft','rejected','approved'].includes(c.status)){const edit=document.createElement('button');edit.className='btn sheet-edit-button';edit.type='button';edit.dataset.editCharacter=c.id;edit.textContent=c.status==='approved'?'Editar imagem e história':'Editar ficha';const actions=document.createElement('div');actions.className='sheet-edit-actions';actions.appendChild(edit);content.appendChild(actions);}
+ if(c.owner_id===currentUserId && c.status==='approved'){
+  const actions=content.querySelector('.sheet-edit-actions')||document.createElement('div');
+  actions.className='sheet-edit-actions';
+  if(!actions.isConnected)content.appendChild(actions);
+  const del=document.createElement('button');del.className='btn sheet-delete-button';del.type='button';del.textContent='Solicitar exclusão';del.addEventListener('click',()=>requestCharacterDeletion(c,del));actions.appendChild(del);
+ }
  if(currentUserRole==='admin'){
   const actions=content.querySelector('.sheet-edit-actions')||document.createElement('div');
   actions.className='sheet-edit-actions';
@@ -1742,6 +1748,74 @@ document.getElementById('adminFeatForm')?.addEventListener('submit',async event=
  button.disabled=false;button.textContent='Registrar feito';
 });
 
+// Área individual do jogador
+document.getElementById('myPageNav')?.addEventListener('click',()=>{openOverlay('myPageOverlay');loadPlayerPage();});
+document.querySelectorAll('[data-player-target]').forEach(button=>button.addEventListener('click',()=>{
+ document.querySelectorAll('[data-player-target]').forEach(x=>x.classList.toggle('active',x===button));
+ document.querySelectorAll('[data-player-section]').forEach(x=>x.classList.toggle('hidden',x.dataset.playerSection!==button.dataset.playerTarget));
+ if(button.dataset.playerTarget==='character')renderPlayerCharacter();
+ if(button.dataset.playerTarget==='attributes')renderPlayerAttributes();
+}));
+document.getElementById('playerCreateCharacter')?.addEventListener('click',()=>{closeOverlay('myPageOverlay');openCreateCharacter();});
+function loadPlayerPage(){
+ const create=document.querySelector('[data-player-target="create"]');
+ if(create)create.click();
+ renderPlayerCharacter();
+}
+function renderPlayerCharacter(){
+ const target=document.getElementById('playerCharacterContent');if(!target)return;
+ const mine=galleryRows.filter(c=>c.owner_id===currentUserId).sort((a,b)=>(b.created_at||'').localeCompare(a.created_at||''));
+ if(!mine.length){target.innerHTML='<p class="dash-muted">Você ainda não possui personagem cadastrado.</p>';return;}
+ target.innerHTML='';
+ mine.forEach(c=>{
+  const item=document.createElement('article');item.className='dash-item';
+  const title=document.createElement('strong');title.textContent=c.name||'Personagem sem nome';
+  const status=document.createElement('span');status.className='role-pill';status.textContent=characterStatusLabel(c.status);
+  const view=document.createElement('button');view.type='button';view.className='btn btn-outline';view.textContent='Visualizar ficha';view.addEventListener('click',()=>{closeOverlay('myPageOverlay');openCharacterSheet(c.id);});
+  item.append(title,status,view);target.appendChild(item);
+ });
+}
+async function renderPlayerAttributes(){
+ const target=document.getElementById('playerAttributesContent');if(!target)return;
+ const mine=galleryRows.filter(c=>c.owner_id===currentUserId&&c.status==='approved');
+ if(!mine.length){target.textContent='Você precisa ter um personagem aprovado para distribuir atributos.';return;}
+ target.innerHTML='';
+ mine.forEach(c=>{const b=document.createElement('button');b.type='button';b.className='btn btn-outline';b.textContent=c.name;b.addEventListener('click',async()=>{closeOverlay('myPageOverlay');document.getElementById('attributesPanel').classList.remove('hidden');document.getElementById('galleryPanel').classList.add('hidden');document.getElementById('skillsPanel').classList.add('hidden');document.getElementById('itemsPanel').classList.add('hidden');await loadAttributePurchasePanel(c.id);});target.appendChild(b);});
+}
+async function requestCharacterDeletion(character,button){
+ const reason=prompt('Informe o motivo da solicitação de exclusão (opcional):')||'';
+ if(!confirm(`Enviar para Administração o pedido de exclusão de "${character.name}"? O personagem permanecerá ativo até a decisão do administrador.`))return;
+ button.disabled=true;button.textContent='Enviando solicitação...';
+ const {error}=await supabaseClient.rpc('request_character_deletion',{p_character_id:character.id,p_reason:reason.trim()||null});
+ if(error){alert('Não foi possível enviar a solicitação: '+error.message);button.disabled=false;button.textContent='Solicitar exclusão';return;}
+ alert('Solicitação enviada. Ela ficará disponível em Administração > Avaliar fichas.');
+ await loadGallery();closeOverlay('sheetOverlay');
+}
+async function loadCharacterDeletionRequests(){
+ const target=document.getElementById('characterDeletionRequests');if(!target)return;
+ target.textContent='Carregando solicitações...';
+ const {data,error}=await supabaseClient.rpc('admin_list_character_deletion_requests');
+ if(error){target.textContent='Não foi possível carregar solicitações: '+error.message;return;}
+ target.innerHTML='';
+ if(!data?.length){target.textContent='Não há solicitações de exclusão pendentes.';return;}
+ data.forEach(req=>{
+  const item=document.createElement('article');item.className='dash-item';
+  const info=document.createElement('div');info.innerHTML=`<strong>${escapeHtml(req.character_name||'Personagem')}</strong><p class="dash-muted">${escapeHtml(req.reason||'Sem justificativa informada.')}</p><small class="dash-muted">Solicitado por: ${escapeHtml(req.requester_name||'Jogador')}</small>`;
+  const actions=document.createElement('div');actions.className='dash-row';
+  const approve=document.createElement('button');approve.className='btn btn-dark';approve.textContent='Aprovar exclusão';approve.addEventListener('click',()=>reviewCharacterDeletion(req.id,'approve'));
+  const reject=document.createElement('button');reject.className='btn btn-outline';reject.textContent='Rejeitar';reject.addEventListener('click',()=>reviewCharacterDeletion(req.id,'reject'));
+  actions.append(approve,reject);item.append(info,actions);target.appendChild(item);
+ });
+}
+async function reviewCharacterDeletion(requestId,decision){
+ const reason=decision==='reject'?(prompt('Informe o motivo da rejeição:')||''):null;
+ if(decision==='reject'&&!reason.trim())return;
+ if(!confirm(decision==='approve'?'Confirmar a exclusão definitiva deste personagem?':'Rejeitar esta solicitação?'))return;
+ const {error}=await supabaseClient.rpc('admin_review_character_deletion',{p_request_id:requestId,p_approve:decision==='approve',p_reason:reason});
+ const status=document.getElementById('characterDeletionStatus');
+ status.textContent=error?'Erro: '+error.message:(decision==='approve'?'Solicitação aprovada e personagem excluído.':'Solicitação rejeitada.');
+ await loadCharacterDeletionRequests();await loadGallery();
+}
 async function deleteCharacterAsAdmin(character){
  const name=character.name||'este personagem';
  if(!confirm(`Tem certeza de que deseja excluir "${name}"? Esta ação não poderá ser desfeita.`))return;
@@ -1879,7 +1953,7 @@ function openCreateCharacter(){
   if(!currentUserId){openModal();return;}
   resetWizard();restoreWizardDraft();openOverlay('createOverlay');
 }
-byId('createCharacterNav').addEventListener('click',openCreateCharacter);
+
 byId('charImageMode').addEventListener('change',()=>{updateImageMode();updateImagePreview();});
 byId('charImageFile').addEventListener('change',e=>{
   const f=e.target.files[0],img=byId('charImagePreview');
