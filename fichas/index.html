@@ -1189,8 +1189,33 @@ async function showCatalogDetail(kind,id,ownedLevel=null,characterIdOverride=nul
  root.innerHTML='<p>Carregando...</p>';
  openOverlay('catalogDetailOverlay');
  if(kind==='skill'){
-  const x=skillCatalogRows.find(v=>v.id===id);
-  if(!x){root.innerHTML='<p class="dash-muted">Habilidade não encontrada no catálogo.</p>';return;}
+  // A ficha do personagem pode abrir os detalhes antes de o Compêndio carregar.
+  // Garante que a lista em memória esteja preenchida antes de procurar a habilidade.
+  let x=skillCatalogRows.find(v=>v.id===id);
+  if(!x){
+   await loadSkillCatalog();
+   x=skillCatalogRows.find(v=>v.id===id);
+  }
+  // Habilidades antigas/inativas podem continuar vinculadas à ficha, embora não apareçam no catálogo público.
+  if(!x){
+   const {data:directSkill,error:directSkillError}=await supabaseClient
+    .from('skills')
+    .select('id,name,description,category,allowed_divinities,max_level,level_costs,level_descriptions,skill_type,is_active,progression_mode')
+    .eq('id',id)
+    .maybeSingle();
+   if(directSkillError){
+    root.innerHTML=`<p class="dash-muted">Não foi possível carregar esta habilidade: ${escapeHtml(directSkillError.message)}</p>`;
+    return;
+   }
+   if(directSkill){
+    const {data:requirements}=await supabaseClient
+     .from('skill_level_requirements')
+     .select('target_level,requirement_type,attribute_code,required_attribute_level,required_skill_level,required_skill_id')
+     .eq('skill_id',id);
+    x={...directSkill,level_requirements:requirements||[]};
+   }
+  }
+  if(!x){root.innerHTML='<p class="dash-muted">As informações desta habilidade não foram encontradas no banco de dados. Verifique o cadastro e o vínculo com o personagem.</p>';return;}
   const {data:owners}=await supabaseClient.from('character_skills').select('level,characters(name,divine_parent,status)').eq('skill_id',id);
   const ownerHtml=(owners||[]).filter(v=>['approved','dead'].includes(v.characters?.status)).map(v=>`<div class="catalog-owner"><strong>${escapeHtml(v.characters.name)}</strong><span>${escapeHtml(v.characters.divine_parent||'')} · nível ${v.level}</span></div>`).join('')||'<p class="catalog-empty">Nenhum personagem possui esta habilidade.</p>';
   const own=(galleryRows||[]).filter(c=>c.owner_id===currentUserId&&c.status==='approved');
@@ -1252,7 +1277,7 @@ async function loadSkillCatalog() {
   const target=document.getElementById('skillsCatalog');
   target.innerHTML='<p class="dash-muted">Carregando habilidades...</p>';
   const {data,error}=await supabaseClient.rpc('list_skill_catalog',{p_category:null,p_divinity:null,p_search:null});
-  if(error){target.innerHTML=`<p class="dash-muted">Não foi possível carregar as habilidades: ${escapeHtml(error.message)}</p>`;return;}
+  if(error){skillCatalogRows=[];target.innerHTML=`<p class="dash-muted">Não foi possível carregar as habilidades: ${escapeHtml(error.message)}</p>`;return;}
   skillCatalogRows=Array.isArray(data)?data:[];
   populateSkillDivinityFilter();
   renderSkillCatalog();
@@ -1712,7 +1737,7 @@ async function purchaseAttribute(characterId,code,button){
  await renderAttributePurchaseCards();
  await loadGallery();
 }
-document.querySelectorAll('#portalNav [data-view]').forEach(b=>b.addEventListener('click',()=>{galleryMode=b.dataset.view;galleryPageIndex=0;document.querySelectorAll('#portalNav [data-view]').forEach(x=>x.classList.toggle('active',x===b));document.getElementById('galleryPanel').classList.toggle('hidden',!['gallery','mine'].includes(galleryMode));document.getElementById('skillsPanel').classList.toggle('hidden',galleryMode!=='skills');document.getElementById('itemsPanel').classList.toggle('hidden',galleryMode!=='items');document.getElementById('attributesPanel').classList.toggle('hidden',galleryMode!=='attributes');if(galleryMode==='skills')loadSkillCatalog();else if(galleryMode==='items')loadPublicItemCatalog();else if(galleryMode==='attributes')loadAttributePurchasePanel();else renderGallery();}));
+document.querySelectorAll('#portalNav [data-view]').forEach(b=>b.addEventListener('click',()=>{galleryMode=b.dataset.view;galleryPageIndex=0;document.querySelectorAll('#portalNav [data-view]').forEach(x=>x.classList.toggle('active',x===b));document.getElementById('galleryPanel').classList.toggle('hidden',!['gallery','mine'].includes(galleryMode));document.getElementById('skillsPanel').classList.toggle('hidden',galleryMode!=='skills');document.getElementById('itemsPanel').classList.toggle('hidden',galleryMode!=='items');if(galleryMode==='skills')loadSkillCatalog();else if(galleryMode==='items')loadPublicItemCatalog();else if(galleryMode==='attributes')loadAttributePurchasePanel();else renderGallery();}));
 document.getElementById('gallerySearch').addEventListener('input',()=>{galleryPageIndex=0;renderGallery()});
 document.getElementById('galleryPrev').addEventListener('click',()=>{galleryPageIndex=Math.max(0,galleryPageIndex-1);renderGallery()});
 document.getElementById('galleryNext').addEventListener('click',()=>{galleryPageIndex++;renderGallery()});
