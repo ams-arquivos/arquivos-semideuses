@@ -2003,43 +2003,6 @@ function getRpcCharacterId(result){
   }
   return null;
 }
-
-// Garante a progressão inicial de todo personagem: sete atributos e habilidades inatas do progenitor.
-async function ensureInitialCharacterProgress(characterId, divineParent){
-  if(!characterId) throw Error('Não foi possível identificar o personagem para inicializar seus atributos e habilidades.');
-  const attributeCodes=['FOR','VEL','AGI','RES','INT','PER','POD'];
-  const [{data:currentAttributes,error:attrReadError},{data:currentSkills,error:skillReadError},{data:innateSkills,error:innateReadError}]=await Promise.all([
-    supabaseClient.from('character_attributes').select('attribute_code').eq('character_id',characterId),
-    supabaseClient.from('character_skills').select('skill_id').eq('character_id',characterId),
-    supabaseClient.from('skills').select('id,allowed_divinities').eq('category','innate').eq('is_active',true)
-  ]);
-  if(attrReadError) throw Error('Não foi possível verificar os atributos iniciais: '+attrReadError.message);
-  if(skillReadError) throw Error('Não foi possível verificar as habilidades iniciais: '+skillReadError.message);
-  if(innateReadError) throw Error('Não foi possível carregar as habilidades inatas: '+innateReadError.message);
-
-  const existingAttributes=new Set((currentAttributes||[]).map(x=>x.attribute_code));
-  const missingAttributes=attributeCodes.filter(code=>!existingAttributes.has(code));
-  if(missingAttributes.length){
-    const rows=missingAttributes.map(attribute_code=>({character_id:characterId,attribute_code,level:1}));
-    const {error}=await supabaseClient.from('character_attributes').insert(rows);
-    if(error) throw Error('Não foi possível conceder os atributos iniciais: '+error.message);
-  }
-
-  const parent=String(divineParent||'').trim();
-  if(!parent) throw Error('O progenitor divino não foi informado; não foi possível conceder as habilidades inatas.');
-  const eligible=(innateSkills||[]).filter(skill=>
-    Array.isArray(skill.allowed_divinities) && skill.allowed_divinities.some(value=>String(value).trim().toLocaleLowerCase('pt-BR')===parent.toLocaleLowerCase('pt-BR'))
-  );
-  const existingSkillIds=new Set((currentSkills||[]).map(x=>x.skill_id));
-  const missingSkills=eligible.filter(skill=>!existingSkillIds.has(skill.id));
-  if(missingSkills.length){
-    const rows=missingSkills.map(skill=>({character_id:characterId,skill_id:skill.id,level:1}));
-    const {error}=await supabaseClient.from('character_skills').insert(rows);
-    if(error) throw Error('Não foi possível conceder as habilidades inatas iniciais: '+error.message);
-  }
-  if(!eligible.length) throw Error('Nenhuma habilidade inata ativa foi encontrada para o progenitor divino "'+parent+'". Verifique allowed_divinities na tabela skills.');
-}
-
 async function saveCharacterDraft({submit=false}={}){
   if(busyWizard)return;
   if(!currentUserId){openModal();return;}
@@ -2072,7 +2035,6 @@ async function saveCharacterDraft({submit=false}={}){
           .eq('name',values.p_name).order('created_at',{ascending:false}).limit(1);
         if(!lookupError&&match?.length)editingCharacterId=match[0].id;
       }
-      await ensureInitialCharacterProgress(editingCharacterId,values.p_divine_parent);
     }
     existingImageUrl=imageUrl||'';
     charImageFile.value='';
