@@ -147,6 +147,12 @@ a{color:inherit;text-decoration:none}button,input{font:inherit}.shell{width:min(
 .skills-filters{display:flex;gap:7px;flex-wrap:wrap}
 .skills-filters button{border:1px solid #dfcbb8;border-radius:10px;padding:9px 13px;background:#fffaf4;color:#705a61;font-size:11px;font-weight:700;cursor:pointer}
 .skills-filters button.active{background:linear-gradient(135deg,#60465f,#49364d);border-color:#60465f;color:#fff8ef}
+
+.skills-select-filters{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.skills-select-filters label{font:700 10px Inter,Arial,sans-serif;color:#705a61}
+.skills-select-filters select{min-width:145px;padding:10px 30px 10px 11px;border:1px solid #dfcbb8;border-radius:9px;background:#fffaf4;color:#59475a;font:11px Inter,Arial,sans-serif}
+@media(max-width:760px){.skills-select-filters{width:100%;display:grid;grid-template-columns:1fr 1fr}.skills-select-filters label{align-self:end}.skills-select-filters select{width:100%;min-width:0}}
+
 .skills-catalog{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}
 .skill-card{border:1px solid #e3d2c1;border-radius:16px;background:linear-gradient(145deg,#fffdf9,#f7eee5);padding:19px;box-shadow:0 8px 22px #3829430b}
 .skill-card-head{display:flex;justify-content:space-between;gap:12px;align-items:flex-start}
@@ -352,6 +358,11 @@ a{color:inherit;text-decoration:none}button,input{font:inherit}.shell{width:min(
 .panel-line{height:3px!important;max-width:280px!important;margin:0 auto 16px!important;border-radius:0 0 8px 8px!important;background:linear-gradient(90deg,#cba77c,#d8b995)!important;opacity:.78!important}
 .character-card{border:1px solid #c9a477!important;border-radius:14px!important;background:linear-gradient(150deg,#fff8ed,#f1e3d0)!important;box-shadow:0 8px 20px #35223b20!important;overflow:hidden;transition:transform .18s,box-shadow .18s}
 .character-card:hover{transform:translateY(-4px);box-shadow:0 13px 26px #35223b2b!important}
+
+.player-character-grid{grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:16px;width:100%}
+.player-character-grid .character-card{min-width:0}
+.character-skill-detail-button{margin-top:12px;padding:8px 11px;font-size:10px}
+
 .character-card-frame{position:relative!important}
 .character-meta{background:linear-gradient(145deg,#fff8ed,#f0e0ca)!important;border-top:1px solid #d7bd98!important;padding:13px 14px!important}
 .character-meta h3{font:700 17px Cinzel,serif!important;color:#4b354d!important;margin:0 0 6px!important;letter-spacing:.25px}
@@ -555,32 +566,26 @@ a{color:inherit;text-decoration:none}button,input{font:inherit}.shell{width:min(
       </div>
       <div class="skills-toolbar">
         <input id="skillsSearch" type="search" placeholder="Pesquisar habilidade..." aria-label="Pesquisar habilidade">
-        <div class="skills-filters" id="skillsFilters">
-          <button class="active" data-skill-filter="all">Todas</button>
-          <button data-skill-filter="innate">Inatas</button>
-          <button data-skill-filter="common">Comuns</button>
-          <button data-skill-filter="rare">Raras</button>
+        <div class="skills-select-filters">
+          <label for="skillsCategoryFilter">Categoria</label>
+          <select id="skillsCategoryFilter" aria-label="Filtrar por categoria">
+            <option value="all">Todas as categorias</option>
+            <option value="innate">Inatas</option>
+            <option value="common">Comuns</option>
+            <option value="rare">Raras</option>
+          </select>
+          <label for="skillsDivinityFilter">Divindade ou espécie</label>
+          <select id="skillsDivinityFilter" aria-label="Filtrar por divindade ou espécie">
+            <option value="all">Todas</option>
+            <option value="__free__">Livres</option>
+          </select>
         </div>
       </div>
       <div id="skillsCatalog" class="skills-catalog"><p class="dash-muted">Carregando habilidades...</p></div>
     </div>
   </section>
 
-  <section class="panel hidden" id="attributesPanel">
-  <div class="panel-line"></div>
-  <div class="content">
-    <div class="section-head">
-      <div><div class="kicker">Desenvolvimento do semideus</div><h2>Evolução de atributos</h2><p>Invista Kleos para aprimorar os atributos do seu personagem. Cada evolução aumenta um nível.</p></div>
-    </div>
-    <div class="attribute-purchase-header">
-      <span class="attribute-character-label">Personagem ativo</span>
-      <strong id="attributeCharacterName">Carregando personagem...</strong>
-      <div class="attribute-balance" id="attributeBalance">Saldo disponível: — Kleos</div>
-    </div>
-    <div id="attributePurchaseGrid" class="attribute-purchase-grid"><p class="dash-muted">Carregando atributos...</p></div>
-    <div id="attributePurchaseStatus" class="dash-status" role="status" aria-live="polite"></div>
-  </div>
-</section>
+
 <section class="panel hidden" id="itemsPanel"><div class="panel-line"></div><div class="content"><div class="section-head"><div><div class="kicker">Arsenal do acampamento</div><h2>Catálogo de itens</h2><p>Conheça os artefatos e equipamentos especiais registrados no acervo.</p></div></div><div class="skills-toolbar"><input id="itemsSearch" type="search" placeholder="Pesquisar item..." aria-label="Pesquisar item"></div><div id="itemsCatalog" class="skills-catalog"><p class="dash-muted">Carregando itens...</p></div></div></section>
 <footer class="footer">ARQUIVOS DOS SEMIDEUSES · ACAMPAMENTO MEIO-SANGUE</footer>
 </div>
@@ -594,7 +599,7 @@ a{color:inherit;text-decoration:none}button,input{font:inherit}.shell{width:min(
 <section class="wizard-step hidden" data-step="3"><div class="kicker">Etapa 4 de 4</div><h3>Revisão e envio</h3><p class="dash-muted">Revise as informações antes de enviar a ficha para avaliação. O envio é definitivo e ficará pendente de aprovação.</p><div id="characterReview" class="dash-item"></div></section>
 <div class="wizard-actions"><button type="button" class="btn btn-outline" id="wizardBack">Voltar</button><div class="dash-row"><button type="button" class="btn btn-outline" id="wizardSave">Salvar rascunho</button><button type="button" class="btn btn-dark" id="wizardNext">Continuar</button></div></div><div id="wizardStatus" class="dash-status" role="status"></div></form></div></div></div>
 
-<div class="overlay" id="myPageOverlay" role="dialog" aria-modal="true" aria-labelledby="myPageTitle"><div class="overlay-panel admin-overlay-panel"><div class="overlay-head"><h2 id="myPageTitle">Minha Página</h2><button class="close" data-close-overlay="myPageOverlay" aria-label="Fechar">×</button></div><div class="overlay-body"><div class="admin-workspace"><aside class="admin-submenu" aria-label="Menu do jogador"><button type="button" class="active" data-player-target="create">Criar Personagem</button><button type="button" data-player-target="character">Meu Personagem</button><button type="button" data-player-target="attributes">Kleos</button></aside><div class="admin-content"><section class="player-section" data-player-section="create"><h3>Criar Personagem</h3><p class="dash-muted">Crie uma ficha, salve como rascunho ou envie para avaliação.</p><button type="button" class="btn btn-dark" id="playerCreateCharacter">Abrir formulário de personagem</button><div id="playerCreateStatus" class="dash-status"></div></section><section class="player-section hidden" data-player-section="character"><h3>Meu Personagem</h3><div id="playerCharacterContent" class="dash-list">Carregando personagem...</div></section><section class="player-section hidden" data-player-section="attributes"><h3>Kleos</h3><p class="dash-muted">Selecione seu personagem para consultar os níveis e evoluir atributos com Kleos.</p><div id="playerAttributesContent"></div></section></div></div></div></div></div>
+<div class="overlay" id="myPageOverlay" role="dialog" aria-modal="true" aria-labelledby="myPageTitle"><div class="overlay-panel admin-overlay-panel"><div class="overlay-head"><h2 id="myPageTitle">Minha Página</h2><button class="close" data-close-overlay="myPageOverlay" aria-label="Fechar">×</button></div><div class="overlay-body"><div class="admin-workspace"><aside class="admin-submenu" aria-label="Menu do jogador"><button type="button" class="active" data-player-target="create">Criar Personagem</button><button type="button" data-player-target="character">Meu Personagem</button><button type="button" data-player-target="attributes">Atributos</button></aside><div class="admin-content"><section class="player-section" data-player-section="create"><h3>Criar Personagem</h3><p class="dash-muted">Crie uma ficha, salve como rascunho ou envie para avaliação.</p><button type="button" class="btn btn-dark" id="playerCreateCharacter">Abrir formulário de personagem</button><div id="playerCreateStatus" class="dash-status"></div></section><section class="player-section hidden" data-player-section="character"><h3>Meu Personagem</h3><div id="playerCharacterContent" class="dash-list">Carregando personagem...</div></section><section class="player-section hidden" data-player-section="attributes"><h3>Atributos</h3><p class="dash-muted">Evolua os atributos do seu personagem ativo utilizando Kleos. A distribuição acontece nesta tela.</p><div id="playerAttributesContent"></div></section></div></div></div></div></div>
 <div class="overlay" id="adminOverlay" role="dialog" aria-modal="true" aria-labelledby="adminOverlayTitle"><div class="overlay-panel admin-overlay-panel"><div class="overlay-head"><h2 id="adminOverlayTitle">Painel administrativo</h2><button class="close" data-close-overlay="adminOverlay" aria-label="Fechar">×</button></div><div class="overlay-body"><div id="adminArea" style="display:block">
 <div class="admin-workspace">
 <aside class="admin-submenu" aria-label="Seções administrativas">
@@ -1174,25 +1179,46 @@ function renderSkillLevelDescriptionInputs(values={}){const max=Number(document.
 document.getElementById('adminSkillMax')?.addEventListener('input',()=>renderSkillLevelDescriptionInputs());renderSkillLevelDescriptionInputs();
 function collectSkillLevelDescriptions(){const out={},max=Number(document.getElementById('adminSkillMax').value);for(let i=1;i<=max;i++){const v=document.getElementById('skillLevelDescription'+i)?.value.trim();if(v)out[String(i)]=v;}return out;}
 function skillLevelDescriptionMarkup(skill,level){const d=skill.level_descriptions||{};return `<div class="catalog-level"><strong>Nível ${level}</strong><p>${escapeHtml(d[String(level)]||'Descrição deste nível ainda não cadastrada.')}</p><small>${escapeHtml(formatSkillCosts(skill.level_costs))}</small></div>`;}
-async function showCatalogDetail(kind,id,ownedLevel=null){const root=document.getElementById('catalogDetailContent');root.innerHTML='<p>Carregando...</p>';openOverlay('catalogDetailOverlay');if(kind==='skill'){const x=skillCatalogRows.find(v=>v.id===id);if(!x)return;const {data:owners}=await supabaseClient.from('character_skills').select('level,characters(name,divine_parent,status)').eq('skill_id',id);const ownerHtml=(owners||[]).filter(v=>['approved','dead'].includes(v.characters?.status)).map(v=>`<div class="catalog-owner"><strong>${escapeHtml(v.characters.name)}</strong><span>${escapeHtml(v.characters.divine_parent||'')} · nível ${v.level}</span></div>`).join('')||'<p class="catalog-empty">Nenhum personagem possui esta habilidade.</p>';const own=(galleryRows||[]).filter(c=>c.owner_id===currentUserId&&c.status==='approved');
-const ownCharacter=own.length===1?own[0]:null;
-const {data:ownProgress}=ownCharacter?await supabaseClient.from('character_skills').select('level').eq('character_id',ownCharacter.id).eq('skill_id',id).maybeSingle():{data:null};
-const currentLevel=Number(ownProgress?.level||0);
-const requirementRows=x.level_requirements||[];
-const levelNumbers=ownedLevel===null?Array.from({length:Number(x.max_level||1)},(_,i)=>i+1):[Number(ownedLevel)];
-const levels=levelNumbers.map(level=>{
- const desc=x.level_descriptions?.[String(level)]||x.level_descriptions?.[level]||'Descrição não cadastrada.';
- const costs=x.level_costs||{};const cost=Array.isArray(costs)?costs[level-1]:costs[String(level)];
- const reqs=requirementRows.filter(r=>Number(r.target_level)===level).map(r=>r.requirement_type==='attribute'?`${r.attribute_code} nível ${r.required_attribute_level}`:`${r.required_skill_name||'Outra habilidade'} nível ${r.required_skill_level}`);
- const reqMarkup=reqs.length?reqs.map(v=>`<span class="level-req-chip">${escapeHtml(v)}</span>`).join(''):'<span class="level-req-none">Sem pré-requisitos adicionais</span>';
- const canBuy=ownedLevel===null&&ownCharacter&&level===currentLevel+1;
- const already=ownedLevel===null&&level<=currentLevel;
- const button=ownedLevel!==null?'':already?'<button class="level-buy-button" disabled>Adquirido</button>':canBuy?`<button class="level-buy-button" data-buy-skill-level="${level}">Comprar nível ${level}</button>`:`<button class="level-buy-button" disabled>Compre o nível anterior</button>`;
- return `<article class="catalog-level-card"><div class="catalog-level-heading"><h4>Nível ${level}</h4>${button}</div><p>${escapeHtml(desc)}</p><div class="catalog-level-requirements"><small>Pré-requisitos</small><div>${reqMarkup}</div></div><small class="catalog-level-cost">Custo: ${cost===undefined?'Não informado':escapeHtml(cost)+' Kleos'}</small></article>`;
-}).join('');
-root.innerHTML=`<div class="catalog-detail-heading"><span class="skill-category">${({innate:'Inata',common:'Comum',rare:'Rara'})[x.category]||x.category}</span><span class="skill-nature ${x.skill_type==='passive'?'passive':'active'}">${x.skill_type==='passive'?'Passiva':'Ativa'}</span><h2>${escapeHtml(x.name)}</h2><p>${escapeHtml(x.description||'Sem descrição cadastrada.')}</p><div><strong>Podem utilizar:</strong><div class="skill-divinity-list">${(x.allowed_divinities||[]).length?(x.allowed_divinities||[]).map(d=>`<span class="skill-divinity-chip">${escapeHtml(d)}</span>`).join(''):'<span class="skill-divinity-chip">Livre</span>'}</div></div></div><h3>${ownedLevel===null?'Progressão por nível':'Nível atual do personagem'}</h3><div class="catalog-level-list">${levels}</div>${ownedLevel===null&&ownCharacter?'':'<p class="catalog-buy-note">Para comprar, é necessário ter um personagem aprovado vinculado à sua conta.</p>'}<h3>Quem possui</h3><div class="catalog-owner-list">${ownerHtml}</div>`;
- if(ownedLevel===null)root.querySelectorAll('[data-buy-skill-level]').forEach(button=>button.addEventListener('click',()=>purchaseSkill(id)));
- }else{const x=publicItemRows.find(v=>v.id===id)||inventoryCatalog.find(v=>v.id===id);if(!x)return;const {data:owners}=await supabaseClient.from('character_inventory').select('character_id,quantity,characters(name,divine_parent,status)').eq('item_name',x.name);const ownerHtml=(owners||[]).filter(v=>['approved','dead'].includes(v.characters?.status)).map(v=>`<div class="catalog-owner"><strong>${escapeHtml(v.characters.name)}</strong><span>${escapeHtml(v.characters.divine_parent||'')} · quantidade ${v.quantity}</span></div>`).join('')||'<p class="catalog-empty">Nenhum personagem possui este item.</p>';root.innerHTML=`<div class="catalog-item-detail-layout"><aside class="catalog-item-detail-visual">${x.image_url?`<img class="catalog-item-detail-image" src="${escapeHtml(x.image_url)}" alt="${escapeHtml(x.name)}">`:'<div class="catalog-item-detail-image catalog-item-no-image">Sem imagem</div>'}<h2>${escapeHtml(x.name)}</h2><span class="catalog-item-type">${escapeHtml(x.category==='artifact'?'Artefato':'Equipamento especial')}</span></aside><div class="catalog-item-detail-info"><h3>Informações do item</h3><p>${escapeHtml(x.description||'Sem descrição cadastrada.')}</p><p><strong>Origem:</strong> ${escapeHtml(x.origin||'Não informada')}</p><p><strong>Efeitos:</strong> ${escapeHtml(x.effects||'Não informados')}</p><p><strong>Força mínima (FOR):</strong> ${x.required_strength?`Nível ${escapeHtml(x.required_strength)}`:'Não exigida'}</p><p class="catalog-item-strength-note">A exigência é informativa. A autorização de uso e eventuais penalidades ficam a critério do organizador.</p></div></div><h3>Quem possui</h3><div class="catalog-owner-list">${ownerHtml}</div>`;}}
+async function showCatalogDetail(kind,id,ownedLevel=null,characterIdOverride=null){
+ const root=document.getElementById('catalogDetailContent');
+ root.innerHTML='<p>Carregando...</p>';
+ openOverlay('catalogDetailOverlay');
+ if(kind==='skill'){
+  const x=skillCatalogRows.find(v=>v.id===id);
+  if(!x){root.innerHTML='<p class="dash-muted">Habilidade não encontrada no catálogo.</p>';return;}
+  const {data:owners}=await supabaseClient.from('character_skills').select('level,characters(name,divine_parent,status)').eq('skill_id',id);
+  const ownerHtml=(owners||[]).filter(v=>['approved','dead'].includes(v.characters?.status)).map(v=>`<div class="catalog-owner"><strong>${escapeHtml(v.characters.name)}</strong><span>${escapeHtml(v.characters.divine_parent||'')} · nível ${v.level}</span></div>`).join('')||'<p class="catalog-empty">Nenhum personagem possui esta habilidade.</p>';
+  const own=(galleryRows||[]).filter(c=>c.owner_id===currentUserId&&c.status==='approved');
+  const ownCharacter=characterIdOverride?own.find(c=>c.id===characterIdOverride)||null:(own.length===1?own[0]:null);
+  const {data:ownProgress}=ownCharacter?await supabaseClient.from('character_skills').select('level').eq('character_id',ownCharacter.id).eq('skill_id',id).maybeSingle():{data:null};
+  const currentLevel=Number(ownProgress?.level||ownedLevel||0);
+  const requirementRows=x.level_requirements||[];
+  const levelNumbers=Array.from({length:Number(x.max_level||1)},(_,i)=>i+1);
+  const levels=levelNumbers.map(level=>{
+   const desc=x.level_descriptions?.[String(level)]||x.level_descriptions?.[level]||'Descrição não cadastrada.';
+   const costs=x.level_costs||{};
+   const cost=Array.isArray(costs)?costs[level-1]:costs[String(level)];
+   const reqs=requirementRows.filter(r=>Number(r.target_level)===level).map(r=>r.requirement_type==='attribute'?`${r.attribute_code} nível ${r.required_attribute_level}`:`${r.required_skill_name||'Outra habilidade'} nível ${r.required_skill_level}`);
+   const reqMarkup=reqs.length?reqs.map(v=>`<span class="level-req-chip">${escapeHtml(v)}</span>`).join(''):'<span class="level-req-none">Sem pré-requisitos adicionais</span>';
+   const canBuy=ownCharacter&&level===currentLevel+1;
+   const already=level<=currentLevel;
+   const button=already?'<button class="level-buy-button" disabled>Adquirido</button>':canBuy?`<button class="level-buy-button" data-buy-skill-level="${level}" data-buy-character-id="${escapeHtml(ownCharacter.id)}">Comprar nível ${level}</button>`:`<button class="level-buy-button" disabled>${ownCharacter?'Compre o nível anterior':'Requer personagem aprovado'}</button>`;
+   return `<article class="catalog-level-card"><div class="catalog-level-heading"><h4>Nível ${level}</h4>${button}</div><p>${escapeHtml(desc)}</p><div class="catalog-level-requirements"><small>Pré-requisitos</small><div>${reqMarkup}</div></div><small class="catalog-level-cost">Custo: ${cost===undefined?'Não informado':escapeHtml(cost)+' Kleos'}</small></article>`;
+  }).join('');
+  root.innerHTML=`<div class="catalog-detail-heading"><span class="skill-category">${({innate:'Inata',common:'Comum',rare:'Rara'})[x.category]||x.category}</span><span class="skill-nature ${x.skill_type==='passive'?'passive':'active'}">${x.skill_type==='passive'?'Passiva':'Ativa'}</span><h2>${escapeHtml(x.name)}</h2><p>${escapeHtml(x.description||'Sem descrição cadastrada.')}</p><div><strong>Podem utilizar:</strong><div class="skill-divinity-list">${(x.allowed_divinities||[]).length?(x.allowed_divinities||[]).map(d=>`<span class="skill-divinity-chip">${escapeHtml(d)}</span>`).join(''):'<span class="skill-divinity-chip">Livre</span>'}</div></div></div><h3>${ownCharacter?'Progressão do personagem: '+escapeHtml(ownCharacter.name):'Progressão por nível'}</h3><p class="catalog-buy-note">${ownCharacter?`Nível atual: ${currentLevel}/${Number(x.max_level||1)}. O próximo nível pode ser adquirido com Kleos, desde que os requisitos sejam atendidos.`:'Para comprar níveis, é necessário ter um personagem aprovado vinculado à sua conta.'}</p><div class="catalog-level-list">${levels}</div><h3>Quem possui</h3><div class="catalog-owner-list">${ownerHtml}</div>`;
+  root.querySelectorAll('[data-buy-skill-level]').forEach(button=>button.addEventListener('click',async()=>{
+   const characterId=button.dataset.buyCharacterId;
+   button.disabled=true;button.textContent='Processando...';
+   await purchaseSkill(id,characterId);
+  }));
+ }else{
+  const x=publicItemRows.find(v=>v.id===id)||inventoryCatalog.find(v=>v.id===id);
+  if(!x)return;
+  const {data:owners}=await supabaseClient.from('character_inventory').select('character_id,quantity,characters(name,divine_parent,status)').eq('item_name',x.name);
+  const ownerHtml=(owners||[]).filter(v=>['approved','dead'].includes(v.characters?.status)).map(v=>`<div class="catalog-owner"><strong>${escapeHtml(v.characters.name)}</strong><span>${escapeHtml(v.characters.divine_parent||'')} · quantidade ${v.quantity}</span></div>`).join('')||'<p class="catalog-empty">Nenhum personagem possui este item.</p>';
+  root.innerHTML=`<div class="catalog-item-detail-layout"><aside class="catalog-item-detail-visual">${x.image_url?`<img class="catalog-item-detail-image" src="${escapeHtml(x.image_url)}" alt="${escapeHtml(x.name)}">`:'<div class="catalog-item-detail-image catalog-item-no-image">Sem imagem</div>'}<h2>${escapeHtml(x.name)}</h2><span class="catalog-item-type">${escapeHtml(x.category==='artifact'?'Artefato':'Equipamento especial')}</span></aside><div class="catalog-item-detail-info"><h3>Informações do item</h3><p>${escapeHtml(x.description||'Sem descrição cadastrada.')}</p><p><strong>Origem:</strong> ${escapeHtml(x.origin||'Não informada')}</p><p><strong>Efeitos:</strong> ${escapeHtml(x.effects||'Não informados')}</p><p><strong>Força mínima (FOR):</strong> ${x.required_strength?`Nível ${escapeHtml(x.required_strength)}`:'Não exigida'}</p><p class="catalog-item-strength-note">A exigência é informativa. A autorização de uso e eventuais penalidades ficam a critério do organizador.</p></div></div><h3>Quem possui</h3><div class="catalog-owner-list">${ownerHtml}</div>`;
+ }
+}
 let publicItemRows=[];
 async function loadPublicItemCatalog(){const t=document.getElementById('itemsCatalog');if(!t)return;const {data,error}=await supabaseClient.from('item_catalog').select('id,name,description,category,image_url,origin,effects,required_strength,is_active').eq('is_active',true).order('name');if(error){t.innerHTML=`<p class="dash-muted">${escapeHtml(error.message)}</p>`;return;}publicItemRows=data||[];renderPublicItemCatalog();}
 let publicItemPage=1;
@@ -1223,6 +1249,7 @@ async function loadSkillCatalog() {
   const {data,error}=await supabaseClient.rpc('list_skill_catalog',{p_category:null,p_divinity:null,p_search:null});
   if(error){target.innerHTML=`<p class="dash-muted">Não foi possível carregar as habilidades: ${escapeHtml(error.message)}</p>`;return;}
   skillCatalogRows=Array.isArray(data)?data:[];
+  populateSkillDivinityFilter();
   renderSkillCatalog();
   populateAdminSkillSelect();
   populateCatalogRemovalSelectors();
@@ -1231,7 +1258,8 @@ let publicSkillPage=1;
 function renderSkillCatalog() {
   const target=document.getElementById('skillsCatalog');
   const q=(document.getElementById('skillsSearch')?.value||'').trim().toLocaleLowerCase('pt-BR');
-  const rows=skillCatalogRows.filter(x=>x.is_active&&(skillCatalogFilter==='all'||x.category===skillCatalogFilter)&&(`${x.name||''} ${x.description||''}`).toLocaleLowerCase('pt-BR').includes(q)).sort((a,b)=>(a.name||'').localeCompare(b.name||'','pt-BR',{sensitivity:'base'}));
+  const divinityFilter=document.getElementById('skillsDivinityFilter')?.value||'all';
+  const rows=skillCatalogRows.filter(x=>x.is_active&&(skillCatalogFilter==='all'||x.category===skillCatalogFilter)&&(divinityFilter==='all'||(divinityFilter==='__free__'?!((x.allowed_divinities||[]).length):(x.allowed_divinities||[]).includes(divinityFilter)))&&(`${x.name||''} ${x.description||''}`).toLocaleLowerCase('pt-BR').includes(q)).sort((a,b)=>(a.name||'').localeCompare(b.name||'','pt-BR',{sensitivity:'base'}));
   const pageSize=12,totalPages=Math.max(1,Math.ceil(rows.length/pageSize));publicSkillPage=Math.min(publicSkillPage,totalPages);
   if(!rows.length){target.innerHTML='<p class="dash-muted">Nenhuma habilidade encontrada.</p>';return;}
   const pageRows=rows.slice((publicSkillPage-1)*pageSize,publicSkillPage*pageSize);
@@ -1246,19 +1274,31 @@ function renderSkillCatalog() {
   target.querySelector('[data-skill-page="prev"]')?.addEventListener('click',()=>{publicSkillPage--;renderSkillCatalog();});
   target.querySelector('[data-skill-page="next"]')?.addEventListener('click',()=>{publicSkillPage++;renderSkillCatalog();});
 }
-async function purchaseSkill(skillId) {
+async function purchaseSkill(skillId,characterIdOverride=null) {
   const own=(galleryRows||[]).filter(c=>c.owner_id===currentUserId&&c.status==='approved');
-  if(!own.length){alert('Você precisa ter um personagem aprovado para comprar habilidades.');return;}
-  if(own.length>1){alert('Há mais de um personagem aprovado vinculado à sua conta. Solicite a revisão do cadastro antes de comprar.');return;}
-  const characterId=own[0].id;
+  let characterId=characterIdOverride;
+  if(characterId){
+    if(!own.some(c=>c.id===characterId)){alert('Este personagem não está disponível para evolução nesta conta.');return;}
+  }else{
+    if(!own.length){alert('Você precisa ter um personagem aprovado para comprar habilidades.');return;}
+    if(own.length>1){alert('Há mais de um personagem aprovado vinculado à sua conta. Abra a ficha do personagem desejado para evoluir suas habilidades.');return;}
+    characterId=own[0].id;
+  }
   const {data,error}=await supabaseClient.rpc('purchase_character_skill',{p_character_id:characterId,p_skill_id:skillId});
   if(error){alert('Não foi possível comprar a habilidade: '+error.message);return;}
   alert(typeof data==='object'&&data?.message?data.message:'Compra concluída.');
   await loadSkillCatalog();
   closeOverlay('catalogDetailOverlay');
+  if(characterIdOverride) await openCharacterSheet(characterId);
 }
 document.getElementById('skillsSearch')?.addEventListener('input',()=>{publicSkillPage=1;renderSkillCatalog();});
-document.querySelectorAll('[data-skill-filter]').forEach(b=>b.addEventListener('click',()=>{skillCatalogFilter=b.dataset.skillFilter;publicSkillPage=1;document.querySelectorAll('[data-skill-filter]').forEach(x=>x.classList.toggle('active',x===b));renderSkillCatalog();}));
+function populateSkillDivinityFilter(){
+ const select=document.getElementById('skillsDivinityFilter');if(!select)return;
+ const values=[...new Set(skillCatalogRows.flatMap(x=>x.allowed_divinities||[]))].sort((a,b)=>a.localeCompare(b,'pt-BR',{sensitivity:'base'}));
+ select.innerHTML='<option value="all">Todas</option><option value="__free__">Livres</option>'+values.map(v=>`<option value="${escapeHtml(v)}">${escapeHtml(v)}</option>`).join('');
+}
+document.getElementById('skillsCategoryFilter')?.addEventListener('change',e=>{skillCatalogFilter=e.target.value;publicSkillPage=1;renderSkillCatalog();});
+document.getElementById('skillsDivinityFilter')?.addEventListener('change',()=>{publicSkillPage=1;renderSkillCatalog();});
 
 function populateAdminSkillSelect(){
   const el=document.getElementById('adminSkillManageSelect');if(!el)return;
@@ -1691,7 +1731,7 @@ async function openCharacterSheet(id){
  ]);
  const amap=Object.fromEntries((attrs||[]).map(a=>[a.attribute_code,Number(a.level)]));
  const attrHtml=ATTR_CODES.map(code=>{const level=Math.max(0,Math.min(5,amap[code]||0));return `<div class="attribute-row"><span class="attribute-code">${code}</span><span class="attribute-bars">${[1,2,3,4,5].map(n=>`<i class="${n<=level?'filled':''}"></i>`).join('')}</span></div>`}).join('');
- const skillHtml=(skills||[]).length?(skills||[]).map(x=>`<article class="skill-compact-card character-skill-card"><span class="skill-compact-tags"><span class="skill-category">${({innate:'Inata',common:'Comum',rare:'Rara'})[x.skills?.category]||'Habilidade'}</span><span class="skill-level-cap">Nível ${escapeHtml(x.level)}</span></span><strong>${escapeHtml(x.skills?.name||'Habilidade')}</strong><span class="skill-compact-description">${escapeHtml(x.skills?.description||'Sem descrição cadastrada.')}</span><span class="character-skill-level-description">${escapeHtml(x.skills?.level_descriptions?.[String(x.level)]||'Descrição deste nível não cadastrada.')}</span></article>`).join(''):'<p class="dash-muted">Nenhuma habilidade registrada.</p>';
+ const skillHtml=(skills||[]).length?(skills||[]).map(x=>`<article class="skill-compact-card character-skill-card"><span class="skill-compact-tags"><span class="skill-category">${({innate:'Inata',common:'Comum',rare:'Rara'})[x.skills?.category]||'Habilidade'}</span><span class="skill-level-cap">Nível ${escapeHtml(x.level)}</span></span><strong>${escapeHtml(x.skills?.name||'Habilidade')}</strong><span class="skill-compact-description">${escapeHtml(x.skills?.description||'Sem descrição cadastrada.')}</span><span class="character-skill-level-description">${escapeHtml(x.skills?.level_descriptions?.[String(x.level)]||'Descrição deste nível não cadastrada.')}</span><button type="button" class="btn btn-outline character-skill-detail-button" data-character-skill-detail="${escapeHtml(x.skill_id)}" data-character-skill-level="${escapeHtml(x.level)}" data-character-id="${escapeHtml(id)}">Ver detalhes e evoluir</button></article>`).join(''):'<p class="dash-muted">Nenhuma habilidade registrada.</p>';
  const itemHtml=(items||[]).length?(items||[]).map(x=>`<div class="dash-item">${x.image_url?`<img class="inventory-item-image" src="${escapeHtml(x.image_url)}" alt="${escapeHtml(x.item_name||'Item')}">`:''}<strong>${escapeHtml(x.item_name||'Item')}</strong><span class="dash-muted">${escapeHtml(x.category)} · quantidade: ${escapeHtml(x.quantity)}</span>${x.description?`<span class="dash-muted">${escapeHtml(x.description)}</span>`:''}</div>`).join(''):'<p class="dash-muted">Nenhum item registrado.</p>';
  const state=characterStatusLabel(c.status);
  const kleosTotal=Number(kleosAccount?.total_balance||0);
@@ -1722,6 +1762,7 @@ async function openCharacterSheet(id){
   if(!actions.isConnected)content.appendChild(actions);
   const del=document.createElement('button');del.className='btn sheet-delete-button';del.type='button';del.textContent='Excluir personagem';del.addEventListener('click',()=>deleteCharacterAsAdmin(c));actions.appendChild(del);
  }
+ content.querySelectorAll('[data-character-skill-detail]').forEach(button=>button.addEventListener('click',()=>showCatalogDetail('skill',button.dataset.characterSkillDetail,Number(button.dataset.characterSkillLevel),id)));
  content.querySelectorAll('[data-section]').forEach(x=>{x.style.setProperty('display',x.classList.contains('active')?(['skills','inventory','feats'].includes(x.dataset.section)?'grid':'block'):'none','important');});
  content.querySelectorAll('[data-tab]').forEach(b=>b.addEventListener('click',()=>{content.querySelectorAll('[data-tab]').forEach(x=>x.classList.toggle('active',x===b));content.querySelectorAll('[data-section]').forEach(x=>{const active=x.dataset.section===b.dataset.tab;x.classList.toggle('active',active);x.style.setProperty('display',active?(['skills','inventory','feats'].includes(x.dataset.section)?'grid':'block'):'none','important');});}));
 
@@ -1769,21 +1810,30 @@ function renderPlayerCharacter(){
  const target=document.getElementById('playerCharacterContent');if(!target)return;
  const mine=galleryRows.filter(c=>c.owner_id===currentUserId).sort((a,b)=>(b.created_at||'').localeCompare(a.created_at||''));
  if(!mine.length){target.innerHTML='<p class="dash-muted">Você ainda não possui personagem cadastrado.</p>';return;}
- target.innerHTML='';
+ target.innerHTML='<div class="gallery-grid player-character-grid"></div>';
+ const grid=target.querySelector('.player-character-grid');
  mine.forEach(c=>{
-  const item=document.createElement('article');item.className='dash-item';
-  const title=document.createElement('strong');title.textContent=c.name||'Personagem sem nome';
-  const status=document.createElement('span');status.className='role-pill';status.textContent=characterStatusLabel(c.status);
-  const view=document.createElement('button');view.type='button';view.className='btn btn-outline';view.textContent='Visualizar ficha';view.addEventListener('click',()=>{closeOverlay('myPageOverlay');openCharacterSheet(c.id);});
-  item.append(title,status,view);target.appendChild(item);
+  const card=document.createElement('article');card.className='character-card';card.tabIndex=0;card.setAttribute('role','button');card.setAttribute('aria-label','Abrir ficha de '+(c.name||'personagem'));
+  card.innerHTML=`<div class="character-card-frame">${imageMarkup(c.image_url,c.name)}<div class="character-meta"><h3>${escapeHtml(c.name||'Sem nome')}</h3><p class="character-divine">${escapeHtml(c.divine_parent||'Progenitor não informado')}</p></div></div>`;
+  const open=()=>openCharacterSheet(c.id);
+  card.addEventListener('click',open);
+  card.addEventListener('keydown',event=>{if(event.key==='Enter'||event.key===' '){event.preventDefault();open();}});
+  grid.appendChild(card);
  });
 }
 async function renderPlayerAttributes(){
  const target=document.getElementById('playerAttributesContent');if(!target)return;
- const mine=galleryRows.filter(c=>c.owner_id===currentUserId&&c.status==='approved');
- if(!mine.length){target.textContent='Você precisa ter um personagem aprovado para distribuir atributos.';return;}
- target.innerHTML='';
- mine.forEach(c=>{const b=document.createElement('button');b.type='button';b.className='btn btn-outline';b.textContent=c.name;b.addEventListener('click',async()=>{closeOverlay('myPageOverlay');document.getElementById('attributesPanel').classList.remove('hidden');document.getElementById('galleryPanel').classList.add('hidden');document.getElementById('skillsPanel').classList.add('hidden');document.getElementById('itemsPanel').classList.add('hidden');await loadAttributePurchasePanel(c.id);});target.appendChild(b);});
+ target.innerHTML=`
+  <div class="attribute-player-panel">
+   <div class="attribute-purchase-header">
+    <span class="attribute-character-label">Personagem ativo</span>
+    <strong id="attributeCharacterName">Carregando personagem...</strong>
+    <div class="attribute-balance" id="attributeBalance">Saldo disponível: — Kleos</div>
+   </div>
+   <div id="attributePurchaseGrid" class="attribute-purchase-grid"><p class="dash-muted">Carregando atributos...</p></div>
+   <div id="attributePurchaseStatus" class="dash-status" role="status" aria-live="polite"></div>
+  </div>`;
+ await loadAttributePurchasePanel();
 }
 async function requestCharacterDeletion(character,button){
  const reason=prompt('Informe o motivo da solicitação de exclusão (opcional):')||'';
@@ -2003,6 +2053,43 @@ function getRpcCharacterId(result){
   }
   return null;
 }
+
+// Garante a progressão inicial de todo personagem: sete atributos e habilidades inatas do progenitor.
+async function ensureInitialCharacterProgress(characterId, divineParent){
+  if(!characterId) throw Error('Não foi possível identificar o personagem para inicializar seus atributos e habilidades.');
+  const attributeCodes=['FOR','VEL','AGI','RES','INT','PER','POD'];
+  const [{data:currentAttributes,error:attrReadError},{data:currentSkills,error:skillReadError},{data:innateSkills,error:innateReadError}]=await Promise.all([
+    supabaseClient.from('character_attributes').select('attribute_code').eq('character_id',characterId),
+    supabaseClient.from('character_skills').select('skill_id').eq('character_id',characterId),
+    supabaseClient.from('skills').select('id,allowed_divinities').eq('category','innate').eq('is_active',true)
+  ]);
+  if(attrReadError) throw Error('Não foi possível verificar os atributos iniciais: '+attrReadError.message);
+  if(skillReadError) throw Error('Não foi possível verificar as habilidades iniciais: '+skillReadError.message);
+  if(innateReadError) throw Error('Não foi possível carregar as habilidades inatas: '+innateReadError.message);
+
+  const existingAttributes=new Set((currentAttributes||[]).map(x=>x.attribute_code));
+  const missingAttributes=attributeCodes.filter(code=>!existingAttributes.has(code));
+  if(missingAttributes.length){
+    const rows=missingAttributes.map(attribute_code=>({character_id:characterId,attribute_code,level:1}));
+    const {error}=await supabaseClient.from('character_attributes').insert(rows);
+    if(error) throw Error('Não foi possível conceder os atributos iniciais: '+error.message);
+  }
+
+  const parent=String(divineParent||'').trim();
+  if(!parent) throw Error('O progenitor divino não foi informado; não foi possível conceder as habilidades inatas.');
+  const eligible=(innateSkills||[]).filter(skill=>
+    Array.isArray(skill.allowed_divinities) && skill.allowed_divinities.some(value=>String(value).trim().toLocaleLowerCase('pt-BR')===parent.toLocaleLowerCase('pt-BR'))
+  );
+  const existingSkillIds=new Set((currentSkills||[]).map(x=>x.skill_id));
+  const missingSkills=eligible.filter(skill=>!existingSkillIds.has(skill.id));
+  if(missingSkills.length){
+    const rows=missingSkills.map(skill=>({character_id:characterId,skill_id:skill.id,level:1}));
+    const {error}=await supabaseClient.from('character_skills').insert(rows);
+    if(error) throw Error('Não foi possível conceder as habilidades inatas iniciais: '+error.message);
+  }
+  if(!eligible.length) throw Error('Nenhuma habilidade inata ativa foi encontrada para o progenitor divino "'+parent+'". Verifique allowed_divinities na tabela skills.');
+}
+
 async function saveCharacterDraft({submit=false}={}){
   if(busyWizard)return;
   if(!currentUserId){openModal();return;}
@@ -2035,6 +2122,7 @@ async function saveCharacterDraft({submit=false}={}){
           .eq('name',values.p_name).order('created_at',{ascending:false}).limit(1);
         if(!lookupError&&match?.length)editingCharacterId=match[0].id;
       }
+      await ensureInitialCharacterProgress(editingCharacterId,values.p_divine_parent);
     }
     existingImageUrl=imageUrl||'';
     charImageFile.value='';
