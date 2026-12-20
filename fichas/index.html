@@ -1305,6 +1305,7 @@ function renderSkillCatalog() {
   target.querySelector('[data-skill-page="next"]')?.addEventListener('click',()=>{publicSkillPage++;renderSkillCatalog();});
 }
 async function purchaseSkill(skillId,characterIdOverride=null) {
+  if(!currentUserId){alert('Entre com Discord para evoluir habilidades. A consulta ao Compêndio é pública.');return;}
   const own=(galleryRows||[]).filter(c=>c.owner_id===currentUserId&&c.status==='approved');
   let characterId=characterIdOverride;
   if(characterId){
@@ -1758,7 +1759,7 @@ function updateCharacterCreationAccess(){
  const createSection=document.querySelector('[data-player-section="create"]');
  if(createSection){createSection.classList.toggle('creation-locked',hasActiveCharacter);}
 }
-async function loadGallery(){const {data,error}=await supabaseClient.from('characters').select('id,owner_id,name,divine_parent,image_url,status,history,age,birth_city,birth_country,alignment,fatal_flaw,necklace_beads_count').order('name',{ascending:true});if(error){document.getElementById('characterGallery').innerHTML=`<div class="gallery-empty">Não foi possível carregar a galeria: ${escapeHtml(error.message)}</div>`;return;}galleryRows=data||[];
+async function loadGallery(){const {data,error}=await supabaseClient.from('characters').select('id,owner_id,name,divine_parent,image_url,status,history,age,birth_city,birth_country,alignment,fatal_flaw,necklace_beads_count').order('name',{ascending:true});if(error){document.getElementById('characterGallery').innerHTML=`<div class="gallery-empty">Não foi possível carregar a galeria pública: ${escapeHtml(error.message)}</div>`;return;}galleryRows=(data||[]).filter(c=>currentUserId?true:['approved','dead'].includes(c.status));
  updateCharacterCreationAccess();
  renderGallery();if(document.getElementById('skillsPanel')&&!document.getElementById('skillsPanel').classList.contains('hidden'))renderSkillCatalog();}
 async function openCharacterSheet(id){
