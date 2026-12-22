@@ -531,7 +531,9 @@ a{color:inherit;text-decoration:none}button,input{font:inherit}.shell{width:min(
 #portalNav button{white-space:nowrap}
 #portalNav{flex-wrap:nowrap}
 @media(max-width:760px){#portalNav{flex-wrap:wrap}}
-.sheet-secondary-origin{display:inline-block;margin-top:5px;font-size:.88em;opacity:.9}\n</style>
+.sheet-secondary-origin{display:inline-block;margin-top:5px;font-size:.88em;opacity:.9}\n
+.attribute-character-select{display:block;width:100%;max-width:420px;margin:8px 0 10px;padding:10px 12px;border:1px solid var(--line,#d8cbb7);border-radius:10px;background:#fffaf1;color:#33263a;font:inherit}
+</style>
 </head>
 <body>
 <div class="shell">
@@ -604,7 +606,7 @@ a{color:inherit;text-decoration:none}button,input{font:inherit}.shell{width:min(
 <section class="wizard-step hidden" data-step="3"><div class="kicker">Etapa 4 de 4</div><h3>Revisão e envio</h3><p class="dash-muted">Revise as informações antes de enviar a ficha para avaliação. O envio é definitivo e ficará pendente de aprovação.</p><div id="characterReview" class="dash-item"></div></section>
 <div class="wizard-actions"><button type="button" class="btn btn-outline" id="wizardBack">Voltar</button><div class="dash-row"><button type="button" class="btn btn-outline" id="wizardSave">Salvar rascunho</button><button type="button" class="btn btn-dark" id="wizardNext">Continuar</button></div></div><div id="wizardStatus" class="dash-status" role="status"></div></form></div></div></div>
 
-<div class="overlay" id="myPageOverlay" role="dialog" aria-modal="true" aria-labelledby="myPageTitle"><div class="overlay-panel admin-overlay-panel"><div class="overlay-head"><h2 id="myPageTitle">Minha Página</h2><button class="close" data-close-overlay="myPageOverlay" aria-label="Fechar">×</button></div><div class="overlay-body"><div class="admin-workspace"><aside class="admin-submenu" aria-label="Menu do jogador"><button type="button" class="active" data-player-target="create">Criar Personagem</button><button type="button" data-player-target="character">Meu Personagem</button><button type="button" data-player-target="attributes">Atributos</button></aside><div class="admin-content"><section class="player-section" data-player-section="create"><h3>Criar Personagem</h3><p class="dash-muted">Crie uma ficha, salve como rascunho ou envie para avaliação.</p><button type="button" class="btn btn-dark" id="playerCreateCharacter">Abrir formulário de personagem</button><div id="playerCreateStatus" class="dash-status"></div></section><section class="player-section hidden" data-player-section="character"><h3>Meu Personagem</h3><div id="playerCharacterContent" class="dash-list">Carregando personagem...</div></section><section class="player-section hidden" data-player-section="attributes"><h3>Atributos</h3><p class="dash-muted">Evolua os atributos do seu personagem ativo utilizando Kleos. A distribuição acontece nesta tela.</p><div id="playerAttributesContent"></div></section></div></div></div></div></div>
+<div class="overlay" id="myPageOverlay" role="dialog" aria-modal="true" aria-labelledby="myPageTitle"><div class="overlay-panel admin-overlay-panel"><div class="overlay-head"><h2 id="myPageTitle">Minha Página</h2><button class="close" data-close-overlay="myPageOverlay" aria-label="Fechar">×</button></div><div class="overlay-body"><div class="admin-workspace"><aside class="admin-submenu" aria-label="Menu do jogador"><button type="button" class="active" data-player-target="create">Criar Personagem</button><button type="button" data-player-target="character">Meus Personagens</button><button type="button" data-player-target="attributes">Atributos</button></aside><div class="admin-content"><section class="player-section" data-player-section="create"><h3>Criar Personagem</h3><p class="dash-muted">Crie uma ficha, salve como rascunho ou envie para avaliação.</p><button type="button" class="btn btn-dark" id="playerCreateCharacter">Abrir formulário de personagem</button><div id="playerCreateStatus" class="dash-status"></div></section><section class="player-section hidden" data-player-section="character"><h3>Meu Personagem</h3><div id="playerCharacterContent" class="dash-list">Carregando personagem...</div></section><section class="player-section hidden" data-player-section="attributes"><h3>Atributos</h3><p class="dash-muted">Evolua os atributos do seu personagem ativo utilizando Kleos. A distribuição acontece nesta tela.</p><div id="playerAttributesContent"></div></section></div></div></div></div></div>
 <div class="overlay" id="adminOverlay" role="dialog" aria-modal="true" aria-labelledby="adminOverlayTitle"><div class="overlay-panel admin-overlay-panel"><div class="overlay-head"><h2 id="adminOverlayTitle">Painel administrativo</h2><button class="close" data-close-overlay="adminOverlay" aria-label="Fechar">×</button></div><div class="overlay-body"><div id="adminArea" style="display:block">
 <div class="admin-workspace">
 <aside class="admin-submenu" aria-label="Seções administrativas">
@@ -1679,17 +1681,25 @@ async function loadAttributePurchasePanel(preferredCharacterId=null){
  const name=document.getElementById('attributeCharacterName');
  if(!grid)return;
  grid.innerHTML='<p class="dash-muted">Carregando atributos...</p>';
- const [{data:character,error:characterError},{data:costs,error:costError}]=await Promise.all([
-  (preferredCharacterId
-    ? supabaseClient.from('characters').select('id,name,status').eq('id',preferredCharacterId).eq('owner_id',currentUserId).eq('status','approved').maybeSingle()
-    : supabaseClient.from('characters').select('id,name,status').eq('owner_id',currentUserId).eq('status','approved').order('created_at',{ascending:false}).limit(1).maybeSingle()),
+ const selector=document.getElementById('attributeCharacterSelect');
+ const [{data:characters,error:characterError},{data:costs,error:costError}]=await Promise.all([
+  supabaseClient.from('characters').select('id,name,status').eq('owner_id',currentUserId).eq('status','approved').order('created_at',{ascending:false}),
   supabaseClient.from('progression_costs').select('level,cost').eq('progression_type','attribute').order('level')
  ]);
- if(characterError){grid.textContent='Não foi possível localizar seu personagem ativo: '+characterError.message;return;}
+ if(characterError){grid.textContent='Não foi possível localizar seus personagens: '+characterError.message;return;}
  if(costError){grid.textContent='Não foi possível carregar os custos dos atributos: '+costError.message;return;}
- attributePurchaseCharacter=character||null;attributeCostRows=costs||[];
+ attributeCostRows=costs||[];
+ const owned=characters||[];
+ if(selector){
+  selector.innerHTML=owned.length?owned.map(c=>`<option value="${escapeHtml(c.id)}">${escapeHtml(c.name||'Sem nome')}</option>`).join(''):'<option value="">Nenhum personagem aprovado</option>';
+  selector.disabled=!owned.length;
+  selector.onchange=()=>loadAttributePurchasePanel(selector.value);
+ }
+ const chosen=owned.find(c=>c.id===(preferredCharacterId||selector?.value))||owned[0]||null;
+ attributePurchaseCharacter=chosen;
+ if(selector&&chosen)selector.value=chosen.id;
  if(!attributePurchaseCharacter){
-  name.textContent='Nenhum personagem ativo aprovado';
+  name.textContent='Nenhum personagem aprovado';
   balance.textContent='Saldo disponível: — Kleos';
   grid.innerHTML='<p class="dash-muted">Você precisa ter um personagem aprovado para evoluir atributos.</p>';
   return;
@@ -1880,8 +1890,9 @@ async function renderPlayerAttributes(){
  target.innerHTML=`
   <div class="attribute-player-panel">
    <div class="attribute-purchase-header">
-    <span class="attribute-character-label">Personagem ativo</span>
-    <strong id="attributeCharacterName">Carregando personagem...</strong>
+    <label class="attribute-character-label" for="attributeCharacterSelect">Personagem</label>
+    <select id="attributeCharacterSelect" class="attribute-character-select"><option value="">Carregando personagens...</option></select>
+    <strong id="attributeCharacterName" class="hidden"></strong>
     <div class="attribute-balance" id="attributeBalance">Saldo disponível: — Kleos</div>
    </div>
    <div id="attributePurchaseGrid" class="attribute-purchase-grid"><p class="dash-muted">Carregando atributos...</p></div>
@@ -2079,7 +2090,11 @@ function loadCharacterIntoWizard(c,{adminEdit=false}={}){
 
 function openCreateCharacter(){
   if(!currentUserId){openModal();return;}
-  resetWizard();restoreWizardDraft();openOverlay('createOverlay');
+  resetWizard();restoreWizardDraft();
+  // Abrir a criação sempre inicia um personagem novo; dados locais antigos não podem reabrir uma ficha existente.
+  editingCharacterId=null;editingStatus='draft';adminEditingCharacter=false;
+  byId('createTitle').textContent='Criar personagem';
+  openOverlay('createOverlay');
 }
 
 byId('charImageMode').addEventListener('change',()=>{updateImageMode();updateImagePreview();});
