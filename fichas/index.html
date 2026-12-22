@@ -472,6 +472,7 @@ a{color:inherit;text-decoration:none}button,input{font:inherit}.shell{width:min(
 .level-buy-button:disabled{background:#e9dfd3;color:#8e8178;border-color:#ddd0c0;cursor:not-allowed}
 .catalog-level-cost{display:block;margin-top:8px;color:#765a3e;font-weight:800}
 .catalog-buy-note{font-size:11px;color:#7a6878}
+.catalog-character-picker{display:grid;gap:6px;margin:12px 0}.catalog-character-picker label{font-size:12px;font-weight:700;color:#604865}.catalog-character-picker select{width:100%;max-width:420px;padding:10px 12px;border:1px solid #cbb99f;border-radius:8px;background:#fffaf2;color:#38283d}
 /* Ajustes de espaçamento e apresentação */
 .skill-compact-tags{gap:9px;margin-bottom:5px}
 .catalog-detail-heading .skill-category,.catalog-detail-heading .skill-nature{margin-bottom:10px}
@@ -1234,6 +1235,7 @@ async function showCatalogDetail(kind,id,ownedLevel=null,characterIdOverride=nul
   const ownerHtml=(owners||[]).filter(v=>['approved','dead'].includes(v.characters?.status)).map(v=>`<div class="catalog-owner"><strong>${escapeHtml(v.characters.name)}</strong><span>${escapeHtml([v.characters.divine_parent,v.characters.secondary_origin].filter(Boolean).join(' · '))} · nível ${v.level}</span></div>`).join('')||'<p class="catalog-empty">Nenhum personagem possui esta habilidade.</p>';
   const own=(galleryRows||[]).filter(c=>c.owner_id===currentUserId&&c.status==='approved');
   const ownCharacter=characterIdOverride?own.find(c=>c.id===characterIdOverride)||null:(own.length===1?own[0]:null);
+  const characterPicker=own.length>1?`<div class="catalog-character-picker"><label for="catalogPurchaseCharacter">Personagem para comprar a habilidade</label><select id="catalogPurchaseCharacter"><option value="">Selecione um personagem...</option>${own.map(c=>`<option value="${escapeHtml(c.id)}" ${ownCharacter?.id===c.id?'selected':''}>${escapeHtml(c.name)}</option>`).join('')}</select></div>`:own.length===1?`<p class="catalog-buy-note">Personagem selecionado: <strong>${escapeHtml(own[0].name)}</strong></p>`:'<p class="catalog-buy-note">É necessário possuir um personagem aprovado para comprar habilidades.</p>';
   const {data:ownProgress}=ownCharacter?await supabaseClient.from('character_skills').select('level').eq('character_id',ownCharacter.id).eq('skill_id',id).maybeSingle():{data:null};
   const currentLevel=Number(ownProgress?.level||ownedLevel||0);
   const requirementRows=x.level_requirements||[];
@@ -1244,12 +1246,13 @@ async function showCatalogDetail(kind,id,ownedLevel=null,characterIdOverride=nul
    const cost=Array.isArray(costs)?costs[level-1]:costs[String(level)];
    const reqs=requirementRows.filter(r=>Number(r.target_level)===level).map(r=>r.requirement_type==='attribute'?`${r.attribute_code} nível ${r.required_attribute_level}`:`${r.required_skill_name||'Outra habilidade'} nível ${r.required_skill_level}`);
    const reqMarkup=reqs.length?reqs.map(v=>`<span class="level-req-chip">${escapeHtml(v)}</span>`).join(''):'<span class="level-req-none">Sem pré-requisitos adicionais</span>';
-   const canBuy=ownCharacter&&level===currentLevel+1;
+   const canBuy=!!ownCharacter&&level===currentLevel+1;
    const already=level<=currentLevel;
-   const button=already?'<button class="level-buy-button" disabled>Adquirido</button>':canBuy?`<button class="level-buy-button" data-buy-skill-level="${level}" data-buy-character-id="${escapeHtml(ownCharacter.id)}">Comprar nível ${level}</button>`:`<button class="level-buy-button" disabled>${ownCharacter?'Compre o nível anterior':'Requer personagem aprovado'}</button>`;
+   const button=already?'<button class="level-buy-button" disabled>Adquirido</button>':canBuy?`<button class="level-buy-button" data-buy-skill-level="${level}" data-buy-character-id="${escapeHtml(ownCharacter.id)}">Comprar nível ${level}</button>`:`<button class="level-buy-button" disabled>${own.length>1&&!ownCharacter?'Selecione um personagem':ownCharacter?'Compre o nível anterior':'Requer personagem aprovado'}</button>`;
    return `<article class="catalog-level-card"><div class="catalog-level-heading"><h4>Nível ${level}</h4>${button}</div><p>${escapeHtml(desc)}</p><div class="catalog-level-requirements"><small>Pré-requisitos</small><div>${reqMarkup}</div></div><small class="catalog-level-cost">Custo: ${cost===undefined?'Não informado':escapeHtml(cost)+' Kleos'}</small></article>`;
   }).join('');
-  root.innerHTML=`<div class="catalog-detail-heading"><span class="skill-category">${({innate:'Inata',common:'Comum',rare:'Rara'})[x.category]||x.category}</span><span class="skill-nature ${x.skill_type==='passive'?'passive':'active'}">${x.skill_type==='passive'?'Passiva':'Ativa'}</span><h2>${escapeHtml(x.name)}</h2><p>${escapeHtml(x.description||'Sem descrição cadastrada.')}</p><div><strong>Podem utilizar:</strong><div class="skill-divinity-list">${(x.allowed_divinities||[]).length?(x.allowed_divinities||[]).map(d=>`<span class="skill-divinity-chip">${escapeHtml(d)}</span>`).join(''):'<span class="skill-divinity-chip">Livre</span>'}</div></div></div><h3>${ownCharacter?'Progressão do personagem: '+escapeHtml(ownCharacter.name):'Progressão por nível'}</h3><p class="catalog-buy-note">${ownCharacter?`Nível atual: ${currentLevel}/${Number(x.max_level||1)}. O próximo nível pode ser adquirido com Kleos, desde que os requisitos sejam atendidos.`:'Para comprar níveis, é necessário ter um personagem aprovado vinculado à sua conta.'}</p><div class="catalog-level-list">${levels}</div><h3>Quem possui</h3><div class="catalog-owner-list">${ownerHtml}</div>`;
+  root.innerHTML=`<div class="catalog-detail-heading"><span class="skill-category">${({innate:'Inata',common:'Comum',rare:'Rara'})[x.category]||x.category}</span><span class="skill-nature ${x.skill_type==='passive'?'passive':'active'}">${x.skill_type==='passive'?'Passiva':'Ativa'}</span><h2>${escapeHtml(x.name)}</h2><p>${escapeHtml(x.description||'Sem descrição cadastrada.')}</p><div><strong>Podem utilizar:</strong><div class="skill-divinity-list">${(x.allowed_divinities||[]).length?(x.allowed_divinities||[]).map(d=>`<span class="skill-divinity-chip">${escapeHtml(d)}</span>`).join(''):'<span class="skill-divinity-chip">Livre</span>'}</div></div></div><h3>Comprar / evoluir habilidade</h3>${characterPicker}<p class="catalog-buy-note">${ownCharacter?`Progressão de ${escapeHtml(ownCharacter.name)} — nível atual: ${currentLevel}/${Number(x.max_level||1)}.`:own.length>1?'Selecione um personagem para consultar seu nível e liberar a compra.':'Para comprar níveis, é necessário ter um personagem aprovado vinculado à sua conta.'}</p><div class="catalog-level-list">${levels}</div><h3>Quem possui</h3><div class="catalog-owner-list">${ownerHtml}</div>`;
+  root.querySelector('#catalogPurchaseCharacter')?.addEventListener('change',e=>showCatalogDetail('skill',id,null,e.target.value||null));
   root.querySelectorAll('[data-buy-skill-level]').forEach(button=>button.addEventListener('click',async()=>{
    const characterId=button.dataset.buyCharacterId;
    button.disabled=true;button.textContent='Processando...';
@@ -2311,6 +2314,7 @@ setWizardStep(0);
 
 loadSession();
 loadGallery();
+
 </script>
 </body>
 </html>
