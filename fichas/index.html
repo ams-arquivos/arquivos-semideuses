@@ -472,7 +472,6 @@ a{color:inherit;text-decoration:none}button,input{font:inherit}.shell{width:min(
 .level-buy-button:disabled{background:#e9dfd3;color:#8e8178;border-color:#ddd0c0;cursor:not-allowed}
 .catalog-level-cost{display:block;margin-top:8px;color:#765a3e;font-weight:800}
 .catalog-buy-note{font-size:11px;color:#7a6878}
-.catalog-character-picker{display:grid;gap:6px;margin:12px 0}.catalog-character-picker label{font-size:12px;font-weight:700;color:#604865}.catalog-character-picker select{width:100%;max-width:420px;padding:10px 12px;border:1px solid #cbb99f;border-radius:8px;background:#fffaf2;color:#38283d}
 /* Ajustes de espaçamento e apresentação */
 .skill-compact-tags{gap:9px;margin-bottom:5px}
 .catalog-detail-heading .skill-category,.catalog-detail-heading .skill-nature{margin-bottom:10px}
@@ -1235,7 +1234,6 @@ async function showCatalogDetail(kind,id,ownedLevel=null,characterIdOverride=nul
   const ownerHtml=(owners||[]).filter(v=>['approved','dead'].includes(v.characters?.status)).map(v=>`<div class="catalog-owner"><strong>${escapeHtml(v.characters.name)}</strong><span>${escapeHtml([v.characters.divine_parent,v.characters.secondary_origin].filter(Boolean).join(' · '))} · nível ${v.level}</span></div>`).join('')||'<p class="catalog-empty">Nenhum personagem possui esta habilidade.</p>';
   const own=(galleryRows||[]).filter(c=>c.owner_id===currentUserId&&c.status==='approved');
   const ownCharacter=characterIdOverride?own.find(c=>c.id===characterIdOverride)||null:(own.length===1?own[0]:null);
-  const characterPicker=own.length>1?`<div class="catalog-character-picker"><label for="catalogPurchaseCharacter">Personagem para comprar a habilidade</label><select id="catalogPurchaseCharacter"><option value="">Selecione um personagem...</option>${own.map(c=>`<option value="${escapeHtml(c.id)}" ${ownCharacter?.id===c.id?'selected':''}>${escapeHtml(c.name)}</option>`).join('')}</select></div>`:own.length===1?`<p class="catalog-buy-note">Personagem selecionado: <strong>${escapeHtml(own[0].name)}</strong></p>`:'<p class="catalog-buy-note">É necessário possuir um personagem aprovado para comprar habilidades.</p>';
   const {data:ownProgress}=ownCharacter?await supabaseClient.from('character_skills').select('level').eq('character_id',ownCharacter.id).eq('skill_id',id).maybeSingle():{data:null};
   const currentLevel=Number(ownProgress?.level||ownedLevel||0);
   const requirementRows=x.level_requirements||[];
@@ -1246,13 +1244,12 @@ async function showCatalogDetail(kind,id,ownedLevel=null,characterIdOverride=nul
    const cost=Array.isArray(costs)?costs[level-1]:costs[String(level)];
    const reqs=requirementRows.filter(r=>Number(r.target_level)===level).map(r=>r.requirement_type==='attribute'?`${r.attribute_code} nível ${r.required_attribute_level}`:`${r.required_skill_name||'Outra habilidade'} nível ${r.required_skill_level}`);
    const reqMarkup=reqs.length?reqs.map(v=>`<span class="level-req-chip">${escapeHtml(v)}</span>`).join(''):'<span class="level-req-none">Sem pré-requisitos adicionais</span>';
-   const canBuy=!!ownCharacter&&level===currentLevel+1;
+   const canBuy=ownCharacter&&level===currentLevel+1;
    const already=level<=currentLevel;
-   const button=already?'<button class="level-buy-button" disabled>Adquirido</button>':canBuy?`<button class="level-buy-button" data-buy-skill-level="${level}" data-buy-character-id="${escapeHtml(ownCharacter.id)}">Comprar nível ${level}</button>`:`<button class="level-buy-button" disabled>${own.length>1&&!ownCharacter?'Selecione um personagem':ownCharacter?'Compre o nível anterior':'Requer personagem aprovado'}</button>`;
+   const button=already?'<button class="level-buy-button" disabled>Adquirido</button>':canBuy?`<button class="level-buy-button" data-buy-skill-level="${level}" data-buy-character-id="${escapeHtml(ownCharacter.id)}">Comprar nível ${level}</button>`:`<button class="level-buy-button" disabled>${ownCharacter?'Compre o nível anterior':'Requer personagem aprovado'}</button>`;
    return `<article class="catalog-level-card"><div class="catalog-level-heading"><h4>Nível ${level}</h4>${button}</div><p>${escapeHtml(desc)}</p><div class="catalog-level-requirements"><small>Pré-requisitos</small><div>${reqMarkup}</div></div><small class="catalog-level-cost">Custo: ${cost===undefined?'Não informado':escapeHtml(cost)+' Kleos'}</small></article>`;
   }).join('');
-  root.innerHTML=`<div class="catalog-detail-heading"><span class="skill-category">${({innate:'Inata',common:'Comum',rare:'Rara'})[x.category]||x.category}</span><span class="skill-nature ${x.skill_type==='passive'?'passive':'active'}">${x.skill_type==='passive'?'Passiva':'Ativa'}</span><h2>${escapeHtml(x.name)}</h2><p>${escapeHtml(x.description||'Sem descrição cadastrada.')}</p><div><strong>Podem utilizar:</strong><div class="skill-divinity-list">${(x.allowed_divinities||[]).length?(x.allowed_divinities||[]).map(d=>`<span class="skill-divinity-chip">${escapeHtml(d)}</span>`).join(''):'<span class="skill-divinity-chip">Livre</span>'}</div></div></div><h3>Comprar / evoluir habilidade</h3>${characterPicker}<p class="catalog-buy-note">${ownCharacter?`Progressão de ${escapeHtml(ownCharacter.name)} — nível atual: ${currentLevel}/${Number(x.max_level||1)}.`:own.length>1?'Selecione um personagem para consultar seu nível e liberar a compra.':'Para comprar níveis, é necessário ter um personagem aprovado vinculado à sua conta.'}</p><div class="catalog-level-list">${levels}</div><h3>Quem possui</h3><div class="catalog-owner-list">${ownerHtml}</div>`;
-  root.querySelector('#catalogPurchaseCharacter')?.addEventListener('change',e=>showCatalogDetail('skill',id,null,e.target.value||null));
+  root.innerHTML=`<div class="catalog-detail-heading"><span class="skill-category">${({innate:'Inata',common:'Comum',rare:'Rara'})[x.category]||x.category}</span><span class="skill-nature ${x.skill_type==='passive'?'passive':'active'}">${x.skill_type==='passive'?'Passiva':'Ativa'}</span><h2>${escapeHtml(x.name)}</h2><p>${escapeHtml(x.description||'Sem descrição cadastrada.')}</p><div><strong>Podem utilizar:</strong><div class="skill-divinity-list">${(x.allowed_divinities||[]).length?(x.allowed_divinities||[]).map(d=>`<span class="skill-divinity-chip">${escapeHtml(d)}</span>`).join(''):'<span class="skill-divinity-chip">Livre</span>'}</div></div></div><h3>${ownCharacter?'Progressão do personagem: '+escapeHtml(ownCharacter.name):'Progressão por nível'}</h3><p class="catalog-buy-note">${ownCharacter?`Nível atual: ${currentLevel}/${Number(x.max_level||1)}. O próximo nível pode ser adquirido com Kleos, desde que os requisitos sejam atendidos.`:'Para comprar níveis, é necessário ter um personagem aprovado vinculado à sua conta.'}</p><div class="catalog-level-list">${levels}</div><h3>Quem possui</h3><div class="catalog-owner-list">${ownerHtml}</div>`;
   root.querySelectorAll('[data-buy-skill-level]').forEach(button=>button.addEventListener('click',async()=>{
    const characterId=button.dataset.buyCharacterId;
    button.disabled=true;button.textContent='Processando...';
@@ -1965,4 +1962,355 @@ async function deleteCharacterAsAdmin(character){
  alert(data?.message||'Personagem excluído com sucesso.');
 }
 function setWizardStep(step){wizardStep=Math.max(0,Math.min(3,step));document.querySelectorAll('.wizard-step').forEach(s=>s.classList.toggle('hidden',Number(s.dataset.step)!==wizardStep));document.querySelectorAll('#wizardProgress span').forEach((s,i)=>s.classList.toggle('done',i<=wizardStep));document.getElementById('wizardBack').disabled=wizardStep===0;document.getElementById('wizardNext').textContent=wizardStep===3?((adminEditingCharacter||editingStatus==='approved')?'Salvar alterações':'Enviar ficha'):'Continuar';if(wizardStep===3)renderCharacterReview();}
-function renderCharacterReview(){const fields=[['Nome',charName.value],['Idade',charAge.value],['Cidade',charCity.value],['País',charCountry.value],['Alinhamento',charAlignment.value],['Progenitor divino',charParent.value],['Falha fatal',charFlaw.value],['Contas',charBeads.value],['Imagem',charImageMode.value==='url'?charImageUrl.value:(charImageFile.files[0]?.name||'Arquivo não selecionado')],['História',charHistory.value||'Não informada']];document.getElementById('characterReview').innerHTML=fields.map(([k,v])=>`<div><strong>${escapeHtml(k)}:</strong> ${escapeHtml(v||'—')}</div
+function renderCharacterReview(){const fields=[['Nome',charName.value],['Idade',charAge.value],['Cidade',charCity.value],['País',charCountry.value],['Alinhamento',charAlignment.value],['Progenitor divino',charParent.value],['Falha fatal',charFlaw.value],['Contas',charBeads.value],['Imagem',charImageMode.value==='url'?charImageUrl.value:(charImageFile.files[0]?.name||'Arquivo não selecionado')],['História',charHistory.value||'Não informada']];document.getElementById('characterReview').innerHTML=fields.map(([k,v])=>`<div><strong>${escapeHtml(k)}:</strong> ${escapeHtml(v||'—')}</div>`).join('');}
+// Criação e edição integradas aos RPCs; os dados sensíveis continuam validados no banco.
+let editingCharacterId = null;
+let editingStatus = 'draft';
+let existingImageUrl = '';
+let busyWizard = false;
+let adminEditingCharacter = false;
+const wizardIds = ['charName','charAge','charCity','charCountry','charAlignment','charParent','charSecondaryOrigin','charFlaw','charBeads','charHistory'];
+const allowedImageTypes = ['image/jpeg','image/png','image/webp','image/gif'];
+const byId = id => document.getElementById(id);
+function draftLocalKey(){return `semideus-character-draft:${currentUserId || 'anonymous'}`;}
+// Opções de progenitores: valores existentes no cadastro são reaproveitados.
+const DIVINE_PARENT_OPTIONS = [
+  'Zeus',
+  'Poseidon',
+  'Deméter',
+  'Ares',
+  'Atena',
+  'Apolo',
+  'Hefesto',
+  'Afrodite',
+  'Hermes',
+  'Dionísio',
+  'Hades',
+  'Íris',
+  'Hipnos',
+  'Niké',
+  'Nêmesis',
+  'Hebe',
+  'Tique',
+  'Hécate',
+  'Sátiro',
+  'Náiade',
+  'Nébula',
+  'Melíade'
+];
+function populateDivineParentOptions(selectedValue=''){
+  const select=byId('charParent');
+  if(!select) return;
+  select.innerHTML='<option value="">Selecione o progenitor divino</option>'+DIVINE_PARENT_OPTIONS.map(v=>`<option value="${escapeHtml(v)}">${escapeHtml(v)}</option>`).join('');
+  select.value=DIVINE_PARENT_OPTIONS.includes(selectedValue) ? selectedValue : '';
+}
+function wizardValues(){
+  return {
+    p_name: charName.value.trim(),
+    p_divine_parent: charParent.value.trim() || null,
+    p_secondary_origin: byId('charSecondaryOrigin').value.trim() || null,
+    p_age: charAge.value.trim() ? Number(charAge.value) : null,
+    p_birth_city: charCity.value.trim() || null,
+    p_birth_country: charCountry.value.trim() || null,
+    p_fatal_flaw: charFlaw.value.trim() || null,
+    p_necklace_beads_count: Number(charBeads.value),
+    p_image_url: existingImageUrl || null,
+    p_alignment: charAlignment.value || null,
+    p_history: charHistory.value || null
+  };
+}
+function restoreWizardDraft(){
+  populateDivineParentOptions(charParent.value||'');
+  try {
+    const d=JSON.parse(localStorage.getItem(draftLocalKey()) || 'null');
+    if(!d) return;
+    charName.value=d.name||'';charAge.value=d.age||'';charCity.value=d.city||'';
+    charCountry.value=d.country||'';charAlignment.value=d.alignment||'';
+    charParent.value=d.parent||'';byId('charSecondaryOrigin').value=d.secondaryOrigin||'';charFlaw.value=d.flaw||'';
+    charBeads.value=d.beads??'0';charHistory.value=d.history||'';
+    charImageMode.value=d.imageMode||'upload';charImageUrl.value=d.imageUrl||'';
+    editingCharacterId=d.id||null;editingStatus=d.status||'draft';
+    existingImageUrl=d.savedImageUrl||'';
+    updateImageMode();updateImagePreview();
+    byId('historyCounter').textContent=charHistory.value.length+' / 2000';
+  } catch(err){console.warn('Rascunho local indisponível',err);}
+}
+function persistLocalDraft(){
+  const d={name:charName.value,age:charAge.value,city:charCity.value,
+    country:charCountry.value,alignment:charAlignment.value,parent:charParent.value,secondaryOrigin:byId('charSecondaryOrigin').value,
+    flaw:charFlaw.value,beads:charBeads.value,history:charHistory.value,
+    imageMode:charImageMode.value,imageUrl:charImageUrl.value,
+    savedImageUrl:existingImageUrl,id:editingCharacterId,status:editingStatus,step:wizardStep};
+  try {localStorage.setItem(draftLocalKey(),JSON.stringify(d));}catch(e){console.warn(e);}
+}
+function updateImageMode(){
+  byId('charUploadWrap').classList.toggle('hidden',charImageMode.value!=='upload');
+  byId('charUrlWrap').classList.toggle('hidden',charImageMode.value!=='url');
+}
+function updateImagePreview(){
+  const img=byId('charImagePreview');
+  const url=charImageMode.value==='url' ? charImageUrl.value.trim() : existingImageUrl;
+  if(/^https?:\/\//i.test(url)){img.src=url;img.classList.remove('hidden');}
+  else {img.removeAttribute('src');img.classList.add('hidden');}
+}
+function resetWizard(){
+  byId('characterWizard').reset();
+  // Recria as opções do progenitor ao abrir uma ficha nova, inclusive para administradores.
+  // Caçadora de Ártemis é uma origem adicional, não um progenitor divino.
+  populateDivineParentOptions('');
+  editingCharacterId=null;editingStatus='draft';existingImageUrl='';adminEditingCharacter=false;
+  byId('charImagePreview').removeAttribute('src');byId('charImagePreview').classList.add('hidden');
+  byId('historyCounter').textContent='0 / 2000';
+  byId('createTitle').textContent='Criar personagem';
+  byId('charName').disabled=false;byId('charAge').disabled=false;charParent.disabled=false;byId('charSecondaryOrigin').disabled=false;
+  for(const id of wizardIds) byId(id).disabled=false;
+  byId('charImageMode').disabled=false;byId('charImageFile').disabled=false;
+  byId('charImageUrl').disabled=false;
+  updateImageMode();setWizardStep(0);setText('wizardStatus','');
+}
+function loadCharacterIntoWizard(c,{adminEdit=false}={}){
+  resetWizard();
+  editingCharacterId=c.id;
+  editingStatus=c.status;
+  adminEditingCharacter=Boolean(adminEdit);
+  charName.value=c.name||'';
+  charAge.value=c.age??'';
+  charCity.value=c.birth_city||'';
+  charCountry.value=c.birth_country||'';
+  charAlignment.value=c.alignment||'';
+  populateDivineParentOptions(c.divine_parent||'');
+  charParent.value=c.divine_parent||'';
+  charParent.disabled=true;
+  byId('charSecondaryOrigin').value=c.secondary_origin||'';
+  charFlaw.value=c.fatal_flaw||'';
+  charBeads.value=c.necklace_beads_count??0;
+  charHistory.value=c.history||'';
+  existingImageUrl=c.image_url||'';
+  charImageMode.value='url';
+  charImageUrl.value=c.image_url||'';
+  byId('historyCounter').textContent=charHistory.value.length+' / 2000';
+  byId('createTitle').textContent=adminEditingCharacter
+    ? 'Editar ficha — Administração'
+    : (c.status==='approved'?'Editar imagem e história':'Editar ficha');
+  if(c.status==='approved'&&!adminEditingCharacter){
+    for(const id of ['charName','charAge','charCity','charCountry','charAlignment','charParent','charFlaw','charBeads','charSecondaryOrigin']) byId(id).disabled=true;
+  }
+  updateImageMode();
+  updateImagePreview();
+  setWizardStep(0);
+  closeOverlay('sheetOverlay');
+  openOverlay('createOverlay');
+}
+
+function openCreateCharacter(){
+  if(!currentUserId){openModal();return;}
+  // Administradores sempre iniciam uma ficha inteiramente vazia; não restaurar rascunhos
+  // locais nem identificadores de personagens anteriores.
+  resetWizard();
+  if(currentUserRole!=='admin') restoreWizardDraft();
+  editingCharacterId=null;
+  editingStatus='draft';
+  adminEditingCharacter=false;
+  existingImageUrl='';
+  byId('charImageFile').value='';
+  byId('charImageUrl').value='';
+  byId('charImagePreview').removeAttribute('src');
+  byId('charImagePreview').classList.add('hidden');
+  byId('createTitle').textContent='Criar personagem';
+  setWizardStep(0);
+  openOverlay('createOverlay');
+}
+
+byId('charImageMode').addEventListener('change',()=>{updateImageMode();updateImagePreview();});
+byId('charImageFile').addEventListener('change',e=>{
+  const f=e.target.files[0],img=byId('charImagePreview');
+  if(!f)return;
+  if(f.size>5242880||!allowedImageTypes.includes(f.type)){
+    e.target.value='';setText('wizardStatus','Arquivo inválido. Use JPEG, PNG, WebP ou GIF com até 5 MB.');return;
+  }
+  img.src=URL.createObjectURL(f);img.classList.remove('hidden');
+});
+byId('charImageUrl').addEventListener('input',updateImagePreview);
+byId('charHistory').addEventListener('input',e=>byId('historyCounter').textContent=e.target.value.length+' / 2000');
+byId('wizardBack').addEventListener('click',()=>setWizardStep(wizardStep-1));
+function validateForSubmission(){
+  if(!charName.value.trim())throw Error('Informe o nome do personagem.');
+  if(!Number.isSafeInteger(Number(charAge.value))||Number(charAge.value)<=0)throw Error('Informe uma idade válida.');
+  for(const [id,label] of [['charCity','cidade'],['charCountry','país'],['charAlignment','alinhamento'],['charParent','progenitor divino'],['charFlaw','falha fatal']]){
+    if(!byId(id).value.trim())throw Error('Informe '+label+'.');
+  }
+  if(charHistory.value.length>2000)throw Error('A história ultrapassou 2.000 caracteres.');
+  if(charBeads.value.trim()===''||!Number.isSafeInteger(Number(charBeads.value))||Number(charBeads.value)<0)throw Error('Informe uma quantidade inteira de contas igual ou maior que zero.');
+  if(charImageMode.value==='url'&&!/^https?:\/\//i.test(charImageUrl.value.trim()))throw Error('Informe uma URL de imagem HTTP(S).');
+  if(charImageMode.value==='upload'&&!charImageFile.files[0]&&!existingImageUrl)throw Error('Selecione uma imagem.');
+}
+async function resolveImageUrl(){
+  if(charImageMode.value==='url'){
+    const url=charImageUrl.value.trim();
+    if(url && !/^https?:\/\//i.test(url))throw Error('A URL da imagem precisa começar com https:// ou http://.');
+    return url || null;
+  }
+  const file=charImageFile.files[0];
+  if(!file)return existingImageUrl||null;
+  if(file.size>5242880||!allowedImageTypes.includes(file.type))throw Error('Imagem inválida: formatos aceitos JPEG, PNG, WebP e GIF, até 5 MB.');
+  const ext={'image/jpeg':'jpg','image/png':'png','image/webp':'webp','image/gif':'gif'}[file.type];
+  const path=`${currentUserId}/${crypto.randomUUID()}.${ext}`;
+  const {error}=await supabaseClient.storage.from('character-images').upload(path,file,{contentType:file.type,upsert:false});
+  if(error)throw Error('Falha no envio da imagem: '+error.message);
+  return supabaseClient.storage.from('character-images').getPublicUrl(path).data.publicUrl;
+}
+function getRpcCharacterId(result){
+  if(typeof result==='string'&&/^[a-f\d-]{36}$/i.test(result))return result;
+  if(!result||typeof result!=='object')return null;
+  for(const v of [result.character_id,result.id,result.character?.id,result.data?.id,result.data?.character_id]){
+    if(typeof v==='string'&&/^[a-f\d-]{36}$/i.test(v))return v;
+  }
+  return null;
+}
+
+// Garante a progressão inicial: sete atributos, habilidades inatas do progenitor divino e, quando selecionada, da origem Caçadora de Ártemis.
+async function ensureInitialCharacterProgress(characterId, divineParent, secondaryOrigin=null){
+  if(!characterId) throw Error('Não foi possível identificar o personagem para inicializar seus atributos e habilidades.');
+  const attributeCodes=['FOR','VEL','AGI','RES','INT','PER','POD'];
+  const [{data:currentAttributes,error:attrReadError},{data:currentSkills,error:skillReadError},{data:innateSkills,error:innateReadError}]=await Promise.all([
+    supabaseClient.from('character_attributes').select('attribute_code').eq('character_id',characterId),
+    supabaseClient.from('character_skills').select('skill_id').eq('character_id',characterId),
+    supabaseClient.from('skills').select('id,allowed_divinities').eq('category','innate').eq('is_active',true)
+  ]);
+  if(attrReadError) throw Error('Não foi possível verificar os atributos iniciais: '+attrReadError.message);
+  if(skillReadError) throw Error('Não foi possível verificar as habilidades iniciais: '+skillReadError.message);
+  if(innateReadError) throw Error('Não foi possível carregar as habilidades inatas: '+innateReadError.message);
+
+  const existingAttributes=new Set((currentAttributes||[]).map(x=>x.attribute_code));
+  const missingAttributes=attributeCodes.filter(code=>!existingAttributes.has(code));
+  if(missingAttributes.length){
+    const rows=missingAttributes.map(attribute_code=>({character_id:characterId,attribute_code,level:1}));
+    const {error}=await supabaseClient.from('character_attributes').insert(rows);
+    if(error) throw Error('Não foi possível conceder os atributos iniciais: '+error.message);
+  }
+
+  const parent=String(divineParent||'').trim();
+  const origin=String(secondaryOrigin||'').trim();
+  if(!parent) throw Error('O progenitor divino não foi informado; não foi possível conceder as habilidades inatas.');
+  const normalizeDivinity=value=>String(value||'').trim().normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLocaleLowerCase('pt-BR');
+  const acceptedOrigins=new Set([normalizeDivinity(parent)]);
+  if(normalizeDivinity(origin)==='cacadora de artemis'){
+    acceptedOrigins.add(normalizeDivinity('Ártemis'));
+    acceptedOrigins.add(normalizeDivinity('Caçadora de Ártemis'));
+  }
+  const eligible=(innateSkills||[]).filter(skill=>
+    Array.isArray(skill.allowed_divinities) && skill.allowed_divinities.some(value=>acceptedOrigins.has(normalizeDivinity(value)))
+  );
+  const existingSkillIds=new Set((currentSkills||[]).map(x=>x.skill_id));
+  const missingSkills=eligible.filter(skill=>!existingSkillIds.has(skill.id));
+  if(missingSkills.length){
+    const rows=missingSkills.map(skill=>({character_id:characterId,skill_id:skill.id,level:1}));
+    const {error}=await supabaseClient.from('character_skills').insert(rows);
+    if(error) throw Error('Não foi possível conceder as habilidades inatas iniciais: '+error.message);
+  }
+  if(!eligible.length) throw Error('Nenhuma habilidade inata ativa foi encontrada para o progenitor divino "'+parent+'". Verifique allowed_divinities na tabela skills.');
+}
+
+async function saveCharacterDraft({submit=false}={}){
+  if(busyWizard)return;
+  if(!currentUserId){openModal();return;}
+  if(!charName.value.trim()){
+    persistLocalDraft();setText('wizardStatus','Informe um nome para salvar o rascunho no Supabase. Os dados atuais foram preservados neste navegador.');return;
+  }
+  busyWizard=true;byId('wizardSave').disabled=true;byId('wizardNext').disabled=true;
+  setText('wizardStatus',submit?'Enviando ficha...':'Salvando rascunho...');
+  try{
+    if(submit)validateForSubmission();
+    const imageUrl=await resolveImageUrl();
+    const values={...wizardValues(),p_image_url:imageUrl};
+    let result;
+    if(adminEditingCharacter){
+      if(currentUserRole!=='admin')throw Error('Apenas administradores podem editar todos os campos da ficha.');
+      if(!editingCharacterId)throw Error('Ficha não identificada.');
+      const {data,error}=await supabaseClient.rpc('admin_update_character_profile',{
+        p_character_id:editingCharacterId,
+        p_name:values.p_name,
+        p_divine_parent:values.p_divine_parent,
+        p_secondary_origin:values.p_secondary_origin,
+        p_age:values.p_age,
+        p_birth_city:values.p_birth_city,
+        p_birth_country:values.p_birth_country,
+        p_fatal_flaw:values.p_fatal_flaw,
+        p_necklace_beads_count:values.p_necklace_beads_count,
+        p_image_url:values.p_image_url,
+        p_alignment:values.p_alignment,
+        p_history:values.p_history
+      });
+      if(error)throw error;
+      result=data;
+    }else if(editingStatus==='approved'){
+      if(!editingCharacterId)throw Error('Ficha aprovada não identificada.');
+      const {data,error}=await supabaseClient.rpc('update_approved_character_profile',{
+        p_character_id:editingCharacterId,p_image_url:values.p_image_url,p_history:values.p_history
+      });if(error)throw error;result=data;
+    }else{
+      const rpc=editingCharacterId?'update_character_draft':'create_character_draft';
+      const args=editingCharacterId?{p_character_id:editingCharacterId,...values}:values;
+      const {data,error}=await supabaseClient.rpc(rpc,args);
+      if(error)throw error;
+      result=data;
+      editingCharacterId=editingCharacterId||getRpcCharacterId(result);
+      editingStatus='draft';
+      if(!editingCharacterId){
+        const {data:match,error:lookupError}=await supabaseClient.from('characters')
+          .select('id').eq('owner_id',currentUserId).eq('status','draft')
+          .eq('name',values.p_name).order('created_at',{ascending:false}).limit(1);
+        if(!lookupError&&match?.length)editingCharacterId=match[0].id;
+      }
+      await ensureInitialCharacterProgress(editingCharacterId,values.p_divine_parent,values.p_secondary_origin);
+    }
+    existingImageUrl=imageUrl||'';
+    charImageFile.value='';
+    if(imageUrl){charImageMode.value='url';charImageUrl.value=imageUrl;updateImageMode();updateImagePreview();}
+    if(submit&&!adminEditingCharacter){
+      if(!editingCharacterId)throw Error('Rascunho salvo, mas não foi possível identificar sua ficha para enviá-la. Abra-a em Meus personagens e tente novamente.');
+      const {error}=await supabaseClient.rpc('submit_character_for_review',{p_character_id:editingCharacterId});
+      if(error)throw error;
+      editingStatus='pending';
+      localStorage.removeItem(draftLocalKey());
+      setText('wizardStatus','Ficha enviada para avaliação.');
+      closeOverlay('createOverlay');
+    }else{
+      persistLocalDraft();
+      setText('wizardStatus',adminEditingCharacter?'Ficha atualizada pelo administrador.':(editingStatus==='approved'?'Imagem e história atualizadas.':'Rascunho salvo na sua conta.'));
+    }
+    await loadGallery();
+    if(adminEditingCharacter){
+      closeOverlay('createOverlay');
+      await openCharacterSheet(editingCharacterId);
+    }
+    if(typeof loadAdminCharacters==='function'&&adminArea.style.display==='block')await loadAdminCharacters();
+  }catch(err){
+    persistLocalDraft();setText('wizardStatus','Não foi possível concluir: '+(err?.message||String(err)));
+  }finally{busyWizard=false;byId('wizardSave').disabled=false;byId('wizardNext').disabled=false;}
+}
+byId('wizardSave').addEventListener('click',()=>saveCharacterDraft());
+byId('wizardNext').addEventListener('click',()=>{
+  if(wizardStep<3){setText('wizardStatus','');setWizardStep(wizardStep+1);return;}
+  if(adminEditingCharacter||editingStatus==='approved')saveCharacterDraft();
+  else saveCharacterDraft({submit:true});
+});
+// Permite retomar um rascunho ou editar os campos permitidos de uma ficha aprovada.
+byId('sheetContent').addEventListener('click',event=>{
+  const edit=event.target.closest('[data-edit-character]');
+  if(!edit)return;
+  const c=galleryRows.find(x=>x.id===edit.dataset.editCharacter);
+  if(!c)return;
+  const isAdmin=currentUserRole==='admin';
+  const isOwner=c.owner_id===currentUserId&&['draft','rejected','approved'].includes(c.status);
+  if(!isAdmin&&!isOwner)return;
+  loadCharacterIntoWizard(c,{adminEdit:isAdmin});
+});
+// O painel é aberto somente após autenticação para evitar salvar dados de outro usuário.
+setWizardStep(0);
+
+loadSession();
+loadGallery();
+</script>
+</body>
+</html>
