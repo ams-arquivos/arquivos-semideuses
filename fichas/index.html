@@ -1854,7 +1854,7 @@ document.querySelectorAll('[data-player-target]').forEach(button=>button.addEven
  if(button.dataset.playerTarget==='character')renderPlayerCharacter();
  if(button.dataset.playerTarget==='attributes')renderPlayerAttributes();
 }));
-document.getElementById('playerCreateCharacter')?.addEventListener('click',()=>{if(galleryRows.some(c=>c.owner_id===currentUserId&&c.status!=='dead')){updateCharacterCreationAccess();return;}closeOverlay('myPageOverlay');openCreateCharacter();});
+document.getElementById('playerCreateCharacter')?.addEventListener('click',()=>{if(currentUserRole!=='admin'&&galleryRows.some(c=>c.owner_id===currentUserId&&c.status!=='dead')){updateCharacterCreationAccess();return;}closeOverlay('myPageOverlay');openCreateCharacter();});
 function loadPlayerPage(){
  const create=document.querySelector('[data-player-target="create"]');
  if(create)create.click();
