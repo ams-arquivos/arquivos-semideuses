@@ -531,7 +531,7 @@ a{color:inherit;text-decoration:none}button,input{font:inherit}.shell{width:min(
 #portalNav button{white-space:nowrap}
 #portalNav{flex-wrap:nowrap}
 @media(max-width:760px){#portalNav{flex-wrap:wrap}}
-</style>
+.sheet-secondary-origin{display:inline-block;margin-top:5px;font-size:.88em;opacity:.9}\n</style>
 </head>
 <body>
 <div class="shell">
@@ -599,7 +599,7 @@ a{color:inherit;text-decoration:none}button,input{font:inherit}.shell{width:min(
 <div class="overlay" id="catalogDetailOverlay" role="dialog" aria-modal="true" aria-labelledby="catalogDetailTitle"><div class="overlay-panel catalog-detail-panel"><div class="overlay-head"><h2 id="catalogDetailTitle">Detalhes</h2><button class="close" data-close-overlay="catalogDetailOverlay" aria-label="Fechar">×</button></div><div class="overlay-body" id="catalogDetailContent"></div></div></div>
 <div class="overlay" id="sheetOverlay" role="dialog" aria-modal="true" aria-labelledby="sheetTitle"><div class="overlay-panel"><div class="overlay-head"><h2 id="sheetTitle">Ficha do personagem</h2><button class="close" data-close-overlay="sheetOverlay" aria-label="Fechar">×</button></div><div class="overlay-body" id="sheetContent"></div></div></div>
 <div class="overlay" id="createOverlay" role="dialog" aria-modal="true" aria-labelledby="createTitle"><div class="overlay-panel"><div class="overlay-head"><h2 id="createTitle">Criar personagem</h2><button class="close" data-close-overlay="createOverlay" aria-label="Fechar">×</button></div><div class="overlay-body"><div class="wizard-progress" id="wizardProgress"><span class="done"></span><span></span><span></span><span></span></div><form id="characterWizard"><section class="wizard-step" data-step="0"><div class="kicker">Etapa 1 de 4</div><h3>Informações pessoais</h3><div class="form-grid"><div class="form-field"><label for="charName">Nome do personagem *</label><input id="charName" maxlength="100" required></div><div class="form-field"><label for="charAge">Idade *</label><input id="charAge" type="number" min="1" required></div><div class="form-field"><label for="charCity">Cidade de nascimento *</label><input id="charCity" required></div><div class="form-field"><label for="charCountry">País *</label><input id="charCountry" required></div><div class="form-field"><label for="charAlignment">Alinhamento *</label><select id="charAlignment" required><option value="">Selecione</option><option>Leal e Bom</option><option>Neutro e Bom</option><option>Caótico e Bom</option><option>Leal e Neutro</option><option>Neutro</option><option>Caótico e Neutro</option><option>Leal e Mau</option><option>Neutro e Mau</option><option>Caótico e Mau</option></select></div><div class="form-field"><label for="charImageMode">Imagem *</label><select id="charImageMode"><option value="upload">Enviar arquivo</option><option value="url">Usar URL externa</option></select></div><div class="form-field full" id="charUploadWrap"><input id="charImageFile" type="file" accept="image/jpeg,image/png,image/webp,image/gif"><small class="dash-muted">JPEG, PNG, WebP ou GIF · até 5 MB.</small></div><div class="form-field full hidden" id="charUrlWrap"><input id="charImageUrl" type="url" placeholder="https://..."></div><div class="form-field full"><img id="charImagePreview" class="hidden" style="max-width:150px;max-height:190px;object-fit:cover;border-radius:10px" alt="Prévia da imagem"></div></div></section>
-<section class="wizard-step hidden" data-step="1"><div class="kicker">Etapa 2 de 4</div><h3>Informações divinas</h3><div class="form-grid"><div class="form-field full"><label for="charParent">Progenitor divino *</label><select id="charParent" required><option value="">Selecione o progenitor divino</option></select></div><div class="form-field full"><label for="charFlaw">Falha fatal *</label><input id="charFlaw" maxlength="200" required></div><div class="form-field"><label for="charBeads">Colar de contas *</label><input id="charBeads" type="number" min="0" step="1" value="0" inputmode="numeric" required><small>Informe somente a quantidade de contas (ex.: 0, 1, 2, 3 ou 4).</small></div></div></section>
+<section class="wizard-step hidden" data-step="1"><div class="kicker">Etapa 2 de 4</div><h3>Informações divinas</h3><div class="form-grid"><div class="form-field full"><label for="charParent">Progenitor divino *</label><select id="charParent" required><option value="">Selecione o progenitor divino</option></select><small class="dash-muted">O progenitor divino define a linhagem original do personagem e não pode ser alterado após a criação.</small></div><div class="form-field full"><label for="charSecondaryOrigin">Origem adicional</label><select id="charSecondaryOrigin"><option value="">Nenhuma origem adicional</option><option value="Caçadora de Ártemis">Caçadora de Ártemis</option></select><small class="dash-muted">Opcional. No momento, disponível para registrar vínculo com as Caçadoras de Ártemis.</small></div><div class="form-field full"><label for="charFlaw">Falha fatal *</label><input id="charFlaw" maxlength="200" required></div><div class="form-field"><label for="charBeads">Colar de contas *</label><input id="charBeads" type="number" min="0" step="1" value="0" inputmode="numeric" required><small>Informe somente a quantidade de contas (ex.: 0, 1, 2, 3 ou 4).</small></div></div></section>
 <section class="wizard-step hidden" data-step="2"><div class="kicker">Etapa 3 de 4</div><h3>História</h3><div class="form-field"><label for="charHistory">História do personagem (opcional, até 2.000 caracteres)</label><textarea id="charHistory" maxlength="2000" placeholder="Conte a trajetória do semideus..."></textarea><small class="dash-muted" id="historyCounter">0 / 2000</small></div></section>
 <section class="wizard-step hidden" data-step="3"><div class="kicker">Etapa 4 de 4</div><h3>Revisão e envio</h3><p class="dash-muted">Revise as informações antes de enviar a ficha para avaliação. O envio é definitivo e ficará pendente de aprovação.</p><div id="characterReview" class="dash-item"></div></section>
 <div class="wizard-actions"><button type="button" class="btn btn-outline" id="wizardBack">Voltar</button><div class="dash-row"><button type="button" class="btn btn-outline" id="wizardSave">Salvar rascunho</button><button type="button" class="btn btn-dark" id="wizardNext">Continuar</button></div></div><div id="wizardStatus" class="dash-status" role="status"></div></form></div></div></div>
@@ -1217,7 +1217,7 @@ async function showCatalogDetail(kind,id,ownedLevel=null,characterIdOverride=nul
   }
   if(!x){root.innerHTML='<p class="dash-muted">As informações desta habilidade não foram encontradas no banco de dados. Verifique o cadastro e o vínculo com o personagem.</p>';return;}
   const {data:owners}=await supabaseClient.from('character_skills').select('level,characters(name,divine_parent,status)').eq('skill_id',id);
-  const ownerHtml=(owners||[]).filter(v=>['approved','dead'].includes(v.characters?.status)).map(v=>`<div class="catalog-owner"><strong>${escapeHtml(v.characters.name)}</strong><span>${escapeHtml(v.characters.divine_parent||'')} · nível ${v.level}</span></div>`).join('')||'<p class="catalog-empty">Nenhum personagem possui esta habilidade.</p>';
+  const ownerHtml=(owners||[]).filter(v=>['approved','dead'].includes(v.characters?.status)).map(v=>`<div class="catalog-owner"><strong>${escapeHtml(v.characters.name)}</strong><span>${escapeHtml([v.characters.divine_parent,v.characters.secondary_origin].filter(Boolean).join(' · '))} · nível ${v.level}</span></div>`).join('')||'<p class="catalog-empty">Nenhum personagem possui esta habilidade.</p>';
   const own=(galleryRows||[]).filter(c=>c.owner_id===currentUserId&&c.status==='approved');
   const ownCharacter=characterIdOverride?own.find(c=>c.id===characterIdOverride)||null:(own.length===1?own[0]:null);
   const {data:ownProgress}=ownCharacter?await supabaseClient.from('character_skills').select('level').eq('character_id',ownCharacter.id).eq('skill_id',id).maybeSingle():{data:null};
@@ -1744,7 +1744,7 @@ document.getElementById('galleryPrev').addEventListener('click',()=>{galleryPage
 document.getElementById('galleryNext').addEventListener('click',()=>{galleryPageIndex++;renderGallery()});
 function imageMarkup(url,name){return url?`<img class="character-portrait" src="${escapeHtml(url)}" alt="Retrato de ${escapeHtml(name)}" loading="lazy">`:`<div class="character-placeholder">✦</div>`}
 function characterStatusLabel(status){return ({approved:'Vivo',dead:'Morto',draft:'Rascunho',pending:'Pendente',rejected:'Rejeitada'})[status]||'Em avaliação';}
-function renderGallery(){const target=document.getElementById('characterGallery');const query=document.getElementById('gallerySearch').value.trim().toLocaleLowerCase('pt-BR');let rows=galleryRows.filter(c=>String(c.name||'').toLocaleLowerCase('pt-BR').includes(query));if(galleryMode==='mine')rows=rows.filter(c=>c.owner_id===currentUserId);else rows=rows.filter(c=>['approved','dead'].includes(c.status));rows.sort((a,b)=>(a.name||'').localeCompare(b.name||'','pt-BR',{sensitivity:'base'}));const pages=Math.max(1,Math.ceil(rows.length/PAGE_SIZE));galleryPageIndex=Math.min(galleryPageIndex,pages-1);const visible=rows.slice(galleryPageIndex*PAGE_SIZE,(galleryPageIndex+1)*PAGE_SIZE);document.getElementById('galleryTitle').textContent=galleryMode==='mine'?'Meus personagens':'Galeria de semideuses';document.getElementById('galleryDescription').textContent=galleryMode==='mine'?'Acompanhe suas fichas e seus respectivos status.':'Conheça os personagens aprovados e suas jornadas.';document.getElementById('galleryCount').textContent=rows.length+' personagem(ns)';document.getElementById('galleryPage').textContent=`Página ${galleryPageIndex+1} de ${pages}`;document.getElementById('galleryPrev').disabled=galleryPageIndex===0;document.getElementById('galleryNext').disabled=galleryPageIndex>=pages-1;target.innerHTML='';if(!visible.length){target.innerHTML=`<div class="gallery-empty">${galleryMode==='mine'?'Você ainda não possui personagens.':'Nenhum personagem encontrado.'}</div>`;return;}visible.forEach(c=>{const card=document.createElement('article');card.className='character-card';const status=characterStatusLabel(c.status);card.innerHTML=`<div class="character-card-frame">${imageMarkup(c.image_url,c.name)}<div class="character-meta"><h3>${escapeHtml(c.name||'Sem nome')}</h3><p class="character-divine">${escapeHtml(c.divine_parent||'Progenitor não informado')}</p></div></div>`;card.addEventListener('click',()=>openCharacterSheet(c.id));target.appendChild(card);});}
+function renderGallery(){const target=document.getElementById('characterGallery');const query=document.getElementById('gallerySearch').value.trim().toLocaleLowerCase('pt-BR');let rows=galleryRows.filter(c=>String(c.name||'').toLocaleLowerCase('pt-BR').includes(query));if(galleryMode==='mine')rows=rows.filter(c=>c.owner_id===currentUserId);else rows=rows.filter(c=>['approved','dead'].includes(c.status));rows.sort((a,b)=>(a.name||'').localeCompare(b.name||'','pt-BR',{sensitivity:'base'}));const pages=Math.max(1,Math.ceil(rows.length/PAGE_SIZE));galleryPageIndex=Math.min(galleryPageIndex,pages-1);const visible=rows.slice(galleryPageIndex*PAGE_SIZE,(galleryPageIndex+1)*PAGE_SIZE);document.getElementById('galleryTitle').textContent=galleryMode==='mine'?'Meus personagens':'Galeria de semideuses';document.getElementById('galleryDescription').textContent=galleryMode==='mine'?'Acompanhe suas fichas e seus respectivos status.':'Conheça os personagens aprovados e suas jornadas.';document.getElementById('galleryCount').textContent=rows.length+' personagem(ns)';document.getElementById('galleryPage').textContent=`Página ${galleryPageIndex+1} de ${pages}`;document.getElementById('galleryPrev').disabled=galleryPageIndex===0;document.getElementById('galleryNext').disabled=galleryPageIndex>=pages-1;target.innerHTML='';if(!visible.length){target.innerHTML=`<div class="gallery-empty">${galleryMode==='mine'?'Você ainda não possui personagens.':'Nenhum personagem encontrado.'}</div>`;return;}visible.forEach(c=>{const card=document.createElement('article');card.className='character-card';const status=characterStatusLabel(c.status);card.innerHTML=`<div class="character-card-frame">${imageMarkup(c.image_url,c.name)}<div class="character-meta"><h3>${escapeHtml(c.name||'Sem nome')}</h3><p class="character-divine">${escapeHtml([c.divine_parent,c.secondary_origin].filter(Boolean).join(' · ')||'Progenitor não informado')}</p></div></div>`;card.addEventListener('click',()=>openCharacterSheet(c.id));target.appendChild(card);});}
 function updateCharacterCreationAccess(){
  const hasActiveCharacter=galleryRows.some(c=>c.owner_id===currentUserId&&c.status!=='dead');
  const message='Você já possui um personagem cadastrado. Para criar outro, será necessário que o personagem atual esteja morto.';
@@ -1759,7 +1759,7 @@ function updateCharacterCreationAccess(){
  const createSection=document.querySelector('[data-player-section="create"]');
  if(createSection){createSection.classList.toggle('creation-locked',hasActiveCharacter);}
 }
-async function loadGallery(){const {data,error}=await supabaseClient.from('characters').select('id,owner_id,name,divine_parent,image_url,status,history,age,birth_city,birth_country,alignment,fatal_flaw,necklace_beads_count').order('name',{ascending:true});if(error){document.getElementById('characterGallery').innerHTML=`<div class="gallery-empty">Não foi possível carregar a galeria pública: ${escapeHtml(error.message)}</div>`;return;}galleryRows=(data||[]).filter(c=>currentUserId?true:['approved','dead'].includes(c.status));
+async function loadGallery(){const {data,error}=await supabaseClient.from('characters').select('id,owner_id,name,divine_parent,secondary_origin,image_url,status,history,age,birth_city,birth_country,alignment,fatal_flaw,necklace_beads_count').order('name',{ascending:true});if(error){document.getElementById('characterGallery').innerHTML=`<div class="gallery-empty">Não foi possível carregar a galeria pública: ${escapeHtml(error.message)}</div>`;return;}galleryRows=(data||[]).filter(c=>currentUserId?true:['approved','dead'].includes(c.status));
  updateCharacterCreationAccess();
  renderGallery();if(document.getElementById('skillsPanel')&&!document.getElementById('skillsPanel').classList.contains('hidden'))renderSkillCatalog();}
 async function openCharacterSheet(id){
@@ -1782,7 +1782,7 @@ async function openCharacterSheet(id){
  const kleosRank=kleosTotal<=120?'Novato':kleosTotal<=250?'Campista em Treinamento':kleosTotal<=450?'Campista Promissor':kleosTotal<=700?'Veterano do Acampamento':kleosTotal<=950?'Veterano Consagrado':kleosTotal<=1199?'Campista Lendário':'Herói Mitológico';
  const kleosNumber=n=>new Intl.NumberFormat('pt-BR').format(n);
  content.innerHTML=`<div class="sheet-layout">
-  <aside class="sheet-profile">${imageMarkup(c.image_url,c.name).replace('character-portrait','sheet-cover')}<h3>${escapeHtml(c.name||'Sem nome')}</h3><p class="sheet-parent">${escapeHtml(c.divine_parent||'Progenitor divino não informado')}</p></aside>
+  <aside class="sheet-profile">${imageMarkup(c.image_url,c.name).replace('character-portrait','sheet-cover')}<h3>${escapeHtml(c.name||'Sem nome')}</h3><p class="sheet-parent">${escapeHtml(c.divine_parent||'Progenitor divino não informado')}${c.secondary_origin?`<br><span class="sheet-secondary-origin">${escapeHtml(c.secondary_origin)}</span>`:''}</p></aside>
   <div class="sheet-main"><div class="sheet-tabs"><button class="active" data-tab="general">Geral</button><button data-tab="history">História</button><button data-tab="skills">Habilidades</button><button data-tab="inventory">Inventário</button><button data-tab="feats">Feitos</button></div>
    <section class="sheet-section active" data-section="general"><div class="sheet-info-card"><h3>Informações pessoais</h3><div class="sheet-facts">
     <div class="sheet-fact"><small>Idade</small><strong>${escapeHtml(c.age??'—')} anos</strong></div><div class="sheet-fact"><small>Origem</small><strong>${escapeHtml([c.birth_city,c.birth_country].filter(Boolean).join(', ')||'—')}</strong></div>
@@ -1946,7 +1946,7 @@ let editingStatus = 'draft';
 let existingImageUrl = '';
 let busyWizard = false;
 let adminEditingCharacter = false;
-const wizardIds = ['charName','charAge','charCity','charCountry','charAlignment','charParent','charFlaw','charBeads','charHistory'];
+const wizardIds = ['charName','charAge','charCity','charCountry','charAlignment','charParent','charSecondaryOrigin','charFlaw','charBeads','charHistory'];
 const allowedImageTypes = ['image/jpeg','image/png','image/webp','image/gif'];
 const byId = id => document.getElementById(id);
 function draftLocalKey(){return `semideus-character-draft:${currentUserId || 'anonymous'}`;}
@@ -1986,6 +1986,7 @@ function wizardValues(){
   return {
     p_name: charName.value.trim(),
     p_divine_parent: charParent.value.trim() || null,
+    p_secondary_origin: byId('charSecondaryOrigin').value.trim() || null,
     p_age: charAge.value.trim() ? Number(charAge.value) : null,
     p_birth_city: charCity.value.trim() || null,
     p_birth_country: charCountry.value.trim() || null,
@@ -2003,7 +2004,7 @@ function restoreWizardDraft(){
     if(!d) return;
     charName.value=d.name||'';charAge.value=d.age||'';charCity.value=d.city||'';
     charCountry.value=d.country||'';charAlignment.value=d.alignment||'';
-    charParent.value=d.parent||'';charFlaw.value=d.flaw||'';
+    charParent.value=d.parent||'';byId('charSecondaryOrigin').value=d.secondaryOrigin||'';charFlaw.value=d.flaw||'';
     charBeads.value=d.beads??'0';charHistory.value=d.history||'';
     charImageMode.value=d.imageMode||'upload';charImageUrl.value=d.imageUrl||'';
     editingCharacterId=d.id||null;editingStatus=d.status||'draft';
@@ -2014,7 +2015,7 @@ function restoreWizardDraft(){
 }
 function persistLocalDraft(){
   const d={name:charName.value,age:charAge.value,city:charCity.value,
-    country:charCountry.value,alignment:charAlignment.value,parent:charParent.value,
+    country:charCountry.value,alignment:charAlignment.value,parent:charParent.value,secondaryOrigin:byId('charSecondaryOrigin').value,
     flaw:charFlaw.value,beads:charBeads.value,history:charHistory.value,
     imageMode:charImageMode.value,imageUrl:charImageUrl.value,
     savedImageUrl:existingImageUrl,id:editingCharacterId,status:editingStatus,step:wizardStep};
@@ -2036,7 +2037,7 @@ function resetWizard(){
   byId('charImagePreview').removeAttribute('src');byId('charImagePreview').classList.add('hidden');
   byId('historyCounter').textContent='0 / 2000';
   byId('createTitle').textContent='Criar personagem';
-  byId('charName').disabled=false;byId('charAge').disabled=false;
+  byId('charName').disabled=false;byId('charAge').disabled=false;charParent.disabled=false;byId('charSecondaryOrigin').disabled=false;
   for(const id of wizardIds) byId(id).disabled=false;
   byId('charImageMode').disabled=false;byId('charImageFile').disabled=false;
   byId('charImageUrl').disabled=false;
@@ -2052,7 +2053,10 @@ function loadCharacterIntoWizard(c,{adminEdit=false}={}){
   charCity.value=c.birth_city||'';
   charCountry.value=c.birth_country||'';
   charAlignment.value=c.alignment||'';
+  populateDivineParentOptions(c.divine_parent||'');
   charParent.value=c.divine_parent||'';
+  charParent.disabled=true;
+  byId('charSecondaryOrigin').value=c.secondary_origin||'';
   charFlaw.value=c.fatal_flaw||'';
   charBeads.value=c.necklace_beads_count??0;
   charHistory.value=c.history||'';
@@ -2064,7 +2068,7 @@ function loadCharacterIntoWizard(c,{adminEdit=false}={}){
     ? 'Editar ficha — Administração'
     : (c.status==='approved'?'Editar imagem e história':'Editar ficha');
   if(c.status==='approved'&&!adminEditingCharacter){
-    for(const id of ['charName','charAge','charCity','charCountry','charAlignment','charParent','charFlaw','charBeads']) byId(id).disabled=true;
+    for(const id of ['charName','charAge','charCity','charCountry','charAlignment','charParent','charFlaw','charBeads','charSecondaryOrigin']) byId(id).disabled=true;
   }
   updateImageMode();
   updateImagePreview();
@@ -2181,6 +2185,7 @@ async function saveCharacterDraft({submit=false}={}){
         p_character_id:editingCharacterId,
         p_name:values.p_name,
         p_divine_parent:values.p_divine_parent,
+        p_secondary_origin:values.p_secondary_origin,
         p_age:values.p_age,
         p_birth_city:values.p_birth_city,
         p_birth_country:values.p_birth_country,
