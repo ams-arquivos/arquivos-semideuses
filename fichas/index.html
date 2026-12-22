@@ -546,6 +546,36 @@ a{color:inherit;text-decoration:none}button,input{font:inherit}.shell{width:min(
 #sheetOverlay .sheet-parent.origin-chip-list{display:flex;flex-wrap:wrap;gap:6px;margin:6px 3px 0;color:#dfbcae}
 #sheetOverlay .sheet-parent .origin-chip{background:#eee3ed;border-color:#c8aebb;color:#49354a;font-size:11px}
 
+
+
+/* v57: etiquetas de divindade sem contêineres externos */
+.character-card .character-meta{background:#f8f2e9!important}
+.character-card .character-divine{
+  display:flex!important;flex-wrap:wrap!important;align-items:center!important;
+  gap:5px!important;margin:7px 0 0!important;padding:0!important;
+  border:0!important;border-radius:0!important;background:transparent!important;
+  box-shadow:none!important;color:inherit!important;
+}
+.character-card .origin-chip{
+  display:inline-flex!important;width:max-content!important;max-width:100%!important;
+  margin:0!important;padding:4px 8px!important;border:1px solid #c8aebb!important;
+  border-radius:7px!important;background:#eee3ed!important;color:#49354a!important;
+  box-shadow:none!important;
+}
+#sheetOverlay .sheet-profile .sheet-parent.origin-chip-list{
+  display:flex!important;flex-wrap:wrap!important;align-items:center!important;
+  gap:6px!important;width:auto!important;max-width:100%!important;
+  margin:5px 3px 0!important;padding:0!important;border:0!important;
+  border-radius:0!important;background:transparent!important;box-shadow:none!important;
+  color:inherit!important;
+}
+#sheetOverlay .sheet-profile .sheet-parent .origin-chip{
+  display:inline-flex!important;width:max-content!important;max-width:100%!important;
+  margin:0!important;padding:5px 9px!important;border:1px solid #c8aebb!important;
+  border-radius:7px!important;background:#eee3ed!important;color:#49354a!important;
+  box-shadow:none!important;font:700 11px Cinzel,serif!important;
+}
+
 </style>
 </head>
 <body>
@@ -2267,7 +2297,7 @@ async function saveCharacterDraft({submit=false}={}){
           .eq('name',values.p_name).order('created_at',{ascending:false}).limit(1);
         if(!lookupError&&match?.length)editingCharacterId=match[0].id;
       }
-      await ensureInitialCharacterProgress(editingCharacterId,values.p_divine_parent,values.p_secondary_origin);
+      // A progressão inicial é criada pelo banco no INSERT da ficha. Não inserir atributos/habilidades pelo cliente enquanto a ficha ainda está em rascunho, pois as políticas de progressão reservam essas operações a personagens aprovados.
     }
     existingImageUrl=imageUrl||'';
     charImageFile.value='';
