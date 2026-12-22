@@ -2156,8 +2156,8 @@ function getRpcCharacterId(result){
   return null;
 }
 
-// Garante a progressão inicial de todo personagem: sete atributos e habilidades inatas do progenitor.
-async function ensureInitialCharacterProgress(characterId, divineParent){
+// Garante a progressão inicial: sete atributos, habilidades inatas do progenitor divino e, quando selecionada, da origem Caçadora de Ártemis.
+async function ensureInitialCharacterProgress(characterId, divineParent, secondaryOrigin=null){
   if(!characterId) throw Error('Não foi possível identificar o personagem para inicializar seus atributos e habilidades.');
   const attributeCodes=['FOR','VEL','AGI','RES','INT','PER','POD'];
   const [{data:currentAttributes,error:attrReadError},{data:currentSkills,error:skillReadError},{data:innateSkills,error:innateReadError}]=await Promise.all([
@@ -2178,9 +2178,16 @@ async function ensureInitialCharacterProgress(characterId, divineParent){
   }
 
   const parent=String(divineParent||'').trim();
+  const origin=String(secondaryOrigin||'').trim();
   if(!parent) throw Error('O progenitor divino não foi informado; não foi possível conceder as habilidades inatas.');
+  const normalizeDivinity=value=>String(value||'').trim().normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLocaleLowerCase('pt-BR');
+  const acceptedOrigins=new Set([normalizeDivinity(parent)]);
+  if(normalizeDivinity(origin)==='cacadora de artemis'){
+    acceptedOrigins.add(normalizeDivinity('Ártemis'));
+    acceptedOrigins.add(normalizeDivinity('Caçadora de Ártemis'));
+  }
   const eligible=(innateSkills||[]).filter(skill=>
-    Array.isArray(skill.allowed_divinities) && skill.allowed_divinities.some(value=>String(value).trim().toLocaleLowerCase('pt-BR')===parent.toLocaleLowerCase('pt-BR'))
+    Array.isArray(skill.allowed_divinities) && skill.allowed_divinities.some(value=>acceptedOrigins.has(normalizeDivinity(value)))
   );
   const existingSkillIds=new Set((currentSkills||[]).map(x=>x.skill_id));
   const missingSkills=eligible.filter(skill=>!existingSkillIds.has(skill.id));
@@ -2243,7 +2250,7 @@ async function saveCharacterDraft({submit=false}={}){
           .eq('name',values.p_name).order('created_at',{ascending:false}).limit(1);
         if(!lookupError&&match?.length)editingCharacterId=match[0].id;
       }
-      await ensureInitialCharacterProgress(editingCharacterId,values.p_divine_parent);
+      await ensureInitialCharacterProgress(editingCharacterId,values.p_divine_parent,values.p_secondary_origin);
     }
     existingImageUrl=imageUrl||'';
     charImageFile.value='';
