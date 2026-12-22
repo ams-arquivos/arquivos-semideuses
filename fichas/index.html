@@ -2090,10 +2090,20 @@ function loadCharacterIntoWizard(c,{adminEdit=false}={}){
 
 function openCreateCharacter(){
   if(!currentUserId){openModal();return;}
-  resetWizard();restoreWizardDraft();
-  // Abrir a criação sempre inicia um personagem novo; dados locais antigos não podem reabrir uma ficha existente.
-  editingCharacterId=null;editingStatus='draft';adminEditingCharacter=false;
+  // Administradores sempre iniciam uma ficha inteiramente vazia; não restaurar rascunhos
+  // locais nem identificadores de personagens anteriores.
+  resetWizard();
+  if(currentUserRole!=='admin') restoreWizardDraft();
+  editingCharacterId=null;
+  editingStatus='draft';
+  adminEditingCharacter=false;
+  existingImageUrl='';
+  byId('charImageFile').value='';
+  byId('charImageUrl').value='';
+  byId('charImagePreview').removeAttribute('src');
+  byId('charImagePreview').classList.add('hidden');
   byId('createTitle').textContent='Criar personagem';
+  setWizardStep(0);
   openOverlay('createOverlay');
 }
 
