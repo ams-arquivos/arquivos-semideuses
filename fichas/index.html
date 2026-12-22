@@ -1969,7 +1969,6 @@ const DIVINE_PARENT_OPTIONS = [
   'Ares',
   'Atena',
   'Apolo',
-  'Caçadora de Ártemis',
   'Hefesto',
   'Afrodite',
   'Hermes',
@@ -2044,6 +2043,9 @@ function updateImagePreview(){
 }
 function resetWizard(){
   byId('characterWizard').reset();
+  // Recria as opções do progenitor ao abrir uma ficha nova, inclusive para administradores.
+  // Caçadora de Ártemis é uma origem adicional, não um progenitor divino.
+  populateDivineParentOptions('');
   editingCharacterId=null;editingStatus='draft';existingImageUrl='';adminEditingCharacter=false;
   byId('charImagePreview').removeAttribute('src');byId('charImagePreview').classList.add('hidden');
   byId('historyCounter').textContent='0 / 2000';
