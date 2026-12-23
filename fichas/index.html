@@ -977,6 +977,201 @@ input,select,textarea{
   .character-card,.character-card .character-portrait,button,.btn{transition:none!important}
 }
 </style>
+<style>
+
+/* V63 — composição da galeria e navegação persistente */
+.topbar{
+  position:sticky!important;
+  top:8px!important;
+  z-index:80!important;
+  min-height:66px!important;
+  padding:11px 16px!important;
+  border:1px solid #d7bd9a!important;
+  border-radius:15px!important;
+  background:linear-gradient(105deg,#30223aee,#49334fee)!important;
+  box-shadow:0 9px 25px #1a10253d, inset 0 1px #ffffff18!important;
+}
+.topbar .brand{min-width:0!important}
+.topbar .sigil{
+  flex:0 0 40px!important;
+  width:40px!important;height:40px!important;
+  border:1px solid #c9a477!important;
+  background:radial-gradient(circle at 35% 30%,#62475e,#30223a)!important;
+  box-shadow:inset 0 0 0 3px #ffffff0b,0 3px 10px #140d1b35!important;
+}
+.topbar .brand strong{font-size:12px!important;letter-spacing:1.05px!important}
+.topbar .brand small{font-size:8px!important;letter-spacing:1.65px!important;color:#e1c5a5!important}
+.topbar .top-actions{gap:8px!important}
+.topbar .text-link{
+  padding:9px 11px!important;
+  border-radius:8px!important;
+  color:#ead9c5!important;
+  font-size:10px!important;
+}
+.topbar .text-link:hover{background:#ffffff12!important;color:#fff5e8!important}
+.topbar .btn{
+  min-height:37px!important;
+  padding:9px 13px!important;
+  border-radius:8px!important;
+  font-size:10px!important;
+  letter-spacing:.15px!important;
+}
+.account-identity{
+  max-width:150px!important;
+  padding:8px 10px!important;
+  border:1px solid #ffffff20!important;
+  border-radius:8px!important;
+  background:#ffffff0b!important;
+  color:#f2dfc7!important;
+  font-size:9px!important;
+}
+
+/* Menu vira uma barra de navegação clara, agrupada e alinhada */
+.portal-nav{
+  position:sticky!important;
+  top:82px!important;
+  z-index:70!important;
+  display:flex!important;
+  align-items:center!important;
+  gap:6px!important;
+  flex-wrap:nowrap!important;
+  margin:10px 0 18px!important;
+  padding:7px!important;
+  border:1px solid #d2b58c!important;
+  border-radius:12px!important;
+  background:linear-gradient(100deg,#f8eedfF5,#f0e1ccF5)!important;
+  box-shadow:0 7px 20px #20132924!important;
+  backdrop-filter:blur(14px)!important;
+  scrollbar-width:thin!important;
+}
+.portal-nav button{
+  min-width:0!important;
+  min-height:39px!important;
+  display:inline-flex!important;
+  flex-direction:row!important;
+  align-items:center!important;
+  justify-content:center!important;
+  gap:7px!important;
+  padding:9px 13px!important;
+  border:1px solid transparent!important;
+  border-radius:8px!important;
+  background:transparent!important;
+  color:#624c5c!important;
+  font:700 10px Inter,sans-serif!important;
+  letter-spacing:.1px!important;
+  white-space:nowrap!important;
+  box-shadow:none!important;
+}
+.portal-nav button::before{
+  color:#9a7354!important;
+  font-size:13px!important;
+}
+.portal-nav button.active{
+  transform:none!important;
+  border-color:#b58b59!important;
+  background:linear-gradient(135deg,#60445e,#49354f)!important;
+  color:#fff3df!important;
+  box-shadow:0 3px 8px #39283f20!important;
+}
+.portal-nav button.active::before{color:#e5c18b!important}
+.portal-nav button:hover:not(.active){
+  transform:translateY(-1px)!important;
+  border-color:#d4b78f!important;
+  background:#fffaf1!important;
+  color:#49364d!important;
+}
+.portal-nav .nav-spacer{display:block!important;flex:1 1 auto!important;min-width:8px!important}
+
+/* Galeria: seis cards por página, preenchendo duas linhas de três */
+.gallery-grid{
+  grid-template-columns:repeat(3,minmax(0,1fr))!important;
+  gap:17px!important;
+  align-items:stretch!important;
+}
+.character-card .character-meta h3{
+  min-height:2.5em!important;
+  display:flex!important;
+  align-items:center!important;
+  font-size:13px!important;
+  line-height:1.25!important;
+  letter-spacing:0!important;
+  text-wrap:balance!important;
+  overflow-wrap:normal!important;
+  word-break:normal!important;
+}
+.character-card .character-meta h3:after{
+  display:none!important;
+}
+.character-card .character-meta{
+  min-height:104px!important;
+  justify-content:flex-start!important;
+}
+.character-card .character-divine{margin-top:2px!important}
+.character-card .origin-chip{
+  font-size:9px!important;
+  letter-spacing:.35px!important;
+  white-space:nowrap!important;
+}
+.gallery-pagination{
+  display:flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+  gap:12px!important;
+  margin-top:22px!important;
+  padding-top:15px!important;
+  border-top:1px solid #e2cfb2!important;
+}
+.gallery-pagination span{
+  min-width:90px!important;
+  text-align:center!important;
+  color:#796878!important;
+  font-size:10px!important;
+  font-weight:600!important;
+}
+.gallery-pagination .btn{
+  min-height:36px!important;
+  padding:8px 14px!important;
+  border-radius:8px!important;
+}
+.gallery-pagination .btn:disabled{opacity:.42!important;cursor:not-allowed!important}
+
+/* Evita quebra feia de nomes longos em cartões estreitos */
+@media(min-width:761px){
+  .character-card .character-meta h3{font-size:clamp(11px,1.05vw,13px)!important}
+}
+@media(max-width:900px){
+  .topbar{top:5px!important}
+  .portal-nav{top:75px!important}
+}
+@media(max-width:760px){
+  .shell{padding-top:10px!important}
+  .topbar{
+    position:relative!important;
+    top:auto!important;
+    align-items:center!important;
+    gap:8px!important;
+    padding:10px 11px!important;
+  }
+  .topbar .brand{gap:8px!important}
+  .topbar .sigil{width:34px!important;height:34px!important;flex-basis:34px!important;font-size:18px!important}
+  .topbar .brand strong{font-size:10px!important}
+  .topbar .brand small{font-size:7px!important;letter-spacing:1px!important}
+  .topbar .top-actions{gap:5px!important}
+  .topbar .text-link{display:none!important}
+  .topbar .btn{padding:8px 10px!important;font-size:9px!important}
+  .portal-nav{top:5px!important;margin-top:8px!important;gap:4px!important}
+  .portal-nav button{min-height:36px!important;padding:8px 10px!important;font-size:9px!important}
+  .gallery-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:12px!important}
+  .character-card .character-meta{min-height:96px!important}
+}
+@media(max-width:430px){
+  .gallery-grid{gap:9px!important}
+  .character-card .character-meta h3{font-size:11px!important}
+  .character-card .origin-chip{font-size:8px!important;padding:4px 6px!important}
+  .gallery-pagination{gap:7px!important}
+  .gallery-pagination .btn{padding:8px 10px!important;font-size:10px!important}
+}
+</style>
 </head>
 <body>
 <div class="shell">
@@ -2112,7 +2307,7 @@ document.getElementById('adminRemoveItemButton')?.addEventListener('click',async
 
 // Galeria pública, ficha em painel e navegação por perfil.
 let galleryRows = [], galleryPageIndex = 0, galleryMode = 'gallery', wizardStep = 0;
-const PAGE_SIZE = 9;
+const PAGE_SIZE = 6;
 const ATTR_CODES = ['FOR','VEL','AGI','RES','INT','PER','POD'];
 function openOverlay(id){document.getElementById(id)?.classList.add('open');}
 function closeOverlay(id){document.getElementById(id)?.classList.remove('open');}
