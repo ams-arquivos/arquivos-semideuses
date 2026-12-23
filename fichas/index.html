@@ -1041,7 +1041,7 @@ async function loadAdminCharacters(approvedOnly = false) {
   const target = document.getElementById('charactersList');
   const { data, error } = await supabaseClient
     .from('characters')
-    .select('id, name, status, owner_id')
+    .select('id, name, status, owner_id, divine_parent, secondary_origin')
     .order('name', { ascending: true });
 
   if (error) {
@@ -1054,7 +1054,7 @@ async function loadAdminCharacters(approvedOnly = false) {
   adminCharacters.forEach(character => {
     const item = document.createElement('div');
     item.className = 'dash-item';
-    item.innerHTML = `<div><strong>${escapeHtml(character.name)}</strong> <span class="role-pill">${escapeHtml(character.status)}</span></div><div class="dash-row"></div>`;
+    item.innerHTML = `<div><strong>${escapeHtml(character.name)}</strong> · <span>${escapeHtml([character.divine_parent,character.secondary_origin].filter(Boolean).join(' · ')||'Progenitor não informado')}</span> <span class="role-pill">${escapeHtml(character.status)}</span></div><div class="dash-row"></div>`;
     const actions = item.querySelector('.dash-row');
     if (['pending','rejected'].includes(character.status)) {
       const approve = document.createElement('button');
@@ -1290,6 +1290,10 @@ async function showCatalogDetail(kind,id,ownedLevel=null,characterIdOverride=nul
   root.querySelector('#catalogPurchaseCharacter')?.addEventListener('change',e=>showCatalogDetail('skill',id,null,e.target.value||null));
   root.querySelectorAll('[data-buy-skill-level]').forEach(button=>button.addEventListener('click',async()=>{
    const characterId=button.dataset.buyCharacterId;
+   const level=Number(button.dataset.buySkillLevel);
+   const cost=Array.isArray(x.level_costs)?x.level_costs[level-1]:x.level_costs?.[String(level)];
+   const buyer=own.find(c=>c.id===characterId)?.name||'seu personagem';
+   if(!confirm(`Confirmar a compra do nível ${level} de "${x.name}" para ${buyer}?`+(cost===undefined?'':` Custo: ${cost} Kleos.`)))return;
    button.disabled=true;button.textContent='Processando...';
    await purchaseSkill(id,characterId);
   }));
