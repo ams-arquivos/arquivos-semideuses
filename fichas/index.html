@@ -582,6 +582,401 @@ a{color:inherit;text-decoration:none}button,input{font:inherit}.shell{width:min(
 }
 
 </style>
+<style>
+
+/* =========================================================
+   V62 — Refinamento visual: galeria, ficha e componentes
+   Mantém a paleta original de pergaminho, vinho e bronze.
+   ========================================================= */
+:root{
+  --v62-ink:#49364d;
+  --v62-plum:#39283f;
+  --v62-plum-deep:#281c30;
+  --v62-wine:#754b59;
+  --v62-bronze:#b58b59;
+  --v62-gold:#d7b77f;
+  --v62-paper:#fff8ec;
+  --v62-paper-deep:#f0e2cf;
+  --v62-line:#dfc9aa;
+}
+
+/* Galeria: cartões mais editoriais e com proporções consistentes */
+#characterGallery.gallery-grid,
+.gallery-grid{
+  grid-template-columns:repeat(auto-fill,minmax(190px,1fr))!important;
+  gap:19px!important;
+  align-items:stretch!important;
+}
+.character-card{
+  min-width:0!important;
+  border:1px solid #c9aa7d!important;
+  border-radius:15px!important;
+  background:var(--v62-paper)!important;
+  overflow:hidden!important;
+  box-shadow:0 5px 15px #39283f12,0 1px 2px #39283f0a!important;
+  transition:transform .22s ease,box-shadow .22s ease,border-color .22s ease!important;
+}
+.character-card:hover{
+  transform:translateY(-5px)!important;
+  border-color:#a77b53!important;
+  box-shadow:0 14px 28px #39283f20,0 3px 8px #39283f0c!important;
+}
+.character-card:focus-visible{
+  outline:3px solid #b58b59!important;
+  outline-offset:3px;
+}
+.character-card-frame{
+  display:flex!important;
+  flex-direction:column!important;
+  height:100%!important;
+  border:0!important;
+  border-radius:0!important;
+  background:linear-gradient(180deg,#fffaf1,#f2e5d3)!important;
+  box-shadow:none!important;
+  overflow:hidden!important;
+}
+.character-card-frame:after{display:none!important}
+.character-card .character-portrait,
+.character-card .character-placeholder{
+  width:100%!important;
+  aspect-ratio:4/4.35!important;
+  object-fit:cover!important;
+  object-position:center 28%!important;
+  border:0!important;
+  border-radius:0!important;
+  mask-image:none!important;
+  background:#d9c5a9!important;
+  transition:transform .35s ease,filter .35s ease!important;
+}
+.character-card:hover .character-portrait{transform:scale(1.025)!important;filter:saturate(1.04)}
+.character-card .character-meta{
+  display:flex!important;
+  flex:1 0 auto!important;
+  flex-direction:column!important;
+  align-items:flex-start!important;
+  gap:8px!important;
+  margin:0!important;
+  padding:13px 14px 15px!important;
+  border-top:1px solid #dfc8a7!important;
+  background:linear-gradient(145deg,#fffaf1,#f1e3d1)!important;
+  color:var(--v62-ink)!important;
+}
+.character-card .character-meta h3{
+  width:100%!important;
+  margin:0!important;
+  color:#49364d!important;
+  font:700 15px/1.3 Cinzel,Georgia,serif!important;
+  letter-spacing:.15px!important;
+  text-shadow:none!important;
+  overflow-wrap:anywhere!important;
+}
+.character-card .character-meta h3:after{
+  content:""!important;
+  display:block!important;
+  width:34px!important;
+  height:2px!important;
+  margin-top:8px!important;
+  background:linear-gradient(90deg,#b58b59,transparent)!important;
+}
+.character-card .character-divine{
+  display:flex!important;
+  flex-wrap:wrap!important;
+  gap:5px!important;
+  margin:0!important;
+  color:inherit!important;
+  font:inherit!important;
+}
+.character-card .origin-chip{
+  display:inline-flex!important;
+  align-items:center!important;
+  min-height:24px!important;
+  padding:4px 8px!important;
+  border:1px solid #d3b98f!important;
+  border-radius:6px!important;
+  background:#eadbc3!important;
+  color:#654c5c!important;
+  font:700 9px/1.2 Inter,sans-serif!important;
+  letter-spacing:.55px!important;
+  text-transform:uppercase!important;
+}
+.card-open-hint{
+  margin-top:auto!important;
+  padding:0 14px 12px!important;
+  color:#947457!important;
+  font-size:9px!important;
+  letter-spacing:.8px!important;
+}
+
+/* Ficha detalhada: mais espaço, hierarquia e contraste confortável */
+#sheetOverlay .overlay-panel{
+  width:min(1160px,96vw)!important;
+  max-height:94vh!important;
+  padding:12px!important;
+  border-radius:18px!important;
+  background:linear-gradient(145deg,#fff9ef,#f1e3d0)!important;
+  border:1px solid #b58b59!important;
+  box-shadow:0 0 0 4px #3b2946,0 0 0 6px #c59b68,0 28px 90px #1a102caa!important;
+}
+#sheetOverlay .overlay-head{
+  z-index:5!important;
+  margin:0!important;
+  padding:14px 17px!important;
+  border-radius:11px 11px 0 0!important;
+  background:linear-gradient(100deg,#33243e,#4b354d)!important;
+  border-bottom:1px solid #b58b59!important;
+}
+#sheetOverlay .overlay-head h2{
+  color:#f4dfba!important;
+  font-size:17px!important;
+  letter-spacing:.7px!important;
+}
+#sheetOverlay .overlay-head .close{
+  width:34px!important;
+  height:34px!important;
+  border:1px solid #c6a477!important;
+  border-radius:9px!important;
+  color:#f4dfba!important;
+}
+#sheetOverlay .overlay-body{
+  padding:18px!important;
+  background:linear-gradient(145deg,#fff8ec,#f1e3d0)!important;
+  color:var(--v62-ink)!important;
+}
+#sheetOverlay .sheet-layout{
+  grid-template-columns:minmax(225px,27%) minmax(0,1fr)!important;
+  gap:22px!important;
+}
+#sheetOverlay .sheet-profile{
+  top:12px!important;
+  padding:11px!important;
+  border:1px solid #b58b59!important;
+  border-radius:13px!important;
+  background:linear-gradient(155deg,#3b2a43,#291d34)!important;
+  box-shadow:0 12px 28px #2b1b321f,inset 0 1px #ffffff12!important;
+}
+#sheetOverlay .sheet-cover{
+  width:100%!important;
+  aspect-ratio:4/5!important;
+  object-fit:cover!important;
+  object-position:center 25%!important;
+  border:1px solid #c09a6b!important;
+  border-radius:8px!important;
+  box-shadow:0 5px 16px #120b1b55!important;
+}
+#sheetOverlay .sheet-profile h3{
+  margin:14px 4px 7px!important;
+  color:#f2d9b2!important;
+  font:700 clamp(18px,2vw,23px)/1.25 Cinzel,Georgia,serif!important;
+  overflow-wrap:anywhere!important;
+}
+#sheetOverlay .sheet-profile .sheet-parent.origin-chip-list{
+  display:flex!important;
+  flex-wrap:wrap!important;
+  gap:6px!important;
+  margin:7px 2px 2px!important;
+}
+#sheetOverlay .sheet-profile .origin-chip{
+  display:inline-flex!important;
+  align-items:center!important;
+  padding:6px 9px!important;
+  border:1px solid #c6a477!important;
+  border-radius:6px!important;
+  background:#ead8b9!important;
+  color:#503b50!important;
+  font:700 10px/1.2 Inter,sans-serif!important;
+  letter-spacing:.55px!important;
+  text-transform:uppercase!important;
+}
+#sheetOverlay .sheet-status{
+  display:inline-flex!important;
+  width:max-content!important;
+  margin:12px 2px 2px!important;
+  padding:6px 9px!important;
+  border:1px solid #c7a477!important;
+  border-radius:20px!important;
+  background:#e7d9bd!important;
+  color:#554052!important;
+  font-size:9px!important;
+  letter-spacing:.65px!important;
+}
+#sheetOverlay .sheet-main{min-width:0!important}
+#sheetOverlay .sheet-tabs{
+  position:sticky!important;
+  top:0!important;
+  z-index:4!important;
+  display:flex!important;
+  gap:7px!important;
+  padding:0 0 11px!important;
+  margin:0 0 17px!important;
+  border-bottom:1px solid #d5bd9b!important;
+  background:linear-gradient(180deg,#f5e8d6 75%,#f5e8d600)!important;
+}
+#sheetOverlay .sheet-tabs button{
+  min-height:36px!important;
+  padding:8px 13px!important;
+  border:1px solid #c9ad87!important;
+  border-radius:8px!important;
+  background:#fff8ec!important;
+  color:#604a5e!important;
+  font-size:10px!important;
+  font-weight:700!important;
+  transition:background .18s,border-color .18s,transform .18s!important;
+}
+#sheetOverlay .sheet-tabs button:hover{transform:translateY(-1px)!important;border-color:#a77b53!important}
+#sheetOverlay .sheet-tabs button.active{
+  background:linear-gradient(135deg,#6a4a63,#49354f)!important;
+  border-color:#b58b59!important;
+  color:#fff2dc!important;
+  box-shadow:0 3px 8px #38243d25!important;
+}
+#sheetOverlay .sheet-info-card,
+#sheetOverlay .sheet-kleos-card{
+  padding:19px!important;
+  border:1px solid #ddc7a6!important;
+  border-radius:13px!important;
+  background:linear-gradient(145deg,#fffdf8,#f8efdf)!important;
+  box-shadow:0 5px 15px #4a34400a!important;
+}
+#sheetOverlay .sheet-info-card h3,
+#sheetOverlay .sheet-block-title,
+#sheetOverlay .sheet-kleos-card h3{
+  margin:0 0 14px!important;
+  color:#684b61!important;
+  font:700 15px Cinzel,Georgia,serif!important;
+  letter-spacing:.25px!important;
+}
+#sheetOverlay .sheet-facts{gap:10px!important}
+#sheetOverlay .sheet-fact{
+  min-height:68px!important;
+  padding:12px 13px!important;
+  border:1px solid #e5d4b9!important;
+  border-radius:9px!important;
+  background:#fbf4e9!important;
+}
+#sheetOverlay .sheet-fact small{
+  color:#947657!important;
+  font-size:9px!important;
+  letter-spacing:1px!important;
+}
+#sheetOverlay .sheet-fact strong{
+  color:#49364d!important;
+  font-size:12px!important;
+  line-height:1.5!important;
+}
+#sheetOverlay .sheet-kleos-grid{gap:10px!important}
+#sheetOverlay .sheet-kleos-stat{
+  padding:13px!important;
+  border:1px solid #e1cba8!important;
+  border-radius:9px!important;
+  background:linear-gradient(145deg,#fffaf0,#f3e6d2)!important;
+}
+#sheetOverlay .sheet-kleos-stat small{color:#967957!important}
+#sheetOverlay .sheet-kleos-stat strong{color:#503b50!important;font-family:Cinzel,Georgia,serif!important}
+#sheetOverlay .attribute-grid{gap:10px!important}
+#sheetOverlay .attribute-row{
+  min-height:56px!important;
+  padding:12px 13px!important;
+  border:1px solid #e1cfb5!important;
+  border-radius:10px!important;
+  background:#fffaf1!important;
+  box-shadow:0 3px 9px #38294308!important;
+}
+#sheetOverlay .attribute-code{font:700 13px Cinzel,Georgia,serif!important;color:#694d65!important}
+#sheetOverlay .attribute-bars{gap:5px!important}
+#sheetOverlay .attribute-bars i{height:8px!important;border-radius:5px!important;background:#e8dccb!important}
+#sheetOverlay .attribute-bars i.filled{background:linear-gradient(90deg,#b98053,#e0b979)!important}
+#sheetOverlay .sheet-prose{
+  padding:18px!important;
+  border:1px solid #e1cfb5!important;
+  border-radius:11px!important;
+  background:#fffaf1!important;
+  color:#594a55!important;
+  font-size:12px!important;
+  line-height:1.85!important;
+}
+#sheetOverlay .sheet-list{gap:9px!important}
+#sheetOverlay .sheet-list .dash-item{
+  padding:14px 15px!important;
+  border:1px solid #e1cfb5!important;
+  border-radius:10px!important;
+  background:#fffaf1!important;
+  color:#554451!important;
+}
+#sheetOverlay .sheet-list .dash-item strong{color:#694d65!important}
+
+/* Componentes gerais: formulários, cartões e botões mais consistentes */
+.dash-card{
+  border-color:#dfc9aa!important;
+  border-radius:14px!important;
+  box-shadow:0 5px 17px #39283f0b!important;
+}
+button,.btn{
+  transition:transform .16s ease,box-shadow .16s ease,background .16s ease!important;
+}
+button:not(:disabled):hover,.btn:not(:disabled):hover{
+  box-shadow:0 4px 11px #39283f18;
+}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{
+  outline:2px solid #a77b53!important;
+  outline-offset:2px!important;
+}
+input,select,textarea{
+  border-radius:8px!important;
+}
+.panel-line{opacity:.9!important}
+
+/* Responsividade: evita comprimimento de etiquetas e abas */
+@media(max-width:760px){
+  #characterGallery.gallery-grid,.gallery-grid{
+    grid-template-columns:repeat(2,minmax(0,1fr))!important;
+    gap:12px!important;
+  }
+  #sheetOverlay .overlay-panel{
+    width:calc(100vw - 12px)!important;
+    max-height:96vh!important;
+    padding:7px!important;
+    border-radius:14px!important;
+  }
+  #sheetOverlay .overlay-body{padding:11px!important}
+  #sheetOverlay .sheet-layout{grid-template-columns:1fr!important;gap:15px!important}
+  #sheetOverlay .sheet-profile{
+    position:relative!important;
+    top:auto!important;
+    display:grid!important;
+    grid-template-columns:105px minmax(0,1fr)!important;
+    align-items:center!important;
+    column-gap:13px!important;
+    padding:10px!important;
+  }
+  #sheetOverlay .sheet-cover{
+    grid-column:1!important;
+    grid-row:1 / span 4!important;
+    aspect-ratio:3/4!important;
+  }
+  #sheetOverlay .sheet-profile h3{margin:4px 2px!important;font-size:17px!important}
+  #sheetOverlay .sheet-profile .sheet-parent.origin-chip-list{align-self:start!important}
+  #sheetOverlay .sheet-tabs{
+    position:relative!important;
+    overflow-x:auto!important;
+    flex-wrap:nowrap!important;
+    padding-bottom:9px!important;
+  }
+  #sheetOverlay .sheet-tabs button{flex:0 0 auto!important;white-space:nowrap!important}
+  #sheetOverlay .sheet-facts{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+  #sheetOverlay .sheet-kleos-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+}
+@media(max-width:430px){
+  #characterGallery.gallery-grid,.gallery-grid{gap:9px!important}
+  .character-card .character-meta{padding:10px 10px 12px!important}
+  .character-card .character-meta h3{font-size:12px!important}
+  .character-card .origin-chip{font-size:8px!important;padding:4px 6px!important}
+  #sheetOverlay .sheet-facts{grid-template-columns:1fr 1fr!important}
+  #sheetOverlay .sheet-kleos-grid{grid-template-columns:1fr!important}
+}
+@media(prefers-reduced-motion:reduce){
+  .character-card,.character-card .character-portrait,button,.btn{transition:none!important}
+}
+</style>
 </head>
 <body>
 <div class="shell">
