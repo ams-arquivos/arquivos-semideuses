@@ -1172,6 +1172,87 @@ input,select,textarea{
   .gallery-pagination .btn{padding:8px 10px!important;font-size:10px!important}
 }
 </style>
+<style>
+
+/* V64 — grade fluida, navegação equilibrada e overlays sem sobreposição incorreta */
+.gallery-grid{
+  display:grid!important;
+  grid-template-columns:repeat(auto-fit,minmax(min(100%,225px),1fr))!important;
+  gap:18px!important;
+  justify-content:stretch!important;
+  align-items:stretch!important;
+}
+.gallery-grid .character-card{
+  width:100%!important;
+  max-width:none!important;
+  min-width:0!important;
+}
+.gallery-grid .character-card .character-meta h3{
+  min-height:2.5em!important;
+  overflow-wrap:break-word!important;
+  hyphens:auto!important;
+}
+@media(min-width:1100px){
+  .gallery-grid{grid-template-columns:repeat(3,minmax(0,1fr))!important}
+}
+@media(min-width:700px) and (max-width:1099px){
+  .gallery-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+}
+@media(max-width:699px){
+  .gallery-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:12px!important}
+}
+@media(max-width:430px){
+  .gallery-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:9px!important}
+}
+
+/* Botões principais ocupam parcelas iguais da barra disponível */
+.portal-nav{
+  display:flex!important;
+  align-items:stretch!important;
+  justify-content:space-between!important;
+  gap:8px!important;
+  overflow:visible!important;
+  flex-wrap:nowrap!important;
+}
+.portal-nav button{
+  flex:1 1 0!important;
+  min-width:0!important;
+  width:0!important;
+  min-height:46px!important;
+  padding:8px 9px!important;
+  align-items:center!important;
+  justify-content:center!important;
+  text-align:center!important;
+  white-space:normal!important;
+  line-height:1.25!important;
+}
+.portal-nav .nav-spacer{
+  display:none!important;
+  flex:0 0 0!important;
+}
+@media(max-width:760px){
+  .portal-nav{overflow-x:auto!important;justify-content:flex-start!important}
+  .portal-nav button{flex:0 0 auto!important;width:auto!important;min-width:100px!important;white-space:nowrap!important}
+}
+
+/* Todas as janelas ficam acima do menu fixo; a última aberta fica no topo */
+.overlay{
+  z-index:200!important;
+  isolation:isolate!important;
+}
+.overlay.open{
+  z-index:210!important;
+}
+#sheetOverlay{z-index:220!important}
+#catalogDetailOverlay{z-index:230!important}
+#createOverlay{z-index:250!important}
+#myPageOverlay{z-index:240!important}
+#adminOverlay{z-index:240!important}
+#resultOverlay{z-index:260!important}
+#counselorOverlay{z-index:240!important}
+.portal-nav{z-index:70!important}
+.topbar{z-index:80!important}
+</style>
 </head>
 <body>
 <div class="shell">
@@ -1791,6 +1872,13 @@ async function loadSession() {
     adminArea.style.display = 'block';
     document.getElementById('adminNav').onclick = async () => { adminArea.style.display = 'block'; setAdminSection('kleos'); openOverlay('adminOverlay'); await Promise.all([loadAdminUsers(), loadAdminCharacters(), loadSkillCatalog(), loadInventoryCatalog(), loadCharacterDeletionRequests()]); populateCharacterSelect('adminItemCharacter',true);populateCharacterSelect('adminGrantSkillCharacter',true); await loadFeatCharacterOptions();
  document.getElementById('adminGrantSkillChoice').innerHTML='<option value="">Selecione uma habilidade...</option>'+skillCatalogRows.map(x=>`<option value="${x.id}">${escapeHtml(x.name)}</option>`).join(''); }; 
+    document.getElementById('kleosNav').classList.remove('hidden');
+    document.getElementById('kleosNav').onclick = async () => {
+      adminArea.style.display = 'block';
+      setAdminSection('kleos');
+      openOverlay('adminOverlay');
+      await loadAdminCharacters();
+    };
     document.getElementById('adminSummary').textContent = 'Acesso administrativo confirmado para ' + (profile.display_name || displayName) + '.';
   } else if (profile.role === 'counselor') {
     document.getElementById('kleosNav').onclick = async () => {
@@ -2309,7 +2397,16 @@ document.getElementById('adminRemoveItemButton')?.addEventListener('click',async
 let galleryRows = [], galleryPageIndex = 0, galleryMode = 'gallery', wizardStep = 0;
 const PAGE_SIZE = 6;
 const ATTR_CODES = ['FOR','VEL','AGI','RES','INT','PER','POD'];
-function openOverlay(id){document.getElementById(id)?.classList.add('open');}
+function openOverlay(id){
+ const target=document.getElementById(id);
+ if(!target)return;
+ const workspaceIds=['adminOverlay','myPageOverlay','counselorOverlay'];
+ if(workspaceIds.includes(id)){
+  workspaceIds.filter(other=>other!==id).forEach(other=>document.getElementById(other)?.classList.remove('open'));
+ }
+ target.classList.add('open');
+ target.style.zIndex=String(300+Array.from(document.querySelectorAll('.overlay.open')).indexOf(target));
+}
 function closeOverlay(id){document.getElementById(id)?.classList.remove('open');}
 document.querySelectorAll('[data-close-overlay]').forEach(b=>b.addEventListener('click',()=>closeOverlay(b.dataset.closeOverlay)));
 document.querySelectorAll('.overlay').forEach(o=>o.addEventListener('click',e=>{if(e.target===o){o.classList.remove('open');if(o.id==='counselorOverlay')document.getElementById('adminArea').appendChild(document.getElementById('kleosCard'));}}));
@@ -2501,7 +2598,7 @@ document.getElementById('adminFeatForm')?.addEventListener('submit',async event=
 });
 
 // Área individual do jogador
-document.getElementById('myPageNav')?.addEventListener('click',()=>{openOverlay('myPageOverlay');updateCharacterCreationAccess();loadPlayerPage();});
+document.getElementById('myPageNav')?.addEventListener('click',()=>{closeOverlay('adminOverlay');closeOverlay('counselorOverlay');openOverlay('myPageOverlay');updateCharacterCreationAccess();loadPlayerPage();});
 document.querySelectorAll('[data-player-target]').forEach(button=>button.addEventListener('click',()=>{
  if(button.disabled)return;
  document.querySelectorAll('[data-player-target]').forEach(x=>x.classList.toggle('active',x===button));
