@@ -1317,6 +1317,126 @@ input,select,textarea{
   flex:initial!important;
 }
 </style>
+<style>
+
+/* V66 — navegação acompanha a rolagem; catálogos em duas fileiras roláveis */
+.topbar,.portal-nav{
+  position:relative!important;
+  top:auto!important;
+  z-index:5!important;
+}
+.portal-nav{
+  margin-top:10px!important;
+}
+
+/* Galeria compacta em duas fileiras; rolagem horizontal para todos os personagens */
+#characterGallery.gallery-grid{
+  display:grid!important;
+  grid-auto-flow:column!important;
+  grid-template-rows:repeat(2,minmax(0,1fr))!important;
+  grid-template-columns:none!important;
+  grid-auto-columns:clamp(158px,17vw,205px)!important;
+  gap:13px!important;
+  width:100%!important;
+  max-height:none!important;
+  overflow-x:auto!important;
+  overflow-y:hidden!important;
+  overscroll-behavior-x:contain!important;
+  padding:3px 3px 13px!important;
+  scroll-snap-type:x proximity!important;
+  scrollbar-width:thin!important;
+  scrollbar-color:#b58b59 #eadcc8!important;
+}
+#characterGallery .character-card{
+  width:100%!important;
+  min-width:0!important;
+  max-width:none!important;
+  scroll-snap-align:start!important;
+}
+#characterGallery .character-card .character-portrait,
+#characterGallery .character-card .character-placeholder{
+  aspect-ratio:4/4.1!important;
+  max-height:190px!important;
+}
+#characterGallery .character-meta{
+  min-height:76px!important;
+  padding:9px 10px 11px!important;
+  gap:5px!important;
+}
+#characterGallery .character-meta h3{
+  min-height:2.3em!important;
+  font-size:11px!important;
+  line-height:1.25!important;
+}
+#characterGallery .origin-chip{
+  min-height:21px!important;
+  padding:3px 6px!important;
+  font-size:8px!important;
+}
+
+/* Habilidades: duas fileiras horizontais */
+#skillsCatalog .skills-card-grid{
+  display:grid!important;
+  grid-auto-flow:column!important;
+  grid-template-rows:repeat(2,minmax(0,1fr))!important;
+  grid-template-columns:none!important;
+  grid-auto-columns:clamp(220px,24vw,285px)!important;
+  gap:12px!important;
+  overflow-x:auto!important;
+  overflow-y:hidden!important;
+  padding:3px 3px 13px!important;
+  overscroll-behavior-x:contain!important;
+  scroll-snap-type:x proximity!important;
+  scrollbar-width:thin!important;
+  scrollbar-color:#b58b59 #eadcc8!important;
+}
+#skillsCatalog .skill-compact-card{
+  width:100%!important;
+  min-width:0!important;
+  min-height:180px!important;
+  scroll-snap-align:start!important;
+}
+
+/* Itens: duas fileiras horizontais, sem paginação */
+#itemsCatalog{
+  display:grid!important;
+  grid-auto-flow:column!important;
+  grid-template-rows:repeat(2,minmax(0,1fr))!important;
+  grid-template-columns:none!important;
+  grid-auto-columns:clamp(150px,17vw,205px)!important;
+  gap:13px!important;
+  overflow-x:auto!important;
+  overflow-y:hidden!important;
+  padding:3px 3px 13px!important;
+  overscroll-behavior-x:contain!important;
+  scroll-snap-type:x proximity!important;
+  scrollbar-width:thin!important;
+  scrollbar-color:#b58b59 #eadcc8!important;
+}
+#itemsCatalog .catalog-tile{
+  width:100%!important;
+  min-width:0!important;
+  scroll-snap-align:start!important;
+}
+#itemsCatalog .catalog-tile img{aspect-ratio:1/1!important;object-fit:cover!important}
+
+/* Barras de rolagem visíveis e coerentes com a paleta */
+#characterGallery::-webkit-scrollbar,
+#skillsCatalog .skills-card-grid::-webkit-scrollbar,
+#itemsCatalog::-webkit-scrollbar{height:9px}
+#characterGallery::-webkit-scrollbar-track,
+#skillsCatalog .skills-card-grid::-webkit-scrollbar-track,
+#itemsCatalog::-webkit-scrollbar-track{background:#eadcc8;border-radius:10px}
+#characterGallery::-webkit-scrollbar-thumb,
+#skillsCatalog .skills-card-grid::-webkit-scrollbar-thumb,
+#itemsCatalog::-webkit-scrollbar-thumb{background:#b58b59;border:2px solid #eadcc8;border-radius:10px}
+
+@media(max-width:700px){
+ #characterGallery.gallery-grid{grid-auto-columns:clamp(145px,38vw,180px)!important}
+ #skillsCatalog .skills-card-grid{grid-auto-columns:clamp(205px,68vw,255px)!important}
+ #itemsCatalog{grid-auto-columns:clamp(140px,38vw,175px)!important}
+}
+</style>
 </head>
 <body>
 <div class="shell">
@@ -2050,7 +2170,13 @@ async function showCatalogDetail(kind,id,ownedLevel=null,characterIdOverride=nul
 let publicItemRows=[];
 async function loadPublicItemCatalog(){const t=document.getElementById('itemsCatalog');if(!t)return;const {data,error}=await supabaseClient.from('item_catalog').select('id,name,description,category,image_url,origin,effects,required_strength,is_active').eq('is_active',true).order('name');if(error){t.innerHTML=`<p class="dash-muted">${escapeHtml(error.message)}</p>`;return;}publicItemRows=data||[];renderPublicItemCatalog();}
 let publicItemPage=1;
-function renderPublicItemCatalog(){const q=(document.getElementById('itemsSearch')?.value||'').trim().toLocaleLowerCase('pt-BR'),rows=publicItemRows.filter(x=>`${x.name} ${x.description||''}`.toLocaleLowerCase('pt-BR').includes(q)).sort((a,b)=>(a.name||'').localeCompare(b.name||'','pt-BR',{sensitivity:'base'})),t=document.getElementById('itemsCatalog'),pageSize=12,totalPages=Math.max(1,Math.ceil(rows.length/pageSize));publicItemPage=Math.min(publicItemPage,totalPages);const pageRows=rows.slice((publicItemPage-1)*pageSize,publicItemPage*pageSize);t.innerHTML=pageRows.length?pageRows.map(x=>`<button class="catalog-tile" type="button" data-item-detail="${x.id}">${x.image_url?`<img src="${escapeHtml(x.image_url)}" alt="">`:'<span class="catalog-tile-placeholder">✦</span>'}<strong>${escapeHtml(x.name)}</strong><small>${escapeHtml(x.category==='artifact'?'Artefato':'Equipamento especial')}</small></button>`).join(''):'<p class="dash-muted">Nenhum item encontrado.</p>';if(rows.length>pageSize)t.insertAdjacentHTML('beforeend',`<nav class="catalog-pagination" aria-label="Paginação do catálogo de itens"><button type="button" data-item-page="prev" ${publicItemPage===1?'disabled':''}>Anterior</button><span>Página ${publicItemPage} de ${totalPages}</span><button type="button" data-item-page="next" ${publicItemPage===totalPages?'disabled':''}>Próxima</button></nav>`);t.querySelectorAll('[data-item-detail]').forEach(b=>b.addEventListener('click',()=>showCatalogDetail('item',b.dataset.itemDetail)));t.querySelector('[data-item-page="prev"]')?.addEventListener('click',()=>{publicItemPage--;renderPublicItemCatalog();});t.querySelector('[data-item-page="next"]')?.addEventListener('click',()=>{publicItemPage++;renderPublicItemCatalog();});}
+function renderPublicItemCatalog(){
+ const q=(document.getElementById('itemsSearch')?.value||'').trim().toLocaleLowerCase('pt-BR');
+ const rows=publicItemRows.filter(x=>`${x.name} ${x.description||''}`.toLocaleLowerCase('pt-BR').includes(q)).sort((a,b)=>(a.name||'').localeCompare(b.name||'','pt-BR',{sensitivity:'base'}));
+ const t=document.getElementById('itemsCatalog');
+ t.innerHTML=rows.length?rows.map(x=>`<button class="catalog-tile" type="button" data-item-detail="${x.id}">${x.image_url?`<img src="${escapeHtml(x.image_url)}" alt="">`:'<span class="catalog-tile-placeholder">✦</span>'}<strong>${escapeHtml(x.name)}</strong><small>${escapeHtml(x.category==='artifact'?'Artefato':'Equipamento especial')}</small></button>`).join(''):'<p class="dash-muted">Nenhum item encontrado.</p>';
+ t.querySelectorAll('[data-item-detail]').forEach(b=>b.addEventListener('click',()=>showCatalogDetail('item',b.dataset.itemDetail)));
+}
 document.getElementById('itemsSearch')?.addEventListener('input',()=>{publicItemPage=1;renderPublicItemCatalog();});
 
 // Catálogo e progressão de habilidades.
@@ -2088,19 +2214,15 @@ function renderSkillCatalog() {
   const q=(document.getElementById('skillsSearch')?.value||'').trim().toLocaleLowerCase('pt-BR');
   const divinityFilter=document.getElementById('skillsDivinityFilter')?.value||'all';
   const rows=skillCatalogRows.filter(x=>x.is_active&&(skillCatalogFilter==='all'||x.category===skillCatalogFilter)&&(divinityFilter==='all'||(divinityFilter==='__free__'?!((x.allowed_divinities||[]).length):(x.allowed_divinities||[]).includes(divinityFilter)))&&(`${x.name||''} ${x.description||''}`).toLocaleLowerCase('pt-BR').includes(q)).sort((a,b)=>(a.name||'').localeCompare(b.name||'','pt-BR',{sensitivity:'base'}));
-  const pageSize=12,totalPages=Math.max(1,Math.ceil(rows.length/pageSize));publicSkillPage=Math.min(publicSkillPage,totalPages);
   if(!rows.length){target.innerHTML='<p class="dash-muted">Nenhuma habilidade encontrada.</p>';return;}
-  const pageRows=rows.slice((publicSkillPage-1)*pageSize,publicSkillPage*pageSize);
-  target.innerHTML=`<div class="skills-card-grid">${pageRows.map(x=>`
+  target.innerHTML=`<div class="skills-card-grid">${rows.map(x=>`
     <button class="skill-compact-card" type="button" data-skill-detail-open="${escapeHtml(x.id)}">
       <span class="skill-compact-tags"><span class="skill-category">${({innate:'Inata',common:'Comum',rare:'Rara'})[x.category]||escapeHtml(x.category||'')}</span><span class="skill-nature ${x.skill_type==='passive'?'passive':'active'}">${x.skill_type==='passive'?'Passiva':'Ativa'}</span></span>
       <strong>${escapeHtml(x.name)}</strong>
       <span class="skill-compact-description">${escapeHtml(x.description||'Sem descrição cadastrada.')}</span>
       <span class="skill-divinity-list">${(x.allowed_divinities||[]).length?(x.allowed_divinities||[]).map(d=>`<span class="skill-divinity-chip">${escapeHtml(d)}</span>`).join(''):'<span class="skill-divinity-chip">Livre</span>'}</span>
-    </button>`).join('')}</div>${rows.length>pageSize?`<nav class="catalog-pagination" aria-label="Paginação de habilidades"><button type="button" data-skill-page="prev" ${publicSkillPage===1?'disabled':''}>Anterior</button><span>Página ${publicSkillPage} de ${totalPages}</span><button type="button" data-skill-page="next" ${publicSkillPage===totalPages?'disabled':''}>Próxima</button></nav>`:''}`;
+    </button>`).join('')}</div>`;
   target.querySelectorAll('[data-skill-detail-open]').forEach(b=>b.addEventListener('click',()=>showCatalogDetail('skill',b.dataset.skillDetailOpen)));
-  target.querySelector('[data-skill-page="prev"]')?.addEventListener('click',()=>{publicSkillPage--;renderSkillCatalog();});
-  target.querySelector('[data-skill-page="next"]')?.addEventListener('click',()=>{publicSkillPage++;renderSkillCatalog();});
 }
 async function purchaseSkill(skillId,characterIdOverride=null) {
   if(!currentUserId){alert('Entre com Discord para evoluir habilidades. A consulta ao Compêndio é pública.');return;}
@@ -2560,7 +2682,32 @@ document.getElementById('galleryNext').addEventListener('click',()=>{galleryPage
 function imageMarkup(url,name){return url?`<img class="character-portrait" src="${escapeHtml(url)}" alt="Retrato de ${escapeHtml(name)}" loading="lazy">`:`<div class="character-placeholder">✦</div>`}
 function characterStatusLabel(status){return ({approved:'Vivo',dead:'Morto',draft:'Rascunho',pending:'Pendente',rejected:'Rejeitada'})[status]||'Em avaliação';}
 function displayOriginLabel(origin){const value=String(origin||'').trim();const key=value.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLocaleLowerCase('pt-BR');const labels={'cacadora de artemis':'Ártemis','cacadoras de artemis':'Ártemis','artemis':'Ártemis','satiro':'Sátiro','satiros':'Sátiro','meliade':'Melíade','meliades':'Melíade','nebula':'Nébula','nebulas':'Nébula','naiade':'Náiade','naiades':'Náiade'};return labels[key]||value;}
-function renderGallery(){const target=document.getElementById('characterGallery');const query=document.getElementById('gallerySearch').value.trim().toLocaleLowerCase('pt-BR');let rows=galleryRows.filter(c=>String(c.name||'').toLocaleLowerCase('pt-BR').includes(query));if(galleryMode==='mine')rows=rows.filter(c=>c.owner_id===currentUserId);else rows=rows.filter(c=>['approved','dead'].includes(c.status));rows.sort((a,b)=>(a.name||'').localeCompare(b.name||'','pt-BR',{sensitivity:'base'}));const pages=Math.max(1,Math.ceil(rows.length/PAGE_SIZE));galleryPageIndex=Math.min(galleryPageIndex,pages-1);const visible=rows.slice(galleryPageIndex*PAGE_SIZE,(galleryPageIndex+1)*PAGE_SIZE);document.getElementById('galleryTitle').textContent=galleryMode==='mine'?'Meus personagens':'Galeria de semideuses';document.getElementById('galleryDescription').textContent=galleryMode==='mine'?'Acompanhe suas fichas e seus respectivos status.':'Conheça os personagens e suas jornadas.';document.getElementById('galleryCount').textContent=rows.length+' personagem(ns)';document.getElementById('galleryPage').textContent=`Página ${galleryPageIndex+1} de ${pages}`;document.getElementById('galleryPrev').disabled=galleryPageIndex===0;document.getElementById('galleryNext').disabled=galleryPageIndex>=pages-1;target.innerHTML='';if(!visible.length){target.innerHTML=`<div class="gallery-empty">${galleryMode==='mine'?'Você ainda não possui personagens.':'Nenhum personagem encontrado.'}</div>`;return;}visible.forEach(c=>{const card=document.createElement('article');card.className='character-card';const status=characterStatusLabel(c.status);card.innerHTML=`<div class="character-card-frame">${imageMarkup(c.image_url,c.name)}<div class="character-meta"><h3>${escapeHtml(c.name||'Sem nome')}</h3><p class="character-divine">${[c.divine_parent,c.secondary_origin].filter(Boolean).map(origin=>`<span class="origin-chip">${escapeHtml(displayOriginLabel(origin))}</span>`).join('')||'<span class="origin-chip">Progenitor não informado</span>'}</p></div></div>`;card.addEventListener('click',()=>openCharacterSheet(c.id));target.appendChild(card);});}
+function renderGallery(){
+ const target=document.getElementById('characterGallery');
+ const query=document.getElementById('gallerySearch').value.trim().toLocaleLowerCase('pt-BR');
+ let rows=galleryRows.filter(c=>String(c.name||'').toLocaleLowerCase('pt-BR').includes(query));
+ if(galleryMode==='mine') rows=rows.filter(c=>c.owner_id===currentUserId);
+ else rows=rows.filter(c=>['approved','dead'].includes(c.status));
+ rows.sort((a,b)=>(a.name||'').localeCompare(b.name||'','pt-BR',{sensitivity:'base'}));
+ document.getElementById('galleryTitle').textContent=galleryMode==='mine'?'Meus personagens':'Galeria de semideuses';
+ document.getElementById('galleryDescription').textContent=galleryMode==='mine'?'Acompanhe suas fichas e seus respectivos status.':'Conheça os personagens e suas jornadas.';
+ document.getElementById('galleryCount').textContent=rows.length+' personagem(ns)';
+ const pagination=document.querySelector('.gallery-pagination');
+ if(pagination) pagination.classList.add('hidden');
+ target.innerHTML='';
+ if(!rows.length){
+  target.innerHTML=`<div class="gallery-empty">${galleryMode==='mine'?'Você ainda não possui personagens.':'Nenhum personagem encontrado.'}`;
+  return;
+ }
+ rows.forEach(c=>{
+  const card=document.createElement('article');
+  card.className='character-card';
+  const status=characterStatusLabel(c.status);
+  card.innerHTML=`<div class="character-card-frame">${imageMarkup(c.image_url,c.name)}<div class="character-meta"><h3>${escapeHtml(c.name||'Sem nome')}</h3><p class="character-divine">${[c.divine_parent,c.secondary_origin].filter(Boolean).map(origin=>`<span class="origin-chip">${escapeHtml(displayOriginLabel(origin))}</span>`).join('')||'<span class="origin-chip">Progenitor não informado</span>'}</p></div></div>`;
+  card.addEventListener('click',()=>openCharacterSheet(c.id));
+  target.appendChild(card);
+ });
+}
 function updateCharacterCreationAccess(){
  const hasActiveCharacter=currentUserRole!=='admin'&&galleryRows.some(c=>c.owner_id===currentUserId&&c.status!=='dead');
  const message='Você já possui um personagem cadastrado. Para criar outro, será necessário que o personagem atual esteja morto.';
