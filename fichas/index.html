@@ -1582,6 +1582,215 @@ input,select,textarea{
   display:none!important;
 }
 </style>
+<style>
+
+/* V68 — caixas internas com rolagem vertical para os catálogos */
+.catalog-scrollbox{
+  width:100%!important;
+  max-height:min(690px,68vh)!important;
+  overflow-y:auto!important;
+  overflow-x:hidden!important;
+  padding:14px!important;
+  border:1px solid #d8c2a2!important;
+  border-radius:14px!important;
+  background:linear-gradient(145deg,#fffaf1,#f3e7d6)!important;
+  box-shadow:inset 0 2px 7px #39283f0a,0 5px 16px #39283f0b!important;
+  scrollbar-width:thin!important;
+  scrollbar-color:#b58b59 #eadcc8!important;
+  overscroll-behavior:contain!important;
+}
+.catalog-scrollbox::-webkit-scrollbar{width:10px!important}
+.catalog-scrollbox::-webkit-scrollbar-track{background:#eadcc8!important;border-radius:10px!important;margin:8px!important}
+.catalog-scrollbox::-webkit-scrollbar-thumb{background:#b58b59!important;border:2px solid #eadcc8!important;border-radius:10px!important}
+#characterGallery.gallery-grid,
+#skillsCatalog .skills-card-grid,
+#itemsCatalog{
+  display:grid!important;
+  grid-template-columns:repeat(4,minmax(0,1fr))!important;
+  grid-auto-flow:row!important;
+  grid-auto-rows:max-content!important;
+  gap:14px!important;
+  width:100%!important;
+  max-height:none!important;
+  overflow:visible!important;
+  padding:0!important;
+}
+#characterGallery .character-card{min-width:0!important}
+#characterGallery .character-portrait,
+#characterGallery .character-placeholder{aspect-ratio:4/4.4!important}
+
+/* Itens: cartão claro no mesmo padrão da galeria de personagens e habilidades. */
+#itemsCatalog .catalog-tile{
+  display:flex!important;
+  flex-direction:column!important;
+  align-items:stretch!important;
+  gap:9px!important;
+  padding:10px!important;
+  border:1px solid #c9aa7d!important;
+  border-radius:13px!important;
+  background:linear-gradient(150deg,#fffaf1,#f0e2cf)!important;
+  color:#49364d!important;
+  box-shadow:0 5px 15px #39283f12!important;
+  text-align:center!important;
+}
+#itemsCatalog .catalog-tile:hover{
+  transform:translateY(-3px)!important;
+  border-color:#a77b53!important;
+  box-shadow:0 11px 22px #39283f1d!important;
+}
+#itemsCatalog .catalog-tile img,
+#itemsCatalog .catalog-tile-placeholder{
+  width:100%!important;
+  aspect-ratio:1/1!important;
+  object-fit:contain!important;
+  padding:10px!important;
+  border:1px solid #e1cfb5!important;
+  border-radius:9px!important;
+  background:radial-gradient(circle at 50% 45%,#fffdf8,#f1e5d4)!important;
+}
+#itemsCatalog .catalog-tile strong{
+  display:block!important;
+  min-height:2.5em!important;
+  padding:3px 2px 0!important;
+  color:#49364d!important;
+  font:700 15px/1.25 Cinzel,Georgia,serif!important;
+  text-align:center!important;
+  overflow-wrap:anywhere!important;
+}
+#itemsCatalog .catalog-tile small{
+  display:inline-flex!important;
+  align-self:center!important;
+  align-items:center!important;
+  justify-content:center!important;
+  min-height:23px!important;
+  padding:4px 9px!important;
+  border:1px solid #d3b98f!important;
+  border-radius:6px!important;
+  background:#eadbc3!important;
+  color:#654c5c!important;
+  font:700 9px/1.2 Inter,sans-serif!important;
+  letter-spacing:.55px!important;
+  text-transform:uppercase!important;
+}
+
+/* Detalhes do item: fundo de pergaminho, arte sem fundo e informações bem separadas. */
+#catalogDetailOverlay .catalog-detail-panel{
+  width:min(900px,96vw)!important;
+  background:#f5ead9!important;
+  border:1px solid #b58b59!important;
+  border-radius:17px!important;
+  box-shadow:0 0 0 4px #3b2946,0 0 0 6px #c59b68,0 24px 80px #1a102c99!important;
+}
+#catalogDetailOverlay .overlay-head{
+  background:linear-gradient(100deg,#33243e,#49334c)!important;
+  border-bottom:1px solid #b58b59!important;
+}
+#catalogDetailOverlay .overlay-head h2{color:#f4dfba!important}
+#catalogDetailOverlay .overlay-body{
+  padding:22px!important;
+  background:linear-gradient(145deg,#fff8ec,#f1e3d0)!important;
+}
+#catalogDetailOverlay .catalog-item-detail-layout{
+  display:grid!important;
+  grid-template-columns:minmax(230px,36%) minmax(0,1fr)!important;
+  gap:25px!important;
+  align-items:start!important;
+  padding:20px!important;
+  border:1px solid #ddc7a6!important;
+  border-radius:14px!important;
+  background:linear-gradient(145deg,#fffdf8,#f5ead9)!important;
+  color:#49364d!important;
+  box-shadow:0 6px 18px #39283f0c!important;
+}
+#catalogDetailOverlay .catalog-item-detail-visual{
+  display:flex!important;
+  flex-direction:column!important;
+  align-items:center!important;
+  gap:11px!important;
+  padding:8px!important;
+}
+#catalogDetailOverlay .catalog-item-detail-image{
+  display:block!important;
+  width:100%!important;
+  max-width:285px!important;
+  height:300px!important;
+  aspect-ratio:auto!important;
+  object-fit:contain!important;
+  padding:12px!important;
+  margin:0 auto!important;
+  border:1px solid #ddc7a6!important;
+  border-radius:12px!important;
+  background:radial-gradient(ellipse at center,#fffdf9 0%,#f4e8d7 72%,#eadbc7 100%)!important;
+  box-shadow:inset 0 2px 8px #49364d0b,0 6px 16px #39283f0c!important;
+}
+#catalogDetailOverlay .catalog-item-detail-visual h2{
+  margin:4px 0 0!important;
+  color:#49364d!important;
+  font:700 clamp(20px,2vw,26px)/1.2 Cinzel,Georgia,serif!important;
+  text-align:center!important;
+}
+#catalogDetailOverlay .catalog-item-type{
+  display:inline-flex!important;
+  padding:5px 11px!important;
+  border:1px solid #d3b98f!important;
+  border-radius:6px!important;
+  background:#eadbc3!important;
+  color:#654c5c!important;
+  font:700 9px Inter,sans-serif!important;
+  letter-spacing:.65px!important;
+  text-transform:uppercase!important;
+}
+#catalogDetailOverlay .catalog-item-detail-info{
+  display:flex!important;
+  flex-direction:column!important;
+  gap:13px!important;
+  padding:8px 5px!important;
+  color:#554451!important;
+}
+#catalogDetailOverlay .catalog-item-detail-info h3{
+  margin:0 0 3px!important;
+  color:#684b61!important;
+  font:700 16px Cinzel,Georgia,serif!important;
+}
+#catalogDetailOverlay .catalog-item-detail-info p{
+  margin:0!important;
+  color:#554451!important;
+  font-size:12px!important;
+  line-height:1.75!important;
+}
+#catalogDetailOverlay .catalog-item-detail-info strong{color:#694d65!important}
+#catalogDetailOverlay .catalog-item-strength{
+  margin-top:5px!important;
+  padding:11px 13px!important;
+  border:1px solid #ddc7a6!important;
+  border-radius:9px!important;
+  background:#f8efdf!important;
+  color:#49364d!important;
+}
+#catalogDetailOverlay .catalog-owner-list .catalog-owner{
+  background:#fffaf1!important;
+  border-color:#dfc9aa!important;
+}
+#catalogDetailOverlay .catalog-detail-panel>h3,
+#catalogDetailOverlay .overlay-body>h3{
+  color:#684b61!important;
+}
+@media(max-width:760px){
+  .catalog-scrollbox{max-height:62vh!important;padding:10px!important}
+  #characterGallery.gallery-grid,
+  #skillsCatalog .skills-card-grid,
+  #itemsCatalog{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px!important}
+  #catalogDetailOverlay .catalog-item-detail-layout{grid-template-columns:1fr!important;gap:13px!important;padding:13px!important}
+  #catalogDetailOverlay .catalog-item-detail-image{height:245px!important;max-width:240px!important}
+  #catalogDetailOverlay .catalog-item-detail-info{padding:8px 2px!important}
+}
+@media(max-width:390px){
+  .catalog-scrollbox{padding:8px!important}
+  #characterGallery.gallery-grid,
+  #skillsCatalog .skills-card-grid,
+  #itemsCatalog{grid-template-columns:1fr!important}
+}
+</style>
 </head>
 <body>
 <div class="shell">
@@ -1608,7 +1817,7 @@ input,select,textarea{
     <div class="panel-line"></div><div class="content">
       <div class="section-head"><div><div class="kicker">Acampamento Meio-Sangue</div><h2 id="galleryTitle">Galeria de semideuses</h2><p id="galleryDescription">Conheça os personagens aprovados e suas jornadas.</p></div></div>
       <div class="gallery-tools"><input id="gallerySearch" type="search" placeholder="Pesquisar personagem..." aria-label="Pesquisar personagem"><span class="dash-muted" id="galleryCount"></span></div>
-      <div class="gallery-grid" id="characterGallery"><div class="gallery-empty">Carregando personagens...</div></div>
+      <div class="catalog-scrollbox gallery-scrollbox"><div class="gallery-grid" id="characterGallery"><div class="gallery-empty">Carregando personagens...</div></div></div>
       <div class="gallery-pagination"><button class="btn btn-outline" id="galleryPrev" type="button">Anterior</button><span id="galleryPage">Página 1</span><button class="btn btn-outline" id="galleryNext" type="button">Próxima</button></div>
     </div>
   </section>
@@ -1641,7 +1850,7 @@ input,select,textarea{
   </section>
 
 
-<section class="panel hidden" id="itemsPanel"><div class="panel-line"></div><div class="content"><div class="section-head"><div><div class="kicker">Arsenal do acampamento</div><h2>Catálogo de itens</h2><p>Conheça os artefatos e equipamentos especiais registrados no acervo.</p></div></div><div class="skills-toolbar"><input id="itemsSearch" type="search" placeholder="Pesquisar item..." aria-label="Pesquisar item"></div><div id="itemsCatalog" class="skills-catalog"><p class="dash-muted">Carregando itens...</p></div></div></section>
+<section class="panel hidden" id="itemsPanel"><div class="panel-line"></div><div class="content"><div class="section-head"><div><div class="kicker">Arsenal do acampamento</div><h2>Catálogo de itens</h2><p>Conheça os artefatos e equipamentos especiais registrados no acervo.</p></div></div><div class="skills-toolbar"><input id="itemsSearch" type="search" placeholder="Pesquisar item..." aria-label="Pesquisar item"></div><div class="catalog-scrollbox items-scrollbox"><div id="itemsCatalog" class="skills-catalog"><p class="dash-muted">Carregando itens...</p></div></div></div></section>
 <footer class="footer">ARQUIVOS DOS SEMIDEUSES · ACAMPAMENTO MEIO-SANGUE</footer>
 </div>
 
@@ -2309,7 +2518,7 @@ async function showCatalogDetail(kind,id,ownedLevel=null,characterIdOverride=nul
   if(!x)return;
   const {data:owners}=await supabaseClient.from('character_inventory').select('character_id,quantity,characters(name,divine_parent,status)').eq('item_name',x.name);
   const ownerHtml=(owners||[]).filter(v=>['approved','dead'].includes(v.characters?.status)).map(v=>`<div class="catalog-owner"><strong>${escapeHtml(v.characters.name)}</strong><span>${escapeHtml(v.characters.divine_parent||'')} · quantidade ${v.quantity}</span></div>`).join('')||'<p class="catalog-empty">Nenhum personagem possui este item.</p>';
-  root.innerHTML=`<div class="catalog-item-detail-layout"><aside class="catalog-item-detail-visual">${x.image_url?`<img class="catalog-item-detail-image" src="${escapeHtml(x.image_url)}" alt="${escapeHtml(x.name)}">`:'<div class="catalog-item-detail-image catalog-item-no-image">Sem imagem</div>'}<h2>${escapeHtml(x.name)}</h2><span class="catalog-item-type">${escapeHtml(x.category==='artifact'?'Artefato':'Equipamento especial')}</span></aside><div class="catalog-item-detail-info"><h3>Informações do item</h3><p>${escapeHtml(x.description||'Sem descrição cadastrada.')}</p><p><strong>Origem:</strong> ${escapeHtml(x.origin||'Não informada')}</p><p><strong>Efeitos:</strong> ${escapeHtml(x.effects||'Não informados')}</p><p><strong>Força mínima (FOR):</strong> ${x.required_strength?`Nível ${escapeHtml(x.required_strength)}`:'Não exigida'}</p><p class="catalog-item-strength-note">A exigência é informativa. A autorização de uso e eventuais penalidades ficam a critério do organizador.</p></div></div><h3>Quem possui</h3><div class="catalog-owner-list">${ownerHtml}</div>`;
+  root.innerHTML=`<div class="catalog-item-detail-layout"><aside class="catalog-item-detail-visual">${x.image_url?`<img class="catalog-item-detail-image" src="${escapeHtml(x.image_url)}" alt="${escapeHtml(x.name)}">`:'<div class="catalog-item-detail-image catalog-item-no-image">Sem imagem</div>'}<h2>${escapeHtml(x.name)}</h2><span class="catalog-item-type">${escapeHtml(x.category==='artifact'?'Artefato':'Equipamento especial')}</span></aside><div class="catalog-item-detail-info"><h3>Informações do item</h3><p>${escapeHtml(x.description||'Sem descrição cadastrada.')}</p><p><strong>Origem:</strong> ${escapeHtml(x.origin||'Não informada')}</p><p><strong>Efeitos:</strong> ${escapeHtml(x.effects||'Não informados')}</p><p class="catalog-item-strength"><strong>Força Necessária:</strong> ${x.required_strength?`Nível ${escapeHtml(x.required_strength)}`:'Não exigida'}</p></div></div><h3>Quem possui</h3><div class="catalog-owner-list">${ownerHtml}</div>`;
  }
 }
 let publicItemRows=[];
@@ -2360,13 +2569,13 @@ function renderSkillCatalog() {
   const divinityFilter=document.getElementById('skillsDivinityFilter')?.value||'all';
   const rows=skillCatalogRows.filter(x=>x.is_active&&(skillCatalogFilter==='all'||x.category===skillCatalogFilter)&&(divinityFilter==='all'||(divinityFilter==='__free__'?!((x.allowed_divinities||[]).length):(x.allowed_divinities||[]).includes(divinityFilter)))&&(`${x.name||''} ${x.description||''}`).toLocaleLowerCase('pt-BR').includes(q)).sort((a,b)=>(a.name||'').localeCompare(b.name||'','pt-BR',{sensitivity:'base'}));
   if(!rows.length){target.innerHTML='<p class="dash-muted">Nenhuma habilidade encontrada.</p>';return;}
-  target.innerHTML=`<div class="skills-card-grid">${rows.map(x=>`
+  target.innerHTML=`<div class="catalog-scrollbox"><div class="skills-card-grid">${rows.map(x=>`
     <button class="skill-compact-card" type="button" data-skill-detail-open="${escapeHtml(x.id)}">
       <span class="skill-compact-tags"><span class="skill-category">${({innate:'Inata',common:'Comum',rare:'Rara'})[x.category]||escapeHtml(x.category||'')}</span><span class="skill-nature ${x.skill_type==='passive'?'passive':'active'}">${x.skill_type==='passive'?'Passiva':'Ativa'}</span></span>
       <strong>${escapeHtml(x.name)}</strong>
       <span class="skill-compact-description">${escapeHtml(x.description||'Sem descrição cadastrada.')}</span>
       <span class="skill-divinity-list">${(x.allowed_divinities||[]).length?(x.allowed_divinities||[]).map(d=>`<span class="skill-divinity-chip">${escapeHtml(d)}</span>`).join(''):'<span class="skill-divinity-chip">Livre</span>'}</span>
-    </button>`).join('')}</div>`;
+    </button>`).join('')}</div></div>`;
   target.querySelectorAll('[data-skill-detail-open]').forEach(b=>b.addEventListener('click',()=>showCatalogDetail('skill',b.dataset.skillDetailOpen)));
 }
 async function purchaseSkill(skillId,characterIdOverride=null) {
