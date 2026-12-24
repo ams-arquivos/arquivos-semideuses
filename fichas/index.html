@@ -2215,6 +2215,29 @@ input,select,textarea{
  #sheetOverlay .inventory-list-arrow{display:none!important}
 }
 </style>
+<style>
+/* V77 — inventário usa o mesmo conjunto completo de informações do catálogo público */
+#catalogDetailOverlay,
+#catalogDetailOverlay.open{
+  z-index:650!important;
+}
+#catalogDetailOverlay .catalog-item-detail-layout{
+  grid-template-columns:minmax(220px,34%) minmax(0,1fr)!important;
+  align-items:start!important;
+}
+#catalogDetailOverlay .catalog-item-detail-visual .catalog-item-type{
+  display:inline-flex!important;
+  margin-top:3px!important;
+}
+#catalogDetailOverlay .catalog-item-detail-info .catalog-item-strength{
+  margin-top:4px!important;
+}
+@media(max-width:640px){
+  #catalogDetailOverlay .catalog-item-detail-layout{
+    grid-template-columns:1fr!important;
+  }
+}
+</style>
 </head>
 <body>
 <div class="shell">
@@ -2879,16 +2902,46 @@ async function showInventoryItemDetail(inventoryItem){
  if(!inventoryItem)return;
  root.innerHTML='<p>Carregando informações do item...</p>';
  openOverlay('catalogDetailOverlay');
- const {data}=await supabaseClient.from('item_catalog')
+
+ const {data,error}=await supabaseClient.from('item_catalog')
   .select('id,name,description,category,image_url,origin,effects,required_strength')
   .eq('name',inventoryItem.item_name).maybeSingle();
+
+ if(error){
+  root.innerHTML=`<p class="dash-muted">Não foi possível carregar as informações completas do item: ${escapeHtml(error.message)}</p>`;
+  return;
+ }
+
  const item=data||{
-  name:inventoryItem.item_name,description:inventoryItem.description,
-  category:inventoryItem.category,image_url:inventoryItem.image_url,
-  origin:null,effects:null,required_strength:null
+  name:inventoryItem.item_name,
+  description:inventoryItem.description||'',
+  category:inventoryItem.category||'',
+  image_url:inventoryItem.image_url||'',
+  origin:inventoryItem.origin||'',
+  effects:inventoryItem.effects||'',
+  required_strength:inventoryItem.required_strength??null
  };
- root.innerHTML=`<div class="catalog-item-detail-layout"><aside class="catalog-item-detail-visual">${item.image_url?`<img class="catalog-item-detail-image" src="${escapeHtml(item.image_url)}" alt="${escapeHtml(item.name)}">`:'<div class="catalog-item-detail-image catalog-item-no-image">Sem imagem</div>'}<h2>${escapeHtml(item.name)}</h2></aside><div class="catalog-item-detail-info"><h3>Informações do item</h3><p>${escapeHtml(item.description||'Sem descrição cadastrada.')}</p>${item.origin?`<p><strong>Origem:</strong> ${escapeHtml(item.origin)}</p>`:''}${item.effects?`<p><strong>Efeitos:</strong> ${escapeHtml(item.effects)}</p>`:''}${item.required_strength?`<p class="catalog-item-strength"><strong>Força Necessária:</strong> Nível ${escapeHtml(item.required_strength)}</p>`:''}</div></div>`;
+ const categoryLabel=item.category==='artifact'?'Artefato':
+  item.category==='special_equipment'?'Equipamento especial':
+  item.category==='equipment'?'Equipamento':
+  (item.category||'Categoria não informada');
+
+ root.innerHTML=`<div class="catalog-item-detail-layout">
+  <aside class="catalog-item-detail-visual">
+   ${item.image_url?`<img class="catalog-item-detail-image" src="${escapeHtml(item.image_url)}" alt="${escapeHtml(item.name)}">`:'<div class="catalog-item-detail-image catalog-item-no-image">Sem imagem</div>'}
+   <h2>${escapeHtml(item.name)}</h2>
+   <span class="catalog-item-type">${escapeHtml(categoryLabel)}</span>
+  </aside>
+  <div class="catalog-item-detail-info">
+   <h3>Informações do item</h3>
+   <p>${escapeHtml(item.description||'Sem descrição cadastrada.')}</p>
+   <p><strong>Origem:</strong> ${escapeHtml(item.origin||'Não informada')}</p>
+   <p><strong>Efeitos:</strong> ${escapeHtml(item.effects||'Não informados')}</p>
+   <p class="catalog-item-strength"><strong>Força Necessária:</strong> ${item.required_strength?`Nível ${escapeHtml(item.required_strength)}`:'Não exigida'}</p>
+  </div>
+ </div>`;
 }
+
 async function showCatalogDetail(kind,id,ownedLevel=null,characterIdOverride=null){
  const root=document.getElementById('catalogDetailContent');
  root.innerHTML='<p>Carregando...</p>';
