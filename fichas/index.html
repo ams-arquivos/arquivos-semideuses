@@ -2904,15 +2904,17 @@ async function showInventoryItemDetail(inventoryItem){
  openOverlay('catalogDetailOverlay');
 
  const {data,error}=await supabaseClient.from('item_catalog')
-  .select('id,name,description,category,image_url,origin,effects,required_strength')
-  .eq('name',inventoryItem.item_name).maybeSingle();
+  .select('id,name,description,category,image_url,origin,effects,required_strength,is_active')
+  .eq('name',inventoryItem.item_name)
+  .order('is_active',{ascending:false})
+  .limit(1);
 
  if(error){
   root.innerHTML=`<p class="dash-muted">Não foi possível carregar as informações completas do item: ${escapeHtml(error.message)}</p>`;
   return;
  }
 
- const item=data||{
+ const item=(data&&data[0])||{
   name:inventoryItem.item_name,
   description:inventoryItem.description||'',
   category:inventoryItem.category||'',
