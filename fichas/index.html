@@ -4481,5 +4481,53 @@ loadGallery();
 }
 </style>
 
+
+<style>
+/* V93 — menu do jogador: somente o ícone próprio e centralização exata da criação. */
+#myPageOverlay .player-dashboard-menu{
+  display:flex!important;
+  flex-direction:column!important;
+  gap:0!important;
+}
+#myPageOverlay .player-dashboard-menu button::before,
+#myPageOverlay .player-dashboard-menu button::after{
+  content:none!important;
+  display:none!important;
+}
+#myPageOverlay .player-dashboard-menu button{
+  display:flex!important;
+  align-items:center!important;
+  justify-content:flex-start!important;
+  gap:12px!important;
+  text-align:left!important;
+}
+#myPageOverlay .player-dashboard-menu .player-menu-icon{
+  display:inline-grid!important;
+  flex:0 0 21px!important;
+  width:21px!important;
+  min-width:21px!important;
+  margin:0!important;
+  place-items:center!important;
+}
+#myPageOverlay .player-dashboard-menu button[data-player-target="overview"]{
+  margin:0 0 8px!important;
+}
+#myPageOverlay .player-dashboard-menu .player-menu-divider-overview{
+  margin:8px 8px 10px!important;
+}
+#myPageOverlay .player-dashboard-menu button[data-player-target="create"]{
+  margin:10px 0!important;
+}
+#myPageOverlay .player-dashboard-menu .player-menu-divider-create{
+  margin:10px 8px 12px!important;
+}
+#myPageOverlay .player-dashboard-menu button[data-player-target="character"]{
+  margin:0 0 8px!important;
+}
+#myPageOverlay .player-dashboard-menu button[data-player-target="attributes"]{
+  margin:0!important;
+}
+</style>
+
 </body>
 </html>
