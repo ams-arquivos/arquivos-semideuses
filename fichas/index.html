@@ -2370,7 +2370,7 @@ input,select,textarea{
 <section class="wizard-step hidden" data-step="3"><div class="kicker">Etapa 4 de 4</div><h3>Revisão e envio</h3><p class="dash-muted">Revise as informações antes de enviar a ficha para avaliação. O envio é definitivo e ficará pendente de aprovação.</p><div id="characterReview" class="dash-item"></div></section>
 <div class="wizard-actions"><button type="button" class="btn btn-outline" id="wizardBack">Voltar</button><div class="dash-row"><button type="button" class="btn btn-outline" id="wizardSave">Salvar rascunho</button><button type="button" class="btn btn-dark" id="wizardNext">Continuar</button></div></div><div id="wizardStatus" class="dash-status" role="status"></div></form></div></div></div>
 
-<div class="overlay" id="myPageOverlay" role="dialog" aria-modal="true" aria-labelledby="myPageTitle"><div class="overlay-panel admin-overlay-panel"><div class="overlay-head"><h2 id="myPageTitle">Minha Página</h2><button class="close" data-close-overlay="myPageOverlay" aria-label="Fechar">×</button></div><div class="overlay-body"><div class="admin-workspace"><aside class="admin-submenu" aria-label="Menu do jogador"><button type="button" class="active" data-player-target="character">Meus Personagens</button><button type="button" data-player-target="attributes">Atributos</button><button type="button" data-player-target="create">Criar Personagem</button></aside><div class="admin-content"><section class="player-section" data-player-section="create"><h3>Criar Personagem</h3><p class="dash-muted">Crie uma ficha, salve como rascunho ou envie para avaliação.</p><button type="button" class="btn btn-dark" id="playerCreateCharacter">Abrir formulário de personagem</button><div id="playerCreateStatus" class="dash-status"></div></section><section class="player-section hidden" data-player-section="character"><h3>Meu Personagem</h3><div id="playerCharacterContent" class="dash-list">Carregando personagem...</div></section><section class="player-section hidden" data-player-section="attributes"><h3>Atributos</h3><p class="dash-muted">Evolua os atributos do seu personagem ativo utilizando Kleos. A distribuição acontece nesta tela.</p><div id="playerAttributesContent"></div></section></div></div></div></div></div>
+<div class="overlay" id="myPageOverlay" role="dialog" aria-modal="true" aria-labelledby="myPageTitle"><div class="overlay-panel admin-overlay-panel player-dashboard-panel"><div class="overlay-head"><div><span class="player-eyebrow">ARQUIVOS DOS SEMIDEUSES</span><h2 id="myPageTitle">Minha Página</h2></div><button class="close" data-close-overlay="myPageOverlay" aria-label="Fechar">×</button></div><div class="overlay-body"><div class="admin-workspace player-dashboard-workspace"><aside class="admin-submenu player-dashboard-menu" aria-label="Menu do jogador"><div class="player-menu-heading">ÁREA DO JOGADOR</div><button type="button" class="active" data-player-target="overview"><span class="player-menu-icon">⌂</span>Visão geral</button><button type="button" data-player-target="character"><span class="player-menu-icon">♙</span>Meus Personagens</button><button type="button" data-player-target="attributes"><span class="player-menu-icon">✧</span>Atributos</button><div class="player-menu-divider"></div><button type="button" data-player-target="create"><span class="player-menu-icon">＋</span>Criar Personagem</button><div class="player-menu-note">Sua jornada no Acampamento Meio-Sangue começa aqui.</div></aside><div class="admin-content player-dashboard-content"><section class="player-section" data-player-section="overview"><div class="player-welcome"><div><span class="player-eyebrow">SEU ESPAÇO NO ACAMPAMENTO</span><h3>Visão geral</h3><p class="dash-muted">Acompanhe seus personagens e acesse rapidamente as ferramentas da sua jornada.</p></div><div class="player-welcome-mark" aria-hidden="true">✦</div></div><div id="playerOverviewContent" class="player-overview-content"><p class="dash-muted">Carregando informações da sua conta...</p></div><div class="player-overview-actions"><button type="button" class="btn btn-dark" data-player-target="character">Ver meus personagens</button><button type="button" class="btn btn-outline" data-player-target="create">Criar personagem</button></div></section><section class="player-section hidden" data-player-section="create"><div class="player-section-heading"><span class="player-eyebrow">NOVA JORNADA</span><h3>Criar personagem</h3><p class="dash-muted">Crie uma ficha, salve como rascunho ou envie para avaliação.</p></div><div class="player-action-card"><div class="player-action-symbol">＋</div><div><strong>Comece uma nova história</strong><p class="dash-muted">Preencha as informações pessoais, divinas e narrativas do seu semideus.</p></div><button type="button" class="btn btn-dark" id="playerCreateCharacter">Abrir formulário de personagem</button></div><div id="playerCreateStatus" class="dash-status"></div></section><section class="player-section hidden" data-player-section="character"><div class="player-section-heading"><span class="player-eyebrow">SUA COLEÇÃO</span><h3>Meus personagens</h3><p class="dash-muted">Consulte suas fichas, acompanhe seus estados e abra os detalhes de cada personagem.</p></div><div id="playerCharacterContent" class="dash-list">Carregando personagens...</div></section><section class="player-section hidden" data-player-section="attributes"><div class="player-section-heading"><span class="player-eyebrow">DESENVOLVIMENTO</span><h3>Atributos</h3><p class="dash-muted">Evolua os atributos dos seus personagens utilizando Kleos.</p></div><div id="playerAttributesContent"></div></section></div></div></div></div></div>
 <div class="overlay" id="adminOverlay" role="dialog" aria-modal="true" aria-labelledby="adminOverlayTitle"><div class="overlay-panel admin-overlay-panel"><div class="overlay-head"><h2 id="adminOverlayTitle">Painel administrativo</h2><button class="close" data-close-overlay="adminOverlay" aria-label="Fechar">×</button></div><div class="overlay-body"><div id="adminArea" style="display:block">
 <div class="admin-workspace">
 <aside class="admin-submenu" aria-label="Seções administrativas">
@@ -3742,15 +3742,17 @@ document.getElementById('adminFeatForm')?.addEventListener('submit',async event=
 document.getElementById('myPageNav')?.addEventListener('click',()=>{closeOverlay('adminOverlay');closeOverlay('counselorOverlay');openOverlay('myPageOverlay');updateCharacterCreationAccess();loadPlayerPage();});
 document.querySelectorAll('[data-player-target]').forEach(button=>button.addEventListener('click',()=>{
  if(button.disabled)return;
- document.querySelectorAll('[data-player-target]').forEach(x=>x.classList.toggle('active',x===button));
- document.querySelectorAll('[data-player-section]').forEach(x=>x.classList.toggle('hidden',x.dataset.playerSection!==button.dataset.playerTarget));
- if(button.dataset.playerTarget==='character')renderPlayerCharacter();
- if(button.dataset.playerTarget==='attributes')renderPlayerAttributes();
- if(['skills','inventory'].includes(button.dataset.playerTarget)){
+ const target=button.dataset.playerTarget;
+ document.querySelectorAll('#myPageOverlay [data-player-target]').forEach(x=>x.classList.toggle('active',x.dataset.playerTarget===target));
+ document.querySelectorAll('[data-player-section]').forEach(x=>x.classList.toggle('hidden',x.dataset.playerSection!==target));
+ if(target==='overview')renderPlayerOverview();
+ if(target==='character')renderPlayerCharacter();
+ if(target==='attributes')renderPlayerAttributes();
+ if(['skills','inventory'].includes(target)){
   const activeCharacter=galleryRows.find(c=>c.owner_id===currentUserId&&c.status==='approved');
   if(!activeCharacter){
-   alert('É necessário ter um personagem aprovado para consultar '+(button.dataset.playerTarget==='skills'?'as habilidades.':'o inventário.'));
-   document.querySelector('[data-player-target="character"]')?.click();
+   alert('É necessário ter um personagem aprovado para consultar '+(target==='skills'?'as habilidades.':'o inventário.'));
+   document.querySelector('#myPageOverlay [data-player-target="character"]')?.click();
    return;
   }
   openCharacterSheet(activeCharacter.id,button.dataset.playerTarget);
@@ -3758,9 +3760,21 @@ document.querySelectorAll('[data-player-target]').forEach(button=>button.addEven
 }));
 document.getElementById('playerCreateCharacter')?.addEventListener('click',()=>{if(currentUserRole!=='admin'&&galleryRows.some(c=>c.owner_id===currentUserId&&c.status!=='dead')){updateCharacterCreationAccess();return;}closeOverlay('myPageOverlay');openCreateCharacter();});
 function loadPlayerPage(){
- const character=document.querySelector('[data-player-target="character"]');
- if(character)character.click();
+ const overview=document.querySelector('#myPageOverlay [data-player-target="overview"]');
+ if(overview)overview.click();
  else renderPlayerCharacter();
+}
+function renderPlayerOverview(){
+ const target=document.getElementById('playerOverviewContent');if(!target)return;
+ const mine=galleryRows.filter(c=>c.owner_id===currentUserId);
+ const approved=mine.filter(c=>c.status==='approved');
+ const pending=mine.filter(c=>c.status==='pending'||c.status==='draft');
+ const dead=mine.filter(c=>c.status==='dead');
+ const recent=[...mine].sort((a,b)=>(b.created_at||'').localeCompare(a.created_at||''));
+ const featured=null;
+ const metric=(label,value,detail,icon)=>`<article class="player-metric-card"><span class="player-metric-icon">${icon}</span><div><span class="player-metric-label">${label}</span><strong>${value}</strong><small>${detail}</small></div></article>`;
+ target.innerHTML=`<div class="player-metrics-grid">${metric('Personagens',mine.length,'Total na sua conta','♙')}${metric('Aprovados',approved.length,'Disponíveis para jogar','✦')}${metric('Pendentes',pending.length,'Aguardando avaliação','◷')}${metric('Falecidos',dead.length,'Preservados na sua história','†')}</div><div class="player-overview-lower"><section class="player-overview-card player-featured-card"><div class="player-overview-card-head"><h4>Personagem principal</h4><span class="player-card-kicker">SEU DESTAQUE</span></div>${featured?`<div class="player-featured-body">${imageMarkup(featured.image_url,featured.name)}<div><h4>${escapeHtml(featured.name||'Sem nome')}</h4><p>${escapeHtml(displayOriginLabel(featured.divine_parent||'Progenitor não informado'))}</p><span class="character-status-chip status-approved">Aprovado</span><button type="button" class="btn btn-outline player-featured-open" data-open-player-character="${escapeHtml(featured.id)}">Abrir ficha</button></div></div><p class="player-featured-note">A seleção do personagem principal será integrada na próxima etapa.</p>`:`<div class="player-empty-featured"><span>✧</span><strong>${approved.length?'O personagem principal será definido na próxima etapa':(mine.length?'Ainda não há personagens aprovados':'Sua jornada começa com um personagem')}</strong><p>${approved.length?'Seus personagens aprovados estarão disponíveis aqui assim que integrarmos a seleção principal.':(mine.length?'As fichas pendentes aparecerão em Meus Personagens até serem avaliadas.':'Crie sua primeira ficha para iniciar sua trajetória no Acampamento Meio-Sangue.')}</p></div>`}</section><section class="player-overview-card"><div class="player-overview-card-head"><h4>Personagens recentes</h4><span class="player-card-kicker">RECENTES</span></div>${recent.length?`<div class="player-recent-list">${recent.slice(0,4).map(c=>`<div class="player-recent-item"><span class="player-recent-dot status-${escapeHtml(c.status||'pending')}"></span><div><strong>${escapeHtml(c.name||'Personagem')}</strong><small>${escapeHtml(characterStatusLabel(c.status))}</small></div></div>`).join('')}</div>`:'<p class="dash-muted">Nenhum personagem cadastrado até o momento.</p>'}</section></div>`;
+ target.querySelector('[data-open-player-character]')?.addEventListener('click',event=>openCharacterSheet(event.currentTarget.dataset.openPlayerCharacter));
 }
 function renderPlayerCharacter(){
  const target=document.getElementById('playerCharacterContent');if(!target)return;
@@ -4195,5 +4209,59 @@ loadSession();
 loadGallery();
 
 </script>
+<style>
+/* V83 — reformulação estrutural da Minha Página; sem alterações no banco. */
+#myPageOverlay .player-dashboard-panel{width:min(1120px,100%);max-height:min(92vh,960px)}
+#myPageOverlay .player-eyebrow{display:block;color:#a47a4d;font:700 9px/1.4 Inter,sans-serif;letter-spacing:1.8px;margin-bottom:5px}
+#myPageOverlay .overlay-head h2{margin:0}
+#myPageOverlay .player-dashboard-workspace{display:grid;grid-template-columns:218px minmax(0,1fr);gap:22px;align-items:start}
+#myPageOverlay .player-dashboard-menu{position:sticky;top:0;align-self:start;min-height:390px;padding:17px 13px!important;border:1px solid #49364f;border-radius:14px;background:linear-gradient(160deg,#392b40,#241f2c);box-shadow:0 8px 22px #2a1f2b20}
+#myPageOverlay .player-menu-heading{padding:2px 10px 12px;color:#c7a77d;font:700 9px/1.3 Inter,sans-serif;letter-spacing:1.5px}
+#myPageOverlay .player-dashboard-menu button{display:flex;align-items:center;gap:11px;min-height:43px;padding:0 11px!important;border:1px solid transparent!important;border-radius:8px!important;background:transparent!important;color:#eadcc9!important;text-align:left;font-size:12px!important;font-weight:600!important;box-shadow:none!important}
+#myPageOverlay .player-dashboard-menu button:hover{background:#ffffff0d!important;border-color:#ffffff18!important}
+#myPageOverlay .player-dashboard-menu button.active{border-color:#b98d5d!important;background:linear-gradient(135deg,#73536c,#51405a)!important;color:#fff7e9!important;box-shadow:0 4px 12px #17121c35!important}
+#myPageOverlay .player-menu-icon{display:inline-grid;place-items:center;width:21px;color:#d6b58a;font-size:17px}
+#myPageOverlay .player-menu-divider{height:1px;margin:9px 8px;background:#ffffff20}
+#myPageOverlay .player-menu-note{margin:35px 9px 2px;padding-top:12px;color:#b8a9b6;font:11px/1.6 Inter,sans-serif}
+#myPageOverlay .player-dashboard-content{min-width:0;padding:2px 2px 14px}
+#myPageOverlay .player-welcome{display:flex;justify-content:space-between;align-items:center;gap:18px;padding:22px 24px;border:1px solid #d7c09d;border-radius:14px;background:radial-gradient(circle at 92% 12%,#e9d7b9 0,transparent 34%),linear-gradient(135deg,#fffaf1,#f0e2cf);box-shadow:0 5px 16px #3a2a3b0d}
+#myPageOverlay .player-welcome h3,#myPageOverlay .player-section-heading h3{margin:0 0 6px;color:#49364d;font:700 23px/1.2 Cinzel,Georgia,serif}
+#myPageOverlay .player-welcome p,#myPageOverlay .player-section-heading p{margin:0;max-width:560px;font-size:12px;line-height:1.6}
+#myPageOverlay .player-welcome-mark{display:grid;place-items:center;flex:0 0 58px;width:58px;height:58px;border:1px solid #c9a779;border-radius:50%;color:#896744;font-size:28px;background:#fff9ee80}
+#myPageOverlay .player-metrics-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:11px;margin:15px 0}
+#myPageOverlay .player-metric-card{display:flex;align-items:center;gap:11px;min-width:0;padding:14px 12px;border:1px solid #dfceb4;border-radius:11px;background:#fffaf2;box-shadow:0 3px 10px #39283f09}
+#myPageOverlay .player-metric-icon{display:grid;place-items:center;flex:0 0 35px;width:35px;height:35px;border-radius:9px;background:#eee1ce;color:#775a66;font-size:18px}
+#myPageOverlay .player-metric-card>div{display:grid;min-width:0;gap:2px}
+#myPageOverlay .player-metric-label{color:#766779;font-size:10px;font-weight:700}
+#myPageOverlay .player-metric-card strong{color:#49364d;font:700 22px/1.1 Cinzel,Georgia,serif}
+#myPageOverlay .player-metric-card small{color:#897d82;font-size:9px}
+#myPageOverlay .player-overview-lower{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(220px,.85fr);gap:13px}
+#myPageOverlay .player-overview-card{min-width:0;padding:17px;border:1px solid #dfceb4;border-radius:12px;background:#fffaf2}
+#myPageOverlay .player-overview-card-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px}
+#myPageOverlay .player-overview-card-head h4{margin:0;color:#49364d;font:700 13px Cinzel,Georgia,serif}
+#myPageOverlay .player-card-kicker{color:#a17c55;font:700 8px Inter,sans-serif;letter-spacing:1px}
+#myPageOverlay .player-featured-body{display:flex;align-items:center;gap:15px}
+#myPageOverlay .player-featured-body img,#myPageOverlay .player-featured-body .character-placeholder{width:83px;height:104px;flex:0 0 83px;object-fit:cover;object-position:center 25%;border:1px solid #c9aa7d;border-radius:8px}
+#myPageOverlay .player-featured-body h4{margin:0 0 5px;color:#49364d;font:700 16px Cinzel,Georgia,serif}
+#myPageOverlay .player-featured-body p{margin:0 0 9px;color:#766779;font-size:11px}
+#myPageOverlay .player-featured-open{display:block;margin-top:10px;padding:7px 11px;font-size:10px}
+#myPageOverlay .player-featured-note{margin:13px 0 0;padding-top:10px;border-top:1px solid #eadbc6;color:#857780;font-size:10px;line-height:1.5}
+#myPageOverlay .player-empty-featured{display:grid;justify-items:start;gap:7px;padding:10px 0 5px}
+#myPageOverlay .player-empty-featured>span{color:#a47a4d;font-size:23px}
+#myPageOverlay .player-empty-featured strong{color:#49364d;font:700 13px Cinzel,Georgia,serif}
+#myPageOverlay .player-empty-featured p{margin:0;color:#817681;font-size:11px;line-height:1.55}
+#myPageOverlay .player-recent-list{display:grid;gap:0}
+#myPageOverlay .player-recent-item{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid #eee3d4}
+#myPageOverlay .player-recent-item:last-child{border-bottom:0}
+#myPageOverlay .player-recent-dot{width:8px;height:8px;flex:0 0 8px;border-radius:50%;background:#b78d5e}
+#myPageOverlay .player-recent-dot.status-pending{background:#c89b51}#myPageOverlay .player-recent-dot.status-dead{background:#847984}#myPageOverlay .player-recent-item>div{display:grid;gap:3px}
+#myPageOverlay .player-recent-item strong{color:#514454;font-size:11px}#myPageOverlay .player-recent-item small{color:#8b7e85;font-size:9px}
+#myPageOverlay .player-overview-actions{display:flex;flex-wrap:wrap;gap:9px;margin-top:15px}
+#myPageOverlay .player-section-heading{margin:2px 0 17px}
+#myPageOverlay .player-action-card{display:flex;align-items:center;gap:15px;padding:18px;border:1px solid #dfceb4;border-radius:12px;background:#fffaf2}
+#myPageOverlay .player-action-symbol{display:grid;place-items:center;flex:0 0 42px;width:42px;height:42px;border-radius:10px;background:#eee1ce;color:#775a66;font-size:23px}
+#myPageOverlay .player-action-card>div:nth-child(2){flex:1;min-width:0}#myPageOverlay .player-action-card strong{color:#49364d;font:700 13px Cinzel,Georgia,serif}#myPageOverlay .player-action-card p{margin:5px 0 0;font-size:11px;line-height:1.5}
+@media(max-width:760px){#myPageOverlay .player-dashboard-workspace{grid-template-columns:1fr;gap:14px}#myPageOverlay .player-dashboard-menu{position:static;min-height:0;display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px!important;padding:11px!important}#myPageOverlay .player-menu-heading,#myPageOverlay .player-menu-note,#myPageOverlay .player-menu-divider{grid-column:1/-1}#myPageOverlay .player-menu-note{padding:5px 8px 0;margin:0}#myPageOverlay .player-dashboard-menu button{min-height:40px;font-size:10px!important;padding:0 8px!important}#myPageOverlay .player-metrics-grid{grid-template-columns:repeat(2,minmax(0,1fr))}#myPageOverlay .player-overview-lower{grid-template-columns:1fr}#myPageOverlay .player-welcome{padding:17px}#myPageOverlay .player-welcome-mark{width:45px;height:45px;flex-basis:45px;font-size:22px}#myPageOverlay .player-action-card{align-items:flex-start;flex-wrap:wrap}#myPageOverlay .player-action-card>div:nth-child(2){flex-basis:calc(100% - 60px)}#myPageOverlay .player-action-card button{width:100%}}
+</style>
 </body>
 </html>
