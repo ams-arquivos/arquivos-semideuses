@@ -1869,6 +1869,54 @@ input,select,textarea{
   opacity:.58;
 }
 </style>
+<style>
+
+/* V71 — botão Criar Personagem permanece secundário até ser acionado */
+#myPageOverlay .admin-submenu button[data-player-target="create"]{
+  margin-top:12px!important;
+  border:1px solid #cdbb9e!important;
+  background:linear-gradient(145deg,#fffaf1,#f0e3d1)!important;
+  color:#604b5b!important;
+  box-shadow:none!important;
+  font-weight:600!important;
+}
+#myPageOverlay .admin-submenu button[data-player-target="create"]:hover:not(:disabled){
+  border-color:#b58b59!important;
+  background:#f4e7d4!important;
+  color:#49364d!important;
+  transform:translateY(-1px)!important;
+}
+#myPageOverlay .admin-submenu button[data-player-target="create"].active{
+  border-color:#b58b59!important;
+  background:linear-gradient(135deg,#60445e,#49354f)!important;
+  color:#fff3df!important;
+  box-shadow:0 3px 8px #39283f20!important;
+}
+#myPageOverlay .player-character-grid .character-divine.origin-chip-list{
+  display:flex!important;
+  flex-wrap:wrap!important;
+  align-items:center!important;
+  gap:6px!important;
+  margin:7px 0 0!important;
+  padding:0!important;
+  border:0!important;
+  border-radius:0!important;
+  background:transparent!important;
+  color:inherit!important;
+}
+#myPageOverlay .player-character-grid .origin-chip{
+  display:inline-flex!important;
+  align-items:center!important;
+  padding:5px 9px!important;
+  border:1px solid #d3b98f!important;
+  border-radius:6px!important;
+  background:#eadbc3!important;
+  color:#654c5c!important;
+  font:700 9px/1.2 Inter,sans-serif!important;
+  letter-spacing:.55px!important;
+  text-transform:uppercase!important;
+}
+</style>
 </head>
 <body>
 <div class="shell">
@@ -3263,7 +3311,7 @@ function renderPlayerCharacter(){
  const grid=target.querySelector('.player-character-grid');
  mine.forEach(c=>{
   const card=document.createElement('article');card.className='character-card';card.tabIndex=0;card.setAttribute('role','button');card.setAttribute('aria-label','Abrir ficha de '+(c.name||'personagem'));
-  card.innerHTML=`<div class="character-card-frame">${imageMarkup(c.image_url,c.name)}<div class="character-meta"><h3>${escapeHtml(c.name||'Sem nome')}</h3><p class="character-divine">${escapeHtml(c.divine_parent||'Progenitor não informado')}</p></div></div>`;
+  card.innerHTML=`<div class="character-card-frame">${imageMarkup(c.image_url,c.name)}<div class="character-meta"><h3>${escapeHtml(c.name||'Sem nome')}</h3><div class="character-divine origin-chip-list"><span class="origin-chip">${escapeHtml(c.divine_parent||'Progenitor não informado')}</span>${c.secondary_origin?`<span class="origin-chip">${escapeHtml(c.secondary_origin==='Caçadora de Ártemis'?'Ártemis':c.secondary_origin)}</span>`:''}</div></div></div>`;
   const open=()=>openCharacterSheet(c.id);
   card.addEventListener('click',open);
   card.addEventListener('keydown',event=>{if(event.key==='Enter'||event.key===' '){event.preventDefault();open();}});
