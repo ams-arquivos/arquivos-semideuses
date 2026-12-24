@@ -581,6 +581,24 @@ a{color:inherit;text-decoration:none}button,input{font:inherit}.shell{width:min(
   box-shadow:none!important;font:700 11px Cinzel,serif!important;
 }
 
+
+/* V96 — consulta detalhada dos níveis e custos dos atributos */
+.attribute-purchase-title-row{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.attribute-purchase-title-row h3{margin:0 0 3px}
+.attribute-current-pill{flex:0 0 auto;padding:5px 9px;border:1px solid #d8bd98;border-radius:999px;background:#f1e4d3;color:#684b3c;font-size:10px;font-weight:800}
+.attribute-progress-bars{display:flex;gap:5px;margin:2px 0 1px}
+.attribute-progress-bars i{height:7px;flex:1;border-radius:8px;background:#e8ddd1}
+.attribute-progress-bars i.filled{background:linear-gradient(90deg,#bd815d,#e2b77f)}
+.attribute-current-description{margin:0;color:#6f6066;font-size:11px;line-height:1.65;min-height:54px}
+.attribute-details-toggle{align-self:flex-start;border:0;background:transparent;padding:3px 0;color:#8c6249;font-size:11px;font-weight:800;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.attribute-level-details{display:grid;gap:7px;padding-top:3px}
+.attribute-level-detail{padding:10px;border:1px solid #e6d8c8;border-radius:9px;background:#fffaf4}
+.attribute-level-detail.is-current{border-color:#b9865c;background:#f8ecdc;box-shadow:inset 3px 0 #b9865c}
+.attribute-level-detail-head{display:flex;justify-content:space-between;align-items:center;gap:8px;color:#503d4d;font-size:10px}
+.attribute-level-detail-head span{color:#8b6a4f;font-weight:800;text-align:right}
+.attribute-level-detail p{margin:6px 0 0;color:#6f6066;font-size:10px;line-height:1.6}
+.attribute-purchase-card .attribute-next{min-height:0}
+@media(max-width:600px){.attribute-current-description{min-height:0}.attribute-level-detail-head{align-items:flex-start;flex-direction:column;gap:3px}}
 </style>
 <style>
 
@@ -3672,15 +3690,35 @@ async function renderAttributePurchaseCards(){
   const costRow=attributeCostRows.find(x=>Number(x.level)===next);
   const cost=costRow?Number(costRow.cost):null;
   const card=document.createElement('article');card.className='attribute-purchase-card';
+  const heading=document.createElement('div');heading.className='attribute-purchase-title-row';
+  const headingText=document.createElement('div');
   const title=document.createElement('h3');title.textContent=ATTRIBUTE_LABELS[code];
   const codeLabel=document.createElement('span');codeLabel.className='attribute-code';codeLabel.textContent=code;
-  const level=document.createElement('div');level.className='attribute-level';level.textContent=`Nível atual: ${current}/5`;
+  headingText.append(title,codeLabel);
+  const level=document.createElement('span');level.className='attribute-current-pill';level.textContent=`Nível ${current}/5`;
+  heading.append(headingText,level);
+  const bars=document.createElement('div');bars.className='attribute-progress-bars';
+  for(let n=1;n<=5;n++){const bar=document.createElement('i');if(n<=current)bar.classList.add('filled');bars.append(bar);}
+  const currentDescription=document.createElement('p');currentDescription.className='attribute-current-description';currentDescription.textContent=ATTRIBUTE_LEVEL_DESCRIPTIONS[code]?.[current]||'Descrição deste nível não cadastrada.';
+  const detailsButton=document.createElement('button');detailsButton.type='button';detailsButton.className='attribute-details-toggle';detailsButton.setAttribute('aria-expanded','false');detailsButton.textContent='Consultar todos os níveis e custos';
+  const details=document.createElement('div');details.className='attribute-level-details hidden';
+  for(let n=1;n<=5;n++){
+   const row=document.createElement('div');row.className=`attribute-level-detail${n===current?' is-current':''}`;
+   const rowHead=document.createElement('div');rowHead.className='attribute-level-detail-head';
+   const levelName=document.createElement('strong');levelName.textContent=`Nível ${n}${n===current?' · Atual':''}`;
+   const rowCost=document.createElement('span');const levelCost=attributeCostRows.find(x=>Number(x.level)===n);
+   rowCost.textContent=levelCost?`${Number(levelCost.cost).toLocaleString('pt-BR')} Kleos`:'Custo não cadastrado';
+   rowHead.append(levelName,rowCost);
+   const description=document.createElement('p');description.textContent=ATTRIBUTE_LEVEL_DESCRIPTIONS[code]?.[n]||'Descrição deste nível não cadastrada.';
+   row.append(rowHead,description);details.append(row);
+  }
+  detailsButton.addEventListener('click',()=>{const opening=details.classList.contains('hidden');details.classList.toggle('hidden',!opening);detailsButton.setAttribute('aria-expanded',String(opening));detailsButton.textContent=opening?'Ocultar níveis e custos':'Consultar todos os níveis e custos';});
   const nextText=document.createElement('div');nextText.className='attribute-next';
   const button=document.createElement('button');button.type='button';button.className='btn btn-dark';
   if(current>=5){nextText.textContent='Nível máximo atingido.';button.textContent='Nível máximo';button.disabled=true;}
   else if(cost===null){nextText.textContent=`Custo do nível ${next} não cadastrado.`;button.textContent='Indisponível';button.disabled=true;}
-  else{nextText.textContent=`Próximo nível: ${next} · Custo: ${cost} Kleos`;button.textContent=`Evoluir para nível ${next}`;button.disabled=balance<cost;button.addEventListener('click',()=>purchaseAttribute(characterId,code,button));}
-  card.append(codeLabel,title,level,nextText,button);grid.append(card);
+  else{nextText.textContent=`Próximo nível: ${next} · Custo: ${cost.toLocaleString('pt-BR')} Kleos`;button.textContent=`Evoluir para nível ${next}`;button.disabled=balance<cost;button.addEventListener('click',()=>purchaseAttribute(characterId,code,button));}
+  card.append(heading,bars,currentDescription,detailsButton,details,nextText,button);grid.append(card);
  });
 }
 async function purchaseAttribute(characterId,code,button){
