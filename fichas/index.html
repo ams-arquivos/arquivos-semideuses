@@ -3607,6 +3607,15 @@ document.querySelectorAll('.overlay').forEach(o=>o.addEventListener('click',e=>{
 document.querySelectorAll('[data-close-overlay]').forEach(b=>b.addEventListener('click',()=>{if(b.dataset.closeOverlay==='counselorOverlay'){document.getElementById('adminArea').appendChild(document.getElementById('kleosCard'));document.getElementById('kleosCard').style.display='';}}));
 document.addEventListener('keydown',e=>{if(e.key==='Escape'){document.querySelectorAll('.overlay.open').forEach(o=>{o.classList.remove('open');if(o.id==='counselorOverlay')document.getElementById('adminArea').appendChild(document.getElementById('kleosCard'));});}});
 
+const ATTRIBUTE_LEVEL_DESCRIPTIONS={
+ FOR:{1:'Força ligeiramente superior à de um mortal comum. Empurra e ergue objetos do cotidiano com facilidade e consegue sustentar arma simples de uma mão (espada curta, adaga, machadinha) sem escudo, ou arcos leves.',2:'Consegue quebrar defesas de madeira ou couro com golpes diretos e derrubar oponentes de porte humano em investidas. Sustenta Espada longa ou lança acompanhada de escudo.',3:'Capacidade de empurrar oponentes pesados, partir escudos comuns e manusear armas de duas mãos (machados grandes, montantes, martelos de guerra) ou combos de lança longa com escudo pesado, além do uso de itens de armadura leves, como malhas de couro e afins.',4:'Suporta o impacto direto de garras ou armas de monstros de médio porte e consegue erguer estruturas pesadas (como portões ou rochas) para abrir caminho. Sustenta armas pesadas de duas mãos combinadas com armadura de placas completa de metal ou escudos de torre.',5:'Capaz de trincar defesas rígidas de metal com golpes diretos e arremessar criaturas pesadas ou oponentes a alguns quadrados de distância. Suporta o uso de armas pesadas e escudo, além de armaduras completas.'},
+ VEL:{1:'Move até 3 quadrados por turno.',2:'Move até 4 quadrados por turno.',3:'Move até 5 quadrados por turno.',4:'Move até 6 quadrados por turno.',5:'Move até 7 quadrados por turno.'},
+ AGI:{1:'Permite 1 esquiva a cada 3 turnos.',2:'Permite 1 esquiva a cada 2 turnos.',3:'Permite 2 turnos de esquiva a cada 2 turnos.',4:'Permite 2 turnos de esquiva a cada 1 turno ou 2 esquivas em um mesmo turno com 2 turnos de cooldown.',5:'Permite 1 esquiva por turno (todas as rodadas do combate), desde que a esquiva seja possível.'},
+ RES:{1:'Suporta cortes superficiais e pancadas leves sem perder a concentração no combate.',2:'Suporta ferimentos moderados e ignorando a dor de arranhões; resiste melhor a venenos e sangramentos fracos.',3:'Suporta impactos diretos e concussões de porte médio sem cair; continua lutando mesmo com sangramentos ativos.',4:'Elevada tolerância a venenos de monstros mais fracos e ferimentos graves; consegue absorver parte do dano de golpes físicos severos.',5:'Capacidade extrema de sustentação de vida; consegue permanecer de pé e agir por mais tempo mesmo à beira da exaustão ou após acertos críticos.'},
+ INT:{1:'Leitura de Grego Antigo em nível funcional e raciocínio tático simples.',2:'Leitura fluida de inscrições antigas, decifração de enigmas simples e identificação da espécie de monstros comuns.',3:'Identifica fraquezas ou pontos cegos de monstros de médio porte durante a batalha, permitindo orientar o grupo.',4:'Decifra símbolos arcanos e criptografias complexas da Névoa; formula planos táticos que concedem vantagem de posicionamento.',5:'Compreende instantaneamente o padrão de ataque de criaturas e adversários, antecipando armadilhas e identificando falhas mecânicas em defesas inimigas.'},
+ PER:{1:'Consciência comum do entorno durante o combate; precisão básica para disparos ou arremessos a até 6 quadrados de distância.',2:'Capacidade de notar alterações sutis no ambiente, pistas ocultas e emboscadas simples antes de ser totalmente surpreendido. Precisão para disparos a até 8 quadrados.',3:'Consegue identificar ilusões simples e distorções da Névoa, além de notar alvos furtivos que estejam utilizando cobertura leve no terreno. Precisão para disparos a até 10 quadrados.',4:'Leitura rápida do campo de batalha e do comportamento dos oponentes, antecipando movimentos de alvos em cobertura ou sob pressão. Precisão para disparos a até 12 quadrados.',5:'Consciência total do perímetro de combate; identifica instantaneamente distorções complexas da Névoa, armadilhas ocultas e oponentes camuflados. Pontaria impecável no limite de alcance do mapa.'},
+ POD:{1:'Piso de todo semideus. Permite manifestar habilidades inatas simples sem esforço.',2:'Sustentação mística constante, permitindo usar habilidades inatas com maior frequência sem desgaste tão aparente.',3:'A essência divina se consolida no semideus. Permite manifestações de maior impacto ou área e um controle mais preciso sobre as suas capacidades. É o pré-requisito para liberação do nível 1 de Habilidades Raras.',4:'Suporta o uso intenso e contínuo da herança divina sem fadiga imediata. Capacita o semideus a realizar demonstrações extraordinárias de poder e alta influência — como o domínio de grandes massas de água por Percy ou a indução de entes primordiais através do Charmspeak de Piper.',5:'Domínio pleno sobre o sangue olímpico. Concede controle e alcance máximos sobre suas capacidades divinas sem demonstrar cansaço, equiparando o semideus à imponência e presença de divindades menores.'}
+};
 const ATTRIBUTE_LABELS={FOR:'Força',VEL:'Velocidade',AGI:'Agilidade',RES:'Resistência',INT:'Inteligência',PER:'Percepção',POD:'Poder'};
 let attributePurchaseCharacter=null;
 let attributeCostRows=[];
@@ -3745,7 +3754,7 @@ async function openCharacterSheet(id,initialTab='general'){
   supabaseClient.from('character_activity_log').select('event_type,title,description,kleos_delta,details,created_at').eq('character_id',id).order('created_at',{ascending:false}).limit(100)
  ]);
  const amap=Object.fromEntries((attrs||[]).map(a=>[a.attribute_code,Number(a.level)]));
- const attrHtml=ATTR_CODES.map(code=>{const level=Math.max(0,Math.min(5,amap[code]||0));return `<div class="attribute-row"><span class="attribute-code">${code}</span><span class="attribute-bars">${[1,2,3,4,5].map(n=>`<i class="${n<=level?'filled':''}"></i>`).join('')}</span></div>`}).join('');
+ const attrHtml=ATTR_CODES.map(code=>{const level=Math.max(0,Math.min(5,amap[code]||0));const description=ATTRIBUTE_LEVEL_DESCRIPTIONS[code]?.[level]||'Descrição deste nível não cadastrada.';return `<div class="attribute-row attribute-tooltip-trigger" tabindex="0" role="button" aria-label="${code}, nível ${level}. Consultar descrição." aria-expanded="false" data-attribute-tooltip-title="${escapeHtml(ATTRIBUTE_LABELS[code]||code)} — Nível ${level}" data-attribute-tooltip="${escapeHtml(description)}"><span class="attribute-code">${code}</span><span class="attribute-bars">${[1,2,3,4,5].map(n=>`<i class="${n<=level?'filled':''}"></i>`).join('')}</span></div>`}).join('');
  const skillHtml=(skills||[]).length?(skills||[]).map(x=>`<article class="skill-compact-card character-skill-card"><span class="skill-compact-tags"><span class="skill-category">${({innate:'Inata',common:'Comum',rare:'Rara'})[x.skills?.category]||'Habilidade'}</span><span class="skill-level-cap">Nível ${escapeHtml(x.level)}</span></span><strong>${escapeHtml(x.skills?.name||'Habilidade')}</strong><span class="skill-compact-description">${escapeHtml(x.skills?.description||'Sem descrição cadastrada.')}</span><span class="character-skill-level-description">${escapeHtml(x.skills?.level_descriptions?.[String(x.level)]||'Descrição deste nível não cadastrada.')}</span><button type="button" class="btn btn-outline character-skill-detail-button" data-character-skill-detail="${escapeHtml(x.skill_id)}" data-character-skill-level="${escapeHtml(x.level)}" data-character-id="${escapeHtml(id)}">Ver detalhes e evoluir</button></article>`).join(''):'<p class="dash-muted">Nenhuma habilidade registrada.</p>';
  const itemHtml=(items||[]).length?(items||[]).map((x,i)=>`<button type="button" class="inventory-list-item" data-inventory-item-index="${i}">${x.image_url?`<img src="${escapeHtml(x.image_url)}" alt="">`:'<span class="inventory-list-placeholder">✦</span>'}<strong>${escapeHtml(x.item_name||'Item')}</strong><span class="inventory-list-arrow">Ver detalhes ›</span></button>`).join(''):'<p class="dash-muted">Nenhum item registrado.</p>';
  const formatActivityDetails=event=>{
@@ -4339,6 +4348,22 @@ setWizardStep(0);
 loadSession();
 loadGallery();
 
+
+// Tooltips acessíveis dos atributos na ficha detalhada.
+if(!window.__attributeTooltipHandlersBound){
+ window.__attributeTooltipHandlersBound=true;
+ document.addEventListener('click',event=>{
+  const trigger=event.target.closest('#sheetContent .attribute-tooltip-trigger');
+  document.querySelectorAll('#sheetContent .attribute-tooltip-trigger.is-tooltip-open').forEach(el=>{if(el!==trigger){el.classList.remove('is-tooltip-open');el.setAttribute('aria-expanded','false');}});
+  if(trigger){const open=trigger.classList.toggle('is-tooltip-open');trigger.setAttribute('aria-expanded',String(open));}
+ });
+ document.addEventListener('keydown',event=>{
+  const trigger=event.target.closest?.('#sheetContent .attribute-tooltip-trigger');
+  if(trigger&&(event.key==='Enter'||event.key===' ')){event.preventDefault();trigger.click();}
+  if(event.key==='Escape')document.querySelectorAll('#sheetContent .attribute-tooltip-trigger.is-tooltip-open').forEach(el=>{el.classList.remove('is-tooltip-open');el.setAttribute('aria-expanded','false');});
+ });
+ document.addEventListener('click',event=>{if(!event.target.closest('#sheetContent .attribute-tooltip-trigger'))document.querySelectorAll('#sheetContent .attribute-tooltip-trigger.is-tooltip-open').forEach(el=>{el.classList.remove('is-tooltip-open');el.setAttribute('aria-expanded','false');});},true);
+}
 </script>
 <style>
 /* V83 — reformulação estrutural da Minha Página; sem alterações no banco. */
@@ -4527,6 +4552,18 @@ loadGallery();
 #myPageOverlay .player-dashboard-menu button[data-player-target="attributes"]{
   margin:0!important;
 }
+
+/* Tooltips dos atributos na ficha detalhada: preserva os quadrinhos originais. */
+#sheetOverlay .attribute-row.attribute-tooltip-trigger{position:relative;cursor:help;overflow:visible;isolation:isolate;}
+#sheetOverlay .attribute-row.attribute-tooltip-trigger:hover,
+#sheetOverlay .attribute-row.attribute-tooltip-trigger:focus-visible,
+#sheetOverlay .attribute-row.attribute-tooltip-trigger.is-tooltip-open{z-index:40;outline:2px solid #bd9568;outline-offset:2px;}
+#sheetOverlay .attribute-row.attribute-tooltip-trigger::after{content:attr(data-attribute-tooltip);position:absolute;left:0;bottom:calc(100% + 10px);width:min(320px,calc(100vw - 72px));padding:12px 14px;border:1px solid #c9a878;border-radius:10px;background:#2b2033;color:#fff2df;box-shadow:0 12px 30px #21152645;font:500 11px/1.6 Inter,Arial,sans-serif;white-space:normal;text-align:left;overflow-wrap:anywhere;opacity:0;visibility:hidden;pointer-events:none;transform:translateY(5px);transition:opacity .16s ease,transform .16s ease,visibility .16s ease;}
+#sheetOverlay .attribute-row.attribute-tooltip-trigger::before{content:attr(data-attribute-tooltip-title);position:absolute;left:0;bottom:calc(100% + 10px);width:min(320px,calc(100vw - 72px));padding:10px 14px 0;border:1px solid #c9a878;border-bottom:0;border-radius:10px 10px 0 0;background:#2b2033;color:#e8c99b;font:700 12px/1.4 Cinzel,Georgia,serif;opacity:0;visibility:hidden;pointer-events:none;z-index:1;transform:translateY(5px);transition:opacity .16s ease,transform .16s ease,visibility .16s ease;}
+#sheetOverlay .attribute-row.attribute-tooltip-trigger:hover::after,#sheetOverlay .attribute-row.attribute-tooltip-trigger:hover::before,#sheetOverlay .attribute-row.attribute-tooltip-trigger:focus-visible::after,#sheetOverlay .attribute-row.attribute-tooltip-trigger:focus-visible::before,#sheetOverlay .attribute-row.attribute-tooltip-trigger.is-tooltip-open::after,#sheetOverlay .attribute-row.attribute-tooltip-trigger.is-tooltip-open::before{opacity:1;visibility:visible;transform:translateY(0);}
+#sheetOverlay .attribute-row.attribute-tooltip-trigger::after{padding-top:34px;}
+@media(max-width:640px){#sheetOverlay .attribute-row.attribute-tooltip-trigger::after,#sheetOverlay .attribute-row.attribute-tooltip-trigger::before{width:min(290px,calc(100vw - 58px));}#sheetOverlay .attribute-row.attribute-tooltip-trigger:focus-visible{outline-offset:1px;}}
+@media(prefers-reduced-motion:reduce){#sheetOverlay .attribute-row.attribute-tooltip-trigger::after,#sheetOverlay .attribute-row.attribute-tooltip-trigger::before{transition:none;}}
 </style>
 
 </body>
