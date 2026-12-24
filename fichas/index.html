@@ -2333,6 +2333,28 @@ input,select,textarea{
  font-size:12px!important;line-height:1.65!important;
 }
 </style>
+
+<style id="v85-primary-character-request-styles">
+/* V85 — solicitação de personagem principal (interface; integração será feita em etapa própria). */
+#myPageOverlay .player-character-card{padding-bottom:0}
+#myPageOverlay .player-character-card .player-character-info{gap:8px}
+#myPageOverlay .player-main-request{width:100%;margin-top:2px;padding:9px 10px;border:1px solid #9b785b;border-radius:7px;background:linear-gradient(135deg,#6b4c68,#49364f);color:#fff8eb;font:700 10px Inter,sans-serif;cursor:pointer}
+#myPageOverlay .player-main-request:hover{filter:brightness(1.08)}
+#myPageOverlay .player-main-request:disabled{opacity:.55;cursor:not-allowed}
+#playerMainRequestDialog{position:fixed;inset:0;z-index:700;display:none;align-items:center;justify-content:center;padding:18px;background:#17121dcc;backdrop-filter:blur(4px)}
+#playerMainRequestDialog.open{display:flex}
+#playerMainRequestDialog .player-request-panel{width:min(100%,480px);padding:23px;border:1px solid #c9ad87;border-radius:15px;background:linear-gradient(155deg,#fffdf8,#f0e3d2);box-shadow:0 22px 70px #0006;color:#49364d}
+#playerMainRequestDialog h3{margin:0 0 7px;font:700 20px Cinzel,Georgia,serif}
+#playerMainRequestDialog p{font-size:12px;line-height:1.65;color:#786a68}
+#playerMainRequestDialog .player-request-character{display:flex;align-items:center;gap:12px;margin:16px 0;padding:11px;border:1px solid #dfcbb0;border-radius:10px;background:#fffaf2}
+#playerMainRequestDialog .player-request-character img{width:58px;height:68px;object-fit:cover;border-radius:6px}
+#playerMainRequestDialog label{display:block;margin:12px 0 6px;font-size:11px;font-weight:700}
+#playerMainRequestDialog textarea{width:100%;min-height:82px;padding:10px;border:1px solid #d4c0a5;border-radius:8px;background:#fffdf9;color:#49364d;font:12px Inter,sans-serif;resize:vertical}
+#playerMainRequestDialog .player-request-actions{display:flex;justify-content:flex-end;gap:9px;margin-top:16px}
+#playerMainRequestDialog .player-request-notice{padding:10px 12px;border-left:3px solid #b78b5c;background:#f5ead9;color:#715b4d;font-size:11px;line-height:1.55}
+@media(max-width:520px){#playerMainRequestDialog .player-request-panel{padding:18px}#playerMainRequestDialog .player-request-actions{flex-direction:column-reverse}#playerMainRequestDialog .player-request-actions button{width:100%}}
+</style>
+
 </head>
 <body>
 <div class="shell">
@@ -3811,6 +3833,18 @@ function renderPlayerOverview(){
  target.innerHTML=`<div class="player-metrics-grid">${metric('Personagens',mine.length,'Total na sua conta','♙')}${metric('Aprovados',approved.length,'Disponíveis para jogar','✦')}${metric('Pendentes',pending.length,'Aguardando avaliação','◷')}${metric('Falecidos',dead.length,'Preservados na sua história','†')}</div><div class="player-overview-lower"><section class="player-overview-card player-featured-card"><div class="player-overview-card-head"><h4>Personagem principal</h4><span class="player-card-kicker">SEU DESTAQUE</span></div>${featured?`<div class="player-featured-body">${imageMarkup(featured.image_url,featured.name)}<div><h4>${escapeHtml(featured.name||'Sem nome')}</h4><p>${escapeHtml(displayOriginLabel(featured.divine_parent||'Progenitor não informado'))}</p><span class="character-status-chip status-approved">Aprovado</span><button type="button" class="btn btn-outline player-featured-open" data-open-player-character="${escapeHtml(featured.id)}">Abrir ficha</button></div></div><p class="player-featured-note">A seleção do personagem principal será integrada na próxima etapa.</p>`:`<div class="player-empty-featured"><span>✧</span><strong>${approved.length?'O personagem principal será definido na próxima etapa':(mine.length?'Ainda não há personagens aprovados':'Sua jornada começa com um personagem')}</strong><p>${approved.length?'Seus personagens aprovados estarão disponíveis aqui assim que integrarmos a seleção principal.':(mine.length?'As fichas pendentes aparecerão em Meus Personagens até serem avaliadas.':'Crie sua primeira ficha para iniciar sua trajetória no Acampamento Meio-Sangue.')}</p></div>`}</section><section class="player-overview-card"><div class="player-overview-card-head"><h4>Personagens recentes</h4><span class="player-card-kicker">RECENTES</span></div>${recent.length?`<div class="player-recent-list">${recent.slice(0,4).map(c=>`<div class="player-recent-item"><span class="player-recent-dot status-${escapeHtml(c.status||'pending')}"></span><div><strong>${escapeHtml(c.name||'Personagem')}</strong><small>${escapeHtml(characterStatusLabel(c.status))}</small></div></div>`).join('')}</div>`:'<p class="dash-muted">Nenhum personagem cadastrado até o momento.</p>'}</section></div>`;
  target.querySelector('[data-open-player-character]')?.addEventListener('click',event=>openCharacterSheet(event.currentTarget.dataset.openPlayerCharacter));
 }
+function openPlayerMainRequest(character){
+ const dialog=document.getElementById('playerMainRequestDialog');if(!dialog||!character)return;
+ document.getElementById('playerRequestCharacterName').textContent=character.name||'Personagem sem nome';
+ document.getElementById('playerRequestCharacterOrigin').textContent=displayOriginLabel(character.divine_parent||'Progenitor não informado');
+ document.getElementById('playerRequestPortrait').innerHTML=imageMarkup(character.image_url,character.name);
+ document.getElementById('playerMainRequestReason').value='';
+ dialog.dataset.characterId=character.id;dialog.classList.add('open');
+}
+function closePlayerMainRequest(){document.getElementById('playerMainRequestDialog')?.classList.remove('open');}
+document.getElementById('playerMainRequestCancel')?.addEventListener('click',closePlayerMainRequest);
+document.getElementById('playerMainRequestDialog')?.addEventListener('click',event=>{if(event.target.id==='playerMainRequestDialog')closePlayerMainRequest();});
+document.addEventListener('keydown',event=>{if(event.key==='Escape')closePlayerMainRequest();});
 function renderPlayerCharacter(){
  const target=document.getElementById('playerCharacterContent');if(!target)return;
  const mine=galleryRows.filter(c=>c.owner_id===currentUserId).sort((a,b)=>(b.created_at||'').localeCompare(a.created_at||''));
@@ -3827,7 +3861,9 @@ function renderPlayerCharacter(){
   card.tabIndex=0;card.setAttribute('role','button');card.setAttribute('aria-label',`Abrir ficha de ${c.name||'personagem'} — ${characterStatusLabel(status)}`);
   const origins=[c.divine_parent,c.secondary_origin].filter(Boolean).map(origin=>`<span class="player-character-origin">${escapeHtml(displayOriginLabel(origin))}</span>`).join('');
   const detail=status==='dead'?'A trajetória deste personagem permanece preservada.':status==='pending'?'Esta ficha ainda aguarda avaliação administrativa.':status==='draft'?'Este personagem está salvo como rascunho.':status==='rejected'?'Esta ficha não foi aprovada.':'Ficha disponível para consulta.';
-  card.innerHTML=`<div class="player-character-art">${imageMarkup(c.image_url,c.name)}<span class="player-character-status status-${escapeHtml(status)}">${escapeHtml(characterStatusLabel(status))}</span>${status==='dead'?'<span class="player-character-dead-mark" aria-hidden="true">†</span>':''}</div><div class="player-character-info"><h4>${escapeHtml(c.name||'Sem nome')}</h4><div class="player-character-origins">${origins||'<span class="player-character-origin">Progenitor não informado</span>'}</div><p>${detail}</p><span class="player-character-open">Consultar ficha <span aria-hidden="true">→</span></span></div>`;
+  card.innerHTML=`<div class="player-character-art">${imageMarkup(c.image_url,c.name)}<span class="player-character-status status-${escapeHtml(status)}">${escapeHtml(characterStatusLabel(status))}</span>${status==='dead'?'<span class="player-character-dead-mark" aria-hidden="true">†</span>':''}</div><div class="player-character-info"><h4>${escapeHtml(c.name||'Sem nome')}</h4><div class="player-character-origins">${origins||'<span class="player-character-origin">Progenitor não informado</span>'}</div><p>${detail}</p><span class="player-character-open">Consultar ficha <span aria-hidden="true">→</span></span>${status==='approved'?`<button type="button" class="player-main-request" data-request-main-character="${escapeHtml(c.id)}">Solicitar como personagem principal</button>`:''}</div>`;
+  const requestButton=card.querySelector('[data-request-main-character]');
+  requestButton?.addEventListener('click',event=>{event.stopPropagation();openPlayerMainRequest(c);});
   const open=()=>openCharacterSheet(c.id);
   card.addEventListener('click',open);
   card.addEventListener('keydown',event=>{if(event.key==='Enter'||event.key===' '){event.preventDefault();open();}});
@@ -4306,5 +4342,19 @@ loadGallery();
 #myPageOverlay .player-action-card>div:nth-child(2){flex:1;min-width:0}#myPageOverlay .player-action-card strong{color:#49364d;font:700 13px Cinzel,Georgia,serif}#myPageOverlay .player-action-card p{margin:5px 0 0;font-size:11px;line-height:1.5}
 @media(max-width:760px){#myPageOverlay .player-dashboard-workspace{grid-template-columns:1fr;gap:14px}#myPageOverlay .player-dashboard-menu{position:static;min-height:0;display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px!important;padding:11px!important}#myPageOverlay .player-menu-heading,#myPageOverlay .player-menu-note,#myPageOverlay .player-menu-divider{grid-column:1/-1}#myPageOverlay .player-menu-note{padding:5px 8px 0;margin:0}#myPageOverlay .player-dashboard-menu button{min-height:40px;font-size:10px!important;padding:0 8px!important}#myPageOverlay .player-metrics-grid{grid-template-columns:repeat(2,minmax(0,1fr))}#myPageOverlay .player-overview-lower{grid-template-columns:1fr}#myPageOverlay .player-welcome{padding:17px}#myPageOverlay .player-welcome-mark{width:45px;height:45px;flex-basis:45px;font-size:22px}#myPageOverlay .player-action-card{align-items:flex-start;flex-wrap:wrap}#myPageOverlay .player-action-card>div:nth-child(2){flex-basis:calc(100% - 60px)}#myPageOverlay .player-action-card button{width:100%}}
 </style>
+
+<div id="playerMainRequestDialog" role="dialog" aria-modal="true" aria-labelledby="playerMainRequestTitle">
+ <div class="player-request-panel">
+  <span class="player-eyebrow">MINHA PÁGINA · PERSONAGEM PRINCIPAL</span>
+  <h3 id="playerMainRequestTitle">Solicitar troca de personagem principal</h3>
+  <p>Você está solicitando que este personagem passe a ser o destaque da sua conta. A mudança dependerá da aprovação de um administrador.</p>
+  <div class="player-request-character"><div id="playerRequestPortrait"></div><div><strong id="playerRequestCharacterName">Personagem</strong><p id="playerRequestCharacterOrigin" style="margin:4px 0 0"></p></div></div>
+  <label for="playerMainRequestReason">Justificativa (opcional)</label>
+  <textarea id="playerMainRequestReason" maxlength="500" placeholder="Conte, se desejar, por que deseja tornar este personagem o principal."></textarea>
+  <div class="player-request-notice">A solicitação ainda não será enviada nesta etapa. Estamos preparando a interface; o envio e a aprovação administrativa serão conectados ao banco de dados na próxima etapa.</div>
+  <div class="player-request-actions"><button type="button" class="btn btn-outline" id="playerMainRequestCancel">Voltar</button><button type="button" class="btn btn-dark" disabled title="Será habilitado após a integração com o banco de dados">Enviar solicitação</button></div>
+ </div>
+</div>
+
 </body>
 </html>
