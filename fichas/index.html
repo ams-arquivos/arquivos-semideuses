@@ -2028,6 +2028,41 @@ input,select,textarea{
 @media(max-width:760px){
  #myPageOverlay .player-character-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:12px!important}
 }
+
+/* V84 — cartões individuais da coleção de personagens */
+#myPageOverlay .player-collection-summary{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px;margin:0 0 18px}
+#myPageOverlay .player-collection-summary>div{display:flex;align-items:baseline;gap:7px;padding:11px 13px;border:1px solid #e3d2bd;border-radius:10px;background:linear-gradient(145deg,#fffdf8,#f3e8d9)}
+#myPageOverlay .player-collection-summary strong{font:700 19px Cinzel,Georgia,serif;color:#60465f}
+#myPageOverlay .player-collection-summary span{font-size:10px;color:#806d68}
+#myPageOverlay .player-character-grid{display:grid!important;grid-template-columns:repeat(auto-fill,minmax(205px,1fr))!important;gap:16px!important;align-items:stretch!important}
+#myPageOverlay .player-character-card{position:relative;display:flex;flex-direction:column;min-width:0;overflow:hidden;border:1px solid #d4bd9c;border-radius:14px;background:linear-gradient(160deg,#fffdf8,#f1e4d3);box-shadow:0 5px 16px #38294312;cursor:pointer;transition:transform .18s ease,box-shadow .18s ease,border-color .18s ease}
+#myPageOverlay .player-character-card:hover{transform:translateY(-3px);border-color:#ad805f;box-shadow:0 12px 24px #38294320}
+#myPageOverlay .player-character-card:focus-visible{outline:3px solid #b77b50;outline-offset:3px}
+#myPageOverlay .player-character-art{position:relative;overflow:hidden;aspect-ratio:4/4.3;background:radial-gradient(circle at 50% 35%,#75566d,#302438 78%)}
+#myPageOverlay .player-character-art .character-portrait,#myPageOverlay .player-character-art .character-placeholder{display:block;width:100%;height:100%;aspect-ratio:auto;object-fit:cover;object-position:center 25%;border:0;border-radius:0;mask-image:none!important;transition:transform .25s ease}
+#myPageOverlay .player-character-card:hover .player-character-art .character-portrait{transform:scale(1.035)}
+#myPageOverlay .player-character-art .character-placeholder{display:grid;place-items:center;color:#e8c99b;font-size:34px}
+#myPageOverlay .player-character-status{position:absolute;top:10px;left:10px;z-index:2;padding:6px 9px;border:1px solid #d2bd9e;border-radius:6px;background:#fff8e9;color:#654b5c;font:800 9px Inter,sans-serif;letter-spacing:.65px;text-transform:uppercase;box-shadow:0 2px 8px #1c122533}
+#myPageOverlay .player-character-status.status-approved{background:#e8f0e4;border-color:#abc4a5;color:#48664b}
+#myPageOverlay .player-character-status.status-pending{background:#fbf0d8;border-color:#dfc18a;color:#896536}
+#myPageOverlay .player-character-status.status-draft{background:#eee7f2;border-color:#c9b8d2;color:#66516e}
+#myPageOverlay .player-character-status.status-rejected{background:#f5e5e2;border-color:#d8aaa4;color:#8a4d48}
+#myPageOverlay .player-character-status.status-dead{background:#e9e5e8;border-color:#b9b1b7;color:#655b64}
+#myPageOverlay .player-character-dead-mark{position:absolute;right:12px;top:8px;color:#fff0e8;font:italic 38px Georgia;text-shadow:0 2px 8px #0009}
+#myPageOverlay .player-character-card.is-dead .player-character-art .character-portrait{filter:grayscale(.78) brightness(.78)}
+#myPageOverlay .player-character-card.is-pending .player-character-art .character-portrait{filter:saturate(.78)}
+#myPageOverlay .player-character-info{display:flex;flex:1;flex-direction:column;align-items:flex-start;gap:8px;padding:13px 14px 14px}
+#myPageOverlay .player-character-info h4{margin:0;color:#49364d;font:700 14px/1.3 Cinzel,Georgia,serif;overflow-wrap:anywhere}
+#myPageOverlay .player-character-origins{display:flex;flex-wrap:wrap;gap:5px}
+#myPageOverlay .player-character-origin{display:inline-flex;align-items:center;padding:4px 7px;border:1px solid #d7c3a5;border-radius:5px;background:#eee1ce;color:#70566a;font:700 9px/1.25 Inter,sans-serif;letter-spacing:.25px}
+#myPageOverlay .player-character-info p{margin:0;color:#88766d;font-size:10px;line-height:1.5}
+#myPageOverlay .player-character-open{display:flex;justify-content:space-between;align-items:center;width:100%;margin-top:auto;padding-top:9px;border-top:1px solid #e5d5c1;color:#76566c;font-size:10px;font-weight:800}
+#myPageOverlay .player-characters-empty{display:grid;justify-items:center;gap:8px;padding:35px 18px;border:1px dashed #d7c2a7;border-radius:13px;background:#fffaf2;text-align:center;color:#60465f}
+#myPageOverlay .player-characters-empty>span{font-size:28px;color:#b78c63}
+#myPageOverlay .player-characters-empty p{margin:0;color:#88766d;font-size:12px}
+@media(max-width:760px){#myPageOverlay .player-collection-summary{grid-template-columns:repeat(2,minmax(0,1fr))}#myPageOverlay .player-character-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:11px!important}#myPageOverlay .player-character-info{padding:10px}#myPageOverlay .player-character-info h4{font-size:12px}}
+@media(max-width:390px){#myPageOverlay .player-character-grid{grid-template-columns:1fr!important}}
+
 </style>
 <style>
 /* V73 — status em etiqueta, atalhos e espaçamento uniforme no menu */
@@ -3779,12 +3814,20 @@ function renderPlayerOverview(){
 function renderPlayerCharacter(){
  const target=document.getElementById('playerCharacterContent');if(!target)return;
  const mine=galleryRows.filter(c=>c.owner_id===currentUserId).sort((a,b)=>(b.created_at||'').localeCompare(a.created_at||''));
- if(!mine.length){target.innerHTML='<p class="dash-muted">Você ainda não possui personagem cadastrado.</p>';return;}
- target.innerHTML='<div class="gallery-grid player-character-grid"></div>';
+ if(!mine.length){target.innerHTML='<div class="player-characters-empty"><span aria-hidden="true">✧</span><strong>Você ainda não possui personagens</strong><p>Quando criar sua primeira ficha, ela aparecerá aqui para acompanhamento.</p></div>';return;}
+ const approved=mine.filter(c=>c.status==='approved').length;
+ const pending=mine.filter(c=>c.status==='pending'||c.status==='draft').length;
+ const dead=mine.filter(c=>c.status==='dead').length;
+ target.innerHTML=`<div class="player-collection-summary"><div><strong>${mine.length}</strong><span>${mine.length===1?'personagem cadastrado':'personagens cadastrados'}</span></div><div><strong>${approved}</strong><span>Aprovados</span></div><div><strong>${pending}</strong><span>Pendentes</span></div><div><strong>${dead}</strong><span>Falecidos</span></div></div><div class="player-character-grid"></div>`;
  const grid=target.querySelector('.player-character-grid');
  mine.forEach(c=>{
-  const card=document.createElement('article');card.className='character-card';card.tabIndex=0;card.setAttribute('role','button');card.setAttribute('aria-label','Abrir ficha de '+(c.name||'personagem'));
-  card.innerHTML=`<div class="character-card-frame">${imageMarkup(c.image_url,c.name)}<div class="character-meta"><h3>${escapeHtml(c.name||'Sem nome')}</h3><div class="character-divine origin-chip-list">${[c.divine_parent,c.secondary_origin].filter(Boolean).map(origin=>`<span class="origin-chip">${escapeHtml(displayOriginLabel(origin))}</span>`).join('')||'<span class="origin-chip">Progenitor não informado</span>'}<span class="origin-chip character-status-chip status-${escapeHtml(c.status||'pending')}">${escapeHtml(characterStatusLabel(c.status))}</span></div></div></div>`;
+  const status=c.status||'pending';
+  const card=document.createElement('article');
+  card.className=`player-character-card ${status==='dead'?'is-dead':''} ${status==='pending'||status==='draft'?'is-pending':''}`;
+  card.tabIndex=0;card.setAttribute('role','button');card.setAttribute('aria-label',`Abrir ficha de ${c.name||'personagem'} — ${characterStatusLabel(status)}`);
+  const origins=[c.divine_parent,c.secondary_origin].filter(Boolean).map(origin=>`<span class="player-character-origin">${escapeHtml(displayOriginLabel(origin))}</span>`).join('');
+  const detail=status==='dead'?'A trajetória deste personagem permanece preservada.':status==='pending'?'Esta ficha ainda aguarda avaliação administrativa.':status==='draft'?'Este personagem está salvo como rascunho.':status==='rejected'?'Esta ficha não foi aprovada.':'Ficha disponível para consulta.';
+  card.innerHTML=`<div class="player-character-art">${imageMarkup(c.image_url,c.name)}<span class="player-character-status status-${escapeHtml(status)}">${escapeHtml(characterStatusLabel(status))}</span>${status==='dead'?'<span class="player-character-dead-mark" aria-hidden="true">†</span>':''}</div><div class="player-character-info"><h4>${escapeHtml(c.name||'Sem nome')}</h4><div class="player-character-origins">${origins||'<span class="player-character-origin">Progenitor não informado</span>'}</div><p>${detail}</p><span class="player-character-open">Consultar ficha <span aria-hidden="true">→</span></span></div>`;
   const open=()=>openCharacterSheet(c.id);
   card.addEventListener('click',open);
   card.addEventListener('keydown',event=>{if(event.key==='Enter'||event.key===' '){event.preventDefault();open();}});
