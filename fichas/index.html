@@ -2351,6 +2351,53 @@ input,select,textarea{
 @keyframes playerSectionEnter{from{opacity:0;transform:translateY(9px)}to{opacity:1;transform:translateY(0)}}
 @media(prefers-reduced-motion:reduce){#myPageOverlay .player-section:not(.hidden){animation:none!important}}
 </style>
+
+<style>
+/* V91 — espaçamento uniforme do menu e transição mais perceptível. */
+#myPageOverlay .player-dashboard-menu{
+  display:flex!important;
+  flex-direction:column!important;
+  gap:3px!important;
+  padding:18px 13px!important;
+}
+#myPageOverlay .player-dashboard-menu .player-menu-heading{
+  margin:0 0 9px!important;
+  padding:2px 10px 8px!important;
+}
+#myPageOverlay .player-dashboard-menu button{
+  flex:0 0 auto!important;
+  min-height:44px!important;
+  margin:0!important;
+  padding:0 11px!important;
+  line-height:1.25!important;
+}
+#myPageOverlay .player-dashboard-menu button[data-player-target="create"]{
+  margin:5px 0 3px!important;
+}
+#myPageOverlay .player-dashboard-menu .player-menu-divider{
+  display:block!important;
+  flex:0 0 1px!important;
+  width:calc(100% - 16px)!important;
+  height:1px!important;
+  min-height:1px!important;
+  margin:8px 8px 9px!important;
+}
+#myPageOverlay .player-dashboard-menu button[data-player-target="character"]{margin-top:0!important}
+#myPageOverlay .player-dashboard-menu button.active{
+  box-shadow:inset 3px 0 0 #d2ad7c,0 3px 10px #17121c28!important;
+}
+#myPageOverlay .player-section:not(.hidden){
+  animation:playerSectionEnterV91 .42s cubic-bezier(.18,.72,.22,1) both!important;
+  will-change:opacity,transform;
+}
+@keyframes playerSectionEnterV91{
+  0%{opacity:0;transform:translate3d(0,16px,0);filter:blur(2px)}
+  65%{opacity:1;filter:blur(0)}
+  100%{opacity:1;transform:translate3d(0,0,0);filter:blur(0)}
+}
+@media(prefers-reduced-motion:reduce){#myPageOverlay .player-section:not(.hidden){animation:none!important;will-change:auto}}
+</style>
+
 </head>
 <body>
 <div class="shell">
