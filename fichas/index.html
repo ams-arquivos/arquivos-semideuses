@@ -2029,6 +2029,41 @@ input,select,textarea{
  #myPageOverlay .player-character-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:12px!important}
 }
 </style>
+<style>
+/* V73 — status em etiqueta, atalhos e espaçamento uniforme no menu */
+#myPageOverlay .admin-submenu{gap:7px!important}
+#myPageOverlay .admin-submenu button[data-player-target="character"]{order:1!important}
+#myPageOverlay .admin-submenu button[data-player-target="attributes"]{order:2!important}
+#myPageOverlay .admin-submenu button[data-player-target="skills"]{order:3!important}
+#myPageOverlay .admin-submenu button[data-player-target="inventory"]{order:4!important}
+#myPageOverlay .admin-submenu button[data-player-target="create"]{
+ order:5!important;margin:0!important;align-self:stretch!important;
+}
+#myPageOverlay .player-character-grid .character-divine.origin-chip-list{
+ display:flex!important;flex-wrap:wrap!important;align-items:center!important;gap:5px!important;
+}
+#myPageOverlay .player-character-grid .character-status-chip{
+ border-color:#cdbb9e!important;background:#f4ead9!important;color:#675064!important;
+}
+#myPageOverlay .player-character-grid .character-status-chip.status-approved{
+ border-color:#a9c4a5!important;background:#e7f0e4!important;color:#48664b!important;
+}
+#myPageOverlay .player-character-grid .character-status-chip.status-pending{
+ border-color:#dfc18a!important;background:#f8efd9!important;color:#896536!important;
+}
+#myPageOverlay .player-character-grid .character-status-chip.status-draft{
+ border-color:#c9b8d2!important;background:#eee7f2!important;color:#66516e!important;
+}
+#myPageOverlay .player-character-grid .character-status-chip.status-rejected{
+ border-color:#d8aaa4!important;background:#f5e5e2!important;color:#8a4d48!important;
+}
+#myPageOverlay .player-character-grid .character-status-chip.status-dead{
+ border-color:#b9b1b7!important;background:#e9e5e8!important;color:#655b64!important;
+}
+#myPageOverlay .admin-submenu button[data-player-target="create"]:disabled{
+ opacity:.45!important;cursor:not-allowed!important;filter:grayscale(.35)!important;
+}
+</style>
 </head>
 <body>
 <div class="shell">
@@ -2101,7 +2136,7 @@ input,select,textarea{
 <section class="wizard-step hidden" data-step="3"><div class="kicker">Etapa 4 de 4</div><h3>Revisão e envio</h3><p class="dash-muted">Revise as informações antes de enviar a ficha para avaliação. O envio é definitivo e ficará pendente de aprovação.</p><div id="characterReview" class="dash-item"></div></section>
 <div class="wizard-actions"><button type="button" class="btn btn-outline" id="wizardBack">Voltar</button><div class="dash-row"><button type="button" class="btn btn-outline" id="wizardSave">Salvar rascunho</button><button type="button" class="btn btn-dark" id="wizardNext">Continuar</button></div></div><div id="wizardStatus" class="dash-status" role="status"></div></form></div></div></div>
 
-<div class="overlay" id="myPageOverlay" role="dialog" aria-modal="true" aria-labelledby="myPageTitle"><div class="overlay-panel admin-overlay-panel"><div class="overlay-head"><h2 id="myPageTitle">Minha Página</h2><button class="close" data-close-overlay="myPageOverlay" aria-label="Fechar">×</button></div><div class="overlay-body"><div class="admin-workspace"><aside class="admin-submenu" aria-label="Menu do jogador"><button type="button" class="active" data-player-target="character">Meus Personagens</button><button type="button" data-player-target="attributes">Atributos</button><button type="button" data-player-target="create">Criar Personagem</button></aside><div class="admin-content"><section class="player-section" data-player-section="create"><h3>Criar Personagem</h3><p class="dash-muted">Crie uma ficha, salve como rascunho ou envie para avaliação.</p><button type="button" class="btn btn-dark" id="playerCreateCharacter">Abrir formulário de personagem</button><div id="playerCreateStatus" class="dash-status"></div></section><section class="player-section hidden" data-player-section="character"><h3>Meu Personagem</h3><div id="playerCharacterContent" class="dash-list">Carregando personagem...</div></section><section class="player-section hidden" data-player-section="attributes"><h3>Atributos</h3><p class="dash-muted">Evolua os atributos do seu personagem ativo utilizando Kleos. A distribuição acontece nesta tela.</p><div id="playerAttributesContent"></div></section></div></div></div></div></div>
+<div class="overlay" id="myPageOverlay" role="dialog" aria-modal="true" aria-labelledby="myPageTitle"><div class="overlay-panel admin-overlay-panel"><div class="overlay-head"><h2 id="myPageTitle">Minha Página</h2><button class="close" data-close-overlay="myPageOverlay" aria-label="Fechar">×</button></div><div class="overlay-body"><div class="admin-workspace"><aside class="admin-submenu" aria-label="Menu do jogador"><button type="button" class="active" data-player-target="character">Meus Personagens</button><button type="button" data-player-target="attributes">Atributos</button><button type="button" data-player-target="skills">Habilidades</button><button type="button" data-player-target="inventory">Inventário</button><button type="button" data-player-target="create">Criar Personagem</button></aside><div class="admin-content"><section class="player-section" data-player-section="create"><h3>Criar Personagem</h3><p class="dash-muted">Crie uma ficha, salve como rascunho ou envie para avaliação.</p><button type="button" class="btn btn-dark" id="playerCreateCharacter">Abrir formulário de personagem</button><div id="playerCreateStatus" class="dash-status"></div></section><section class="player-section hidden" data-player-section="character"><h3>Meu Personagem</h3><div id="playerCharacterContent" class="dash-list">Carregando personagem...</div></section><section class="player-section hidden" data-player-section="attributes"><h3>Atributos</h3><p class="dash-muted">Evolua os atributos do seu personagem ativo utilizando Kleos. A distribuição acontece nesta tela.</p><div id="playerAttributesContent"></div></section></div></div></div></div></div>
 <div class="overlay" id="adminOverlay" role="dialog" aria-modal="true" aria-labelledby="adminOverlayTitle"><div class="overlay-panel admin-overlay-panel"><div class="overlay-head"><h2 id="adminOverlayTitle">Painel administrativo</h2><button class="close" data-close-overlay="adminOverlay" aria-label="Fechar">×</button></div><div class="overlay-body"><div id="adminArea" style="display:block">
 <div class="admin-workspace">
 <aside class="admin-submenu" aria-label="Seções administrativas">
@@ -3272,7 +3307,7 @@ document.getElementById('gallerySearch').addEventListener('input',()=>{galleryPa
 document.getElementById('galleryPrev').addEventListener('click',()=>{galleryPageIndex=Math.max(0,galleryPageIndex-1);renderGallery()});
 document.getElementById('galleryNext').addEventListener('click',()=>{galleryPageIndex++;renderGallery()});
 function imageMarkup(url,name){return url?`<img class="character-portrait" src="${escapeHtml(url)}" alt="Retrato de ${escapeHtml(name)}" loading="lazy">`:`<div class="character-placeholder">✦</div>`}
-function characterStatusLabel(status){return ({approved:'Vivo',dead:'Morto',draft:'Rascunho',pending:'Pendente',rejected:'Rejeitada'})[status]||'Em avaliação';}
+function characterStatusLabel(status){return ({approved:'Aprovado',dead:'Morto',draft:'Rascunho',pending:'Em avaliação',rejected:'Rejeitado'})[status]||'Em avaliação';}
 function displayOriginLabel(origin){const value=String(origin||'').trim();const key=value.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLocaleLowerCase('pt-BR');const labels={'cacadora de artemis':'Ártemis','cacadoras de artemis':'Ártemis','artemis':'Ártemis','satiro':'Sátiro','satiros':'Sátiro','meliade':'Melíade','meliades':'Melíade','nebula':'Nébula','nebulas':'Nébula','naiade':'Náiade','naiades':'Náiade'};return labels[key]||value;}
 function renderGallery(){
  const target=document.getElementById('characterGallery');
@@ -3317,7 +3352,7 @@ function updateCharacterCreationAccess(){
 async function loadGallery(){const {data,error}=await supabaseClient.from('characters').select('id,owner_id,name,divine_parent,secondary_origin,image_url,status,history,age,birth_city,birth_country,alignment,fatal_flaw,necklace_beads_count').order('name',{ascending:true});if(error){document.getElementById('characterGallery').innerHTML=`<div class="gallery-empty">Não foi possível carregar a galeria pública: ${escapeHtml(error.message)}</div>`;return;}galleryRows=(data||[]).filter(c=>currentUserId?true:['approved','dead'].includes(c.status));
  updateCharacterCreationAccess();
  renderGallery();if(document.getElementById('skillsPanel')&&!document.getElementById('skillsPanel').classList.contains('hidden'))renderSkillCatalog();}
-async function openCharacterSheet(id){
+async function openCharacterSheet(id,initialTab='general'){
  const content=document.getElementById('sheetContent');content.innerHTML='<p class="dash-muted">Carregando ficha...</p>';openOverlay('sheetOverlay');
  const c=galleryRows.find(x=>x.id===id);if(!c)return;document.getElementById('sheetTitle').textContent=c.name||'Ficha do personagem';
  const [{data:attrs},{data:skills},{data:items},{data:kleosAccount,error:kleosError},{data:feats,error:featsError}]=await Promise.all([
@@ -3373,6 +3408,7 @@ async function openCharacterSheet(id){
  content.querySelectorAll('[data-character-skill-detail]').forEach(button=>button.addEventListener('click',()=>showCatalogDetail('skill',button.dataset.characterSkillDetail,Number(button.dataset.characterSkillLevel),id)));
  content.querySelectorAll('[data-section]').forEach(x=>{x.style.setProperty('display',x.classList.contains('active')?(['skills','inventory','feats'].includes(x.dataset.section)?'grid':'block'):'none','important');});
  content.querySelectorAll('[data-tab]').forEach(b=>b.addEventListener('click',()=>{content.querySelectorAll('[data-tab]').forEach(x=>x.classList.toggle('active',x===b));content.querySelectorAll('[data-section]').forEach(x=>{const active=x.dataset.section===b.dataset.tab;x.classList.toggle('active',active);x.style.setProperty('display',active?(['skills','inventory','feats'].includes(x.dataset.section)?'grid':'block'):'none','important');});}));
+ const requestedTab=content.querySelector(`[data-tab="${initialTab}"]`);if(requestedTab&&initialTab!=='general')requestedTab.click();
 
 }
 async function loadFeatCharacterOptions(){
@@ -3408,6 +3444,15 @@ document.querySelectorAll('[data-player-target]').forEach(button=>button.addEven
  document.querySelectorAll('[data-player-section]').forEach(x=>x.classList.toggle('hidden',x.dataset.playerSection!==button.dataset.playerTarget));
  if(button.dataset.playerTarget==='character')renderPlayerCharacter();
  if(button.dataset.playerTarget==='attributes')renderPlayerAttributes();
+ if(['skills','inventory'].includes(button.dataset.playerTarget)){
+  const activeCharacter=galleryRows.find(c=>c.owner_id===currentUserId&&c.status==='approved');
+  if(!activeCharacter){
+   alert('É necessário ter um personagem aprovado para consultar '+(button.dataset.playerTarget==='skills'?'as habilidades.':'o inventário.'));
+   document.querySelector('[data-player-target="character"]')?.click();
+   return;
+  }
+  openCharacterSheet(activeCharacter.id,button.dataset.playerTarget);
+ }
 }));
 document.getElementById('playerCreateCharacter')?.addEventListener('click',()=>{if(currentUserRole!=='admin'&&galleryRows.some(c=>c.owner_id===currentUserId&&c.status!=='dead')){updateCharacterCreationAccess();return;}closeOverlay('myPageOverlay');openCreateCharacter();});
 function loadPlayerPage(){
@@ -3423,7 +3468,7 @@ function renderPlayerCharacter(){
  const grid=target.querySelector('.player-character-grid');
  mine.forEach(c=>{
   const card=document.createElement('article');card.className='character-card';card.tabIndex=0;card.setAttribute('role','button');card.setAttribute('aria-label','Abrir ficha de '+(c.name||'personagem'));
-  card.innerHTML=`<div class="character-card-frame">${imageMarkup(c.image_url,c.name)}<div class="character-meta"><h3>${escapeHtml(c.name||'Sem nome')}</h3><p class="character-divine">${[c.divine_parent,c.secondary_origin].filter(Boolean).map(origin=>`<span class="origin-chip">${escapeHtml(displayOriginLabel(origin))}</span>`).join('')||'<span class="origin-chip">Progenitor não informado</span>'}</p></div></div>`;
+  card.innerHTML=`<div class="character-card-frame">${imageMarkup(c.image_url,c.name)}<div class="character-meta"><h3>${escapeHtml(c.name||'Sem nome')}</h3><div class="character-divine origin-chip-list">${[c.divine_parent,c.secondary_origin].filter(Boolean).map(origin=>`<span class="origin-chip">${escapeHtml(displayOriginLabel(origin))}</span>`).join('')||'<span class="origin-chip">Progenitor não informado</span>'}<span class="origin-chip character-status-chip status-${escapeHtml(c.status||'pending')}">${escapeHtml(characterStatusLabel(c.status))}</span></div></div></div>`;
   const open=()=>openCharacterSheet(c.id);
   card.addEventListener('click',open);
   card.addEventListener('keydown',event=>{if(event.key==='Enter'||event.key===' '){event.preventDefault();open();}});
