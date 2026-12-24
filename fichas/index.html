@@ -1917,6 +1917,118 @@ input,select,textarea{
   text-transform:uppercase!important;
 }
 </style>
+<style>
+
+/* V72 — Criar Personagem sem aparência de seleção permanente */
+#myPageOverlay .admin-submenu button[data-player-target="create"],
+#myPageOverlay .admin-submenu button[data-player-target="create"]:not(:disabled),
+#myPageOverlay .admin-submenu button[data-player-target="create"]:not(.active){
+  margin-top:12px!important;
+  border:1px solid transparent!important;
+  background:transparent!important;
+  color:#ead9c5!important;
+  box-shadow:none!important;
+  font-weight:700!important;
+  transform:none!important;
+}
+#myPageOverlay .admin-submenu button[data-player-target="create"]:hover:not(:disabled):not(.active){
+  border-color:#ffffff20!important;
+  background:#ffffff0d!important;
+  color:#fff3df!important;
+}
+#myPageOverlay .admin-submenu button[data-player-target="create"].active{
+  border:1px solid #c49b6b!important;
+  background:linear-gradient(135deg,#60445e,#49354f)!important;
+  color:#fff3df!important;
+  box-shadow:0 3px 8px #39283f20!important;
+}
+#myPageOverlay .player-character-grid{
+  display:grid!important;
+  grid-template-columns:repeat(auto-fill,minmax(210px,260px))!important;
+  justify-content:start!important;
+  gap:17px!important;
+}
+#myPageOverlay .player-character-grid .character-card{
+  width:100%!important;
+  max-width:none!important;
+  min-width:0!important;
+  margin:0!important;
+  padding:0!important;
+  border:0!important;
+  border-radius:15px!important;
+  background:transparent!important;
+  box-shadow:0 5px 15px #39283f12!important;
+  overflow:hidden!important;
+}
+#myPageOverlay .player-character-grid .character-card-frame{
+  display:flex!important;
+  flex-direction:column!important;
+  height:100%!important;
+  border:1px solid #c9aa7d!important;
+  border-radius:15px!important;
+  background:linear-gradient(180deg,#fffaf1,#f2e5d3)!important;
+  box-shadow:0 5px 15px #39283f12,0 1px 2px #39283f0a!important;
+  overflow:hidden!important;
+}
+#myPageOverlay .player-character-grid .character-portrait,
+#myPageOverlay .player-character-grid .character-placeholder{
+  width:100%!important;
+  aspect-ratio:4/5!important;
+  height:auto!important;
+  object-fit:cover!important;
+  object-position:center 25%!important;
+  border:0!important;
+  border-radius:0!important;
+  mask-image:none!important;
+}
+#myPageOverlay .player-character-grid .character-meta{
+  display:flex!important;
+  flex:1 0 auto!important;
+  flex-direction:column!important;
+  align-items:flex-start!important;
+  gap:8px!important;
+  min-height:78px!important;
+  margin:0!important;
+  padding:13px 14px 15px!important;
+  border-top:1px solid #dfc8a7!important;
+  background:linear-gradient(145deg,#fffaf1,#f1e3d1)!important;
+  color:#49364d!important;
+}
+#myPageOverlay .player-character-grid .character-meta h3{
+  width:100%!important;
+  min-height:0!important;
+  margin:0!important;
+  color:#49364d!important;
+  font:700 13px/1.3 Cinzel,Georgia,serif!important;
+  letter-spacing:.15px!important;
+  text-shadow:none!important;
+}
+#myPageOverlay .player-character-grid .character-meta h3:after{display:none!important}
+#myPageOverlay .player-character-grid .character-divine{
+  display:flex!important;
+  flex-wrap:wrap!important;
+  align-items:center!important;
+  gap:5px!important;
+  margin:0!important;
+  color:inherit!important;
+}
+#myPageOverlay .player-character-grid .origin-chip{
+  display:inline-flex!important;
+  align-items:center!important;
+  min-height:24px!important;
+  padding:4px 8px!important;
+  border:1px solid #d3b98f!important;
+  border-radius:6px!important;
+  background:#eadbc3!important;
+  color:#654c5c!important;
+  font:700 9px/1.2 Inter,sans-serif!important;
+  letter-spacing:.55px!important;
+  text-transform:uppercase!important;
+}
+@media(max-width:760px){
+ #myPageOverlay .player-character-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:12px!important}
+}
+</style>
 </head>
 <body>
 <div class="shell">
@@ -3311,7 +3423,7 @@ function renderPlayerCharacter(){
  const grid=target.querySelector('.player-character-grid');
  mine.forEach(c=>{
   const card=document.createElement('article');card.className='character-card';card.tabIndex=0;card.setAttribute('role','button');card.setAttribute('aria-label','Abrir ficha de '+(c.name||'personagem'));
-  card.innerHTML=`<div class="character-card-frame">${imageMarkup(c.image_url,c.name)}<div class="character-meta"><h3>${escapeHtml(c.name||'Sem nome')}</h3><div class="character-divine origin-chip-list"><span class="origin-chip">${escapeHtml(c.divine_parent||'Progenitor não informado')}</span>${c.secondary_origin?`<span class="origin-chip">${escapeHtml(c.secondary_origin==='Caçadora de Ártemis'?'Ártemis':c.secondary_origin)}</span>`:''}</div></div></div>`;
+  card.innerHTML=`<div class="character-card-frame">${imageMarkup(c.image_url,c.name)}<div class="character-meta"><h3>${escapeHtml(c.name||'Sem nome')}</h3><p class="character-divine">${[c.divine_parent,c.secondary_origin].filter(Boolean).map(origin=>`<span class="origin-chip">${escapeHtml(displayOriginLabel(origin))}</span>`).join('')||'<span class="origin-chip">Progenitor não informado</span>'}</p></div></div>`;
   const open=()=>openCharacterSheet(c.id);
   card.addEventListener('click',open);
   card.addEventListener('keydown',event=>{if(event.key==='Enter'||event.key===' '){event.preventDefault();open();}});
