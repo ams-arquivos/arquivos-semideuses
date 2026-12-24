@@ -3153,7 +3153,7 @@ async function purchaseSkill(skillId,characterIdOverride=null) {
 document.getElementById('skillsSearch')?.addEventListener('input',()=>{publicSkillPage=1;renderSkillCatalog();});
 function populateSkillDivinityFilter(){
  const select=document.getElementById('skillsDivinityFilter');if(!select)return;
- const values=[...new Set(skillCatalogRows.flatMap(x=>x.allowed_divinities||[]))].sort((a,b)=>a.localeCompare(b,'pt-BR',{sensitivity:'base'}));
+ const values=[...new Set([...skillCatalogRows.flatMap(x=>x.allowed_divinities||[]),'Asclépio'])].sort((a,b)=>a.localeCompare(b,'pt-BR',{sensitivity:'base'}));
  select.innerHTML='<option value="all">Todas</option><option value="__free__">Livres</option>'+values.map(v=>`<option value="${escapeHtml(v)}">${escapeHtml(v)}</option>`).join('');
 }
 document.getElementById('skillsCategoryFilter')?.addEventListener('change',e=>{skillCatalogFilter=e.target.value;publicSkillPage=1;renderSkillCatalog();});
@@ -3274,7 +3274,7 @@ document.getElementById('adminItemForm')?.addEventListener('submit',async e=>{
 
 
 // Requisitos estruturados por nível e catálogo global de itens.
-const divineParentOptions=['Zeus','Poseidon','Deméter','Ares','Atena','Apolo','Caçadora de Ártemis','Hefesto','Afrodite','Hermes','Dionísio','Hades','Íris','Hipnos','Niké','Nêmesis','Hebe','Tique','Hécate','Sátiro','Náiade','Nébula','Melíade'];
+const divineParentOptions=['Zeus','Poseidon','Deméter','Ares','Atena','Apolo','Asclépio','Caçadora de Ártemis','Hefesto','Afrodite','Hermes','Dionísio','Hades','Íris','Hipnos','Niké','Nêmesis','Hebe','Tique','Hécate','Sátiro','Náiade','Nébula','Melíade'];
 let skillRequirementRows=[], inventoryCatalog=[];
 function initAdminDivinityOptions(){
  const el=document.getElementById('adminSkillDivinityOptions');if(!el)return;
@@ -3861,6 +3861,7 @@ const DIVINE_PARENT_OPTIONS = [
   'Ares',
   'Atena',
   'Apolo',
+  'Asclépio',
   'Hefesto',
   'Afrodite',
   'Hermes',
