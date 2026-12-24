@@ -2064,6 +2064,40 @@ input,select,textarea{
  opacity:.45!important;cursor:not-allowed!important;filter:grayscale(.35)!important;
 }
 </style>
+<style>
+/* V74 — menu Minha Página sem espaçamento artificial */
+#myPageOverlay .admin-workspace,
+#myPageOverlay .admin-submenu{
+  align-content:start!important;
+}
+#myPageOverlay .admin-submenu{
+  display:flex!important;
+  flex-direction:column!important;
+  justify-content:flex-start!important;
+  gap:7px!important;
+  height:auto!important;
+  min-height:0!important;
+  padding-bottom:16px!important;
+}
+#myPageOverlay .admin-submenu button{
+  flex:0 0 auto!important;
+  width:100%!important;
+  margin:0!important;
+}
+#myPageOverlay .admin-submenu button[data-player-target="create"]{
+  margin:0!important;
+  order:5!important;
+}
+
+/* A ficha aberta a partir de Minha Página deve ficar acima do próprio painel. */
+#myPageOverlay{z-index:240!important}
+#sheetOverlay{
+  position:fixed!important;
+  z-index:500!important;
+  isolation:isolate!important;
+}
+#sheetOverlay.open{z-index:500!important}
+</style>
 </head>
 <body>
 <div class="shell">
