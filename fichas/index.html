@@ -599,6 +599,35 @@ a{color:inherit;text-decoration:none}button,input{font:inherit}.shell{width:min(
 .attribute-level-detail p{margin:6px 0 0;color:#6f6066;font-size:10px;line-height:1.6}
 .attribute-purchase-card .attribute-next{min-height:0}
 @media(max-width:600px){.attribute-current-description{min-height:0}.attribute-level-detail-head{align-items:flex-start;flex-direction:column;gap:3px}}
+
+/* V97 — Histórico de evolução individual dos atributos */
+.attribute-evolution-history{margin-top:26px;padding:20px;border:1px solid #dfcbb5;border-radius:14px;background:linear-gradient(145deg,#fffaf2,#f6ecdf)}
+.attribute-evolution-history-head{display:flex;align-items:flex-end;justify-content:space-between;gap:15px;margin-bottom:16px}
+.attribute-history-kicker{color:#a17a55;font-size:9px;font-weight:800;letter-spacing:1.5px;text-transform:uppercase}
+.attribute-evolution-history-head h3{margin:4px 0;color:#49364d;font:600 17px Cinzel,Georgia,serif}
+.attribute-evolution-history-head p{margin:0;color:#786a6d;font-size:11px;line-height:1.6}
+.attribute-history-count{flex:0 0 auto;padding:6px 10px;border:1px solid #dfc9aa;border-radius:20px;background:#fff8ec;color:#785a43;font-size:10px;font-weight:800}
+.attribute-evolution-history-list{display:grid;gap:0}
+.attribute-history-entry{position:relative;display:flex;gap:12px;padding:13px 0;border-bottom:1px solid #e7d9c8}
+.attribute-history-entry:last-child{border-bottom:0;padding-bottom:2px}
+.attribute-history-marker{flex:0 0 9px;width:9px;height:9px;margin:5px 0 0;border:2px solid #fff8ec;border-radius:50%;background:#b58b59;box-shadow:0 0 0 1px #b58b59}
+.attribute-history-entry-main{flex:1;min-width:0}
+.attribute-history-entry-top{display:flex;align-items:baseline;justify-content:space-between;gap:12px}
+.attribute-history-entry-top strong{color:#49364d;font:600 13px Cinzel,Georgia,serif}
+.attribute-history-entry-top time{color:#8a7b7c;font-size:10px;text-align:right}
+.attribute-history-level-change{display:flex;align-items:center;gap:8px;margin-top:8px;color:#897a78;font-size:11px}
+.attribute-history-level-change b{color:#b58b59;font-size:14px}
+.attribute-history-new-level{color:#76523f;font-weight:800}
+.attribute-history-entry-foot{display:flex;justify-content:space-between;gap:10px;margin-top:7px;color:#918184;font-size:10px}
+.attribute-history-entry-foot strong{color:#8c6249;font-size:10px}
+.attribute-history-reason{margin:7px 0 0;color:#786a6d;font-size:10px;line-height:1.55}
+.attribute-history-empty{padding:24px 12px;text-align:center;color:#77696b}
+.attribute-history-empty>span{display:block;margin-bottom:7px;color:#b58b59;font-size:19px}
+.attribute-history-empty strong{color:#49364d;font:600 12px Cinzel,Georgia,serif}
+.attribute-history-empty p{margin:6px 0 0;font-size:10px}
+@media(max-width:600px){.attribute-evolution-history{padding:15px}.attribute-evolution-history-head{align-items:flex-start}.attribute-history-entry-top{align-items:flex-start;flex-direction:column;gap:4px}.attribute-history-entry-foot{align-items:flex-start;flex-direction:column;gap:4px}}
+@media(prefers-reduced-motion:reduce){.attribute-history-marker{transition:none}}
+
 </style>
 <style>
 
@@ -3674,12 +3703,14 @@ async function renderAttributePurchaseCards(){
  const characterId=attributePurchaseCharacter?.id;
  if(!characterId)return;
  grid.innerHTML='<p class="dash-muted">Atualizando níveis...</p>';
- const [{data:attributes,error:attributeError},{data:account,error:accountError}]=await Promise.all([
+ const [{data:attributes,error:attributeError},{data:account,error:accountError},{data:history,error:historyError}]=await Promise.all([
   supabaseClient.from('character_attributes').select('attribute_code,level').eq('character_id',characterId),
-  supabaseClient.from('kleos_accounts').select('available_balance,total_balance').eq('character_id',characterId).maybeSingle()
+  supabaseClient.from('kleos_accounts').select('available_balance,total_balance').eq('character_id',characterId).maybeSingle(),
+  supabaseClient.from('character_activity_log').select('event_type,title,description,kleos_delta,details,created_at').eq('character_id',characterId).in('event_type',['attribute_upgrade','admin_attribute_change']).order('created_at',{ascending:false}).limit(100)
  ]);
  if(attributeError){grid.textContent='Não foi possível carregar os atributos: '+attributeError.message;return;}
  if(accountError){grid.textContent='Não foi possível carregar o saldo de Kleos: '+accountError.message;return;}
+ renderAttributeEvolutionHistory(history||[],historyError);
  const levels=Object.fromEntries((attributes||[]).map(a=>[a.attribute_code,Number(a.level)]));
  const balance=Number(account?.available_balance||0);
  document.getElementById('attributeBalance').textContent=`Saldo disponível: ${balance.toLocaleString('pt-BR')} Kleos`;
@@ -3721,6 +3752,26 @@ async function renderAttributePurchaseCards(){
   card.append(heading,bars,currentDescription,detailsButton,details,nextText,button);grid.append(card);
  });
 }
+
+function renderAttributeEvolutionHistory(events,error){
+ const list=document.getElementById('attributeEvolutionHistoryList');
+ const count=document.getElementById('attributeHistoryCount');
+ if(!list)return;
+ if(error){list.innerHTML='<p class="dash-muted">Não foi possível carregar o histórico de evolução.</p>';if(count)count.textContent='Indisponível';return;}
+ const rows=(events||[]).filter(event=>event.details&&event.details.attribute);
+ if(count)count.textContent=`${rows.length} ${rows.length===1?'registro':'registros'}`;
+ if(!rows.length){list.innerHTML='<div class="attribute-history-empty"><span aria-hidden="true">✧</span><strong>Nenhuma evolução registrada</strong><p>Quando este personagem aprimorar um atributo, os registros aparecerão aqui.</p></div>';return;}
+ const labels={FOR:'Força',VEL:'Velocidade',AGI:'Agilidade',RES:'Resistência',INT:'Inteligência',PER:'Percepção',POD:'Poder'};
+ list.innerHTML=rows.map(event=>{
+  const d=event.details||{};const code=String(d.attribute||'').toUpperCase();
+  const previous=d.previous_level??'—';const next=d.new_level??'—';
+  const cost=Number(d.cost??Math.abs(Number(event.kleos_delta||0)));
+  const date=event.created_at?new Date(event.created_at).toLocaleString('pt-BR',{dateStyle:'medium',timeStyle:'short'}):'Data não informada';
+  const admin=event.event_type==='admin_attribute_change';
+  return `<article class="attribute-history-entry"><span class="attribute-history-marker" aria-hidden="true"></span><div class="attribute-history-entry-main"><div class="attribute-history-entry-top"><strong>${escapeHtml(labels[code]||code||'Atributo')}</strong><time>${escapeHtml(date)}</time></div><div class="attribute-history-level-change"><span>Nível ${escapeHtml(previous)}</span><b aria-hidden="true">→</b><span class="attribute-history-new-level">Nível ${escapeHtml(next)}</span></div><div class="attribute-history-entry-foot"><span>${admin?'Alteração administrativa':'Evolução adquirida'}</span>${Number.isFinite(cost)&&cost>0?`<strong>−${cost.toLocaleString('pt-BR')} Kleos</strong>`:''}</div>${admin&&event.description?`<p class="attribute-history-reason">${escapeHtml(event.description)}</p>`:''}</div></article>`;
+ }).join('');
+}
+
 async function purchaseAttribute(characterId,code,button){
  if(!confirm(`Confirmar evolução de ${ATTRIBUTE_LABELS[code]}? O custo será consultado e descontado pelo banco de dados.`))return;
  button.disabled=true;button.textContent='Processando...';
@@ -3980,6 +4031,10 @@ async function renderPlayerAttributes(){
     <div class="attribute-balance" id="attributeBalance">Saldo disponível: — Kleos</div>
    </div>
    <div id="attributePurchaseGrid" class="attribute-purchase-grid"><p class="dash-muted">Carregando atributos...</p></div>
+   <section class="attribute-evolution-history" aria-labelledby="attributeEvolutionHistoryTitle">
+    <div class="attribute-evolution-history-head"><div><span class="attribute-history-kicker">Trajetória do semideus</span><h3 id="attributeEvolutionHistoryTitle">Histórico de evolução</h3><p>Consulte quando cada atributo evoluiu e quantos Kleos foram investidos.</p></div><span class="attribute-history-count" id="attributeHistoryCount">Carregando...</span></div>
+    <div id="attributeEvolutionHistoryList" class="attribute-evolution-history-list"><p class="dash-muted">Carregando histórico...</p></div>
+   </section>
    <div id="attributePurchaseStatus" class="dash-status" role="status" aria-live="polite"></div>
   </div>`;
  await loadAttributePurchasePanel();
