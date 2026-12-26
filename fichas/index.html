@@ -2626,7 +2626,7 @@ input,select,textarea{
   <section class="panel" id="galleryPanel">
     <div class="panel-line"></div><div class="content">
       <div class="section-head"><div><div class="kicker">Acampamento Meio-Sangue</div><h2 id="galleryTitle">Galeria de semideuses</h2><p id="galleryDescription">Conheça os personagens aprovados e suas jornadas.</p></div></div>
-      <div class="gallery-tools"><input id="gallerySearch" type="search" placeholder="Pesquisar personagem..." aria-label="Pesquisar personagem"><select id="gallerySort" class="gallery-sort" aria-label="Organizar fichas"><option value="kleos">Maior quantidade de Kleos</option><option value="alphabetical">Ordem alfabética</option></select><span class="dash-muted" id="galleryCount"></span></div>
+      <div class="gallery-tools"><input id="gallerySearch" type="search" placeholder="Pesquisar personagem..." aria-label="Pesquisar personagem"><select id="gallerySort" class="gallery-sort" aria-label="Organizar fichas"><option value="alphabetical" selected>Ordem alfabética</option><option value="kleos">Ranking de Kleos</option></select><span class="dash-muted" id="galleryCount"></span></div>
       <div class="catalog-scrollbox gallery-scrollbox"><div class="gallery-grid" id="characterGallery"><div class="gallery-empty">Carregando personagens...</div></div></div>
       <div class="gallery-pagination"><button class="btn btn-outline" id="galleryPrev" type="button">Anterior</button><span id="galleryPage">Página 1</span><button class="btn btn-outline" id="galleryNext" type="button">Próxima</button></div>
     </div>
@@ -3952,7 +3952,7 @@ function renderGallery(){
  if(galleryMode==='mine') rows=rows.filter(c=>c.owner_id===currentUserId);
  else if(currentUserRole==='admin') rows=rows.filter(c=>['approved','dead','pending','draft'].includes(c.status));
  else rows=rows.filter(c=>['approved','dead'].includes(c.status));
- const sortMode=document.getElementById('gallerySort')?.value||'kleos';
+ const sortMode=document.getElementById('gallerySort')?.value||'alphabetical';
  if(sortMode==='kleos') rows.sort((a,b)=>Number(b.kleos_total||0)-Number(a.kleos_total||0)||(a.name||'').localeCompare(b.name||'','pt-BR',{sensitivity:'base'}));
  else rows.sort((a,b)=>(a.name||'').localeCompare(b.name||'','pt-BR',{sensitivity:'base'}));
  document.getElementById('galleryTitle').textContent=galleryMode==='mine'?'Meus personagens':'Galeria de semideuses';
