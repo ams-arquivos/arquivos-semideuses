@@ -599,10 +599,37 @@ body:before{content:"";position:fixed;inset:0;z-index:-1;background:linear-gradi
   .toggle { padding: 11px; gap: 5px; }
   .pantheon { padding: 8px; }
   .pantheon svg { width: 25px; height: 25px; }
-  .drawer { width: min(310px, 88vw); padding: 20px 16px max(18px, env(safe-area-inset-bottom)); overflow-y: auto; overscroll-behavior: contain; }
-  .drawer-brand { margin: 12px 0 22px; }
-  .drawer nav { gap: 5px; }
-  .drawer .nav-link { min-height: 45px; padding: 11px 12px; font-size: 14px; }
+  /* Menu mobile: painel compacto que entra pela direita */
+  .drawer {
+    inset: max(12px, env(safe-area-inset-top)) 0 max(12px, env(safe-area-inset-bottom)) auto;
+    width: min(270px, 76vw);
+    max-height: calc(100dvh - 24px);
+    padding: 15px 13px 14px;
+    border-right: 0;
+    border-left: 1px solid #d6a66d;
+    border-radius: 16px 0 0 16px;
+    box-shadow: -16px 0 45px #100c1e66;
+    transform: translateX(105%);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+  }
+  .drawer.open { transform: translateX(0); }
+  .drawer-close { flex: 0 0 auto; }
+  .drawer-brand { flex: 0 0 auto; margin: 7px 0 14px; }
+  .drawer nav {
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow-y: auto;
+    overflow-x: hidden;
+    overscroll-behavior: contain;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: thin;
+    padding: 2px 3px 10px 0;
+    gap: 5px;
+  }
+  .drawer .nav-link { flex: 0 0 auto; min-height: 43px; padding: 10px 10px; font-size: 13px; }
+  .drawer-foot { flex: 0 0 auto; margin-top: 8px; padding-top: 12px; font-size: 8px; letter-spacing: 1.4px; }
   .hero { min-height: 190px; padding: 72px 8px 18px; }
   .site-title-art { width: min(88vw, 470px); max-height: 118px; }
   .panel { width: 100%; border-radius: 12px; }
