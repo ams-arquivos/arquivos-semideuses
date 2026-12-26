@@ -56,7 +56,9 @@ a{color:inherit;text-decoration:none}button,input{font:inherit}.shell{width:min(
 .portal-nav button.active::before,.portal-nav button:hover::before{color:#49364d}
 .portal-nav .nav-spacer{display:none}
 .gallery-tools{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:18px}
-.gallery-tools input{flex:1;min-width:190px;padding:12px 14px;border:1px solid var(--line);border-radius:10px;background:#fff;font:13px Inter}
+.gallery-tools input{flex:1 1 220px;min-width:150px;max-width:420px;padding:12px 14px;border:1px solid var(--line);border-radius:10px;background:#fff;font:13px Inter}
+.gallery-sort{flex:0 0 205px;min-width:175px;padding:12px 13px;border:1px solid var(--line);border-radius:10px;background:#fff;color:#49364d;font:600 12px Inter;cursor:pointer}
+@media(max-width:600px){.gallery-tools{display:grid;grid-template-columns:minmax(0,1fr) minmax(145px, .85fr)}.gallery-tools input,.gallery-sort{width:100%;min-width:0;max-width:none}.gallery-tools #galleryCount{grid-column:1/-1}}
 .gallery-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:17px}
 .character-card{border:1px solid var(--line);border-radius:14px;overflow:hidden;background:#fff;cursor:pointer;transition:.2s;min-width:0}
 .character-card:hover{transform:translateY(-3px);box-shadow:0 12px 28px #3829431c;border-color:#c49a70}
@@ -2624,7 +2626,7 @@ input,select,textarea{
   <section class="panel" id="galleryPanel">
     <div class="panel-line"></div><div class="content">
       <div class="section-head"><div><div class="kicker">Acampamento Meio-Sangue</div><h2 id="galleryTitle">Galeria de semideuses</h2><p id="galleryDescription">Conheça os personagens aprovados e suas jornadas.</p></div></div>
-      <div class="gallery-tools"><input id="gallerySearch" type="search" placeholder="Pesquisar personagem..." aria-label="Pesquisar personagem"><span class="dash-muted" id="galleryCount"></span></div>
+      <div class="gallery-tools"><input id="gallerySearch" type="search" placeholder="Pesquisar personagem..." aria-label="Pesquisar personagem"><select id="gallerySort" class="gallery-sort" aria-label="Organizar fichas"><option value="kleos">Maior quantidade de Kleos</option><option value="alphabetical">Ordem alfabética</option></select><span class="dash-muted" id="galleryCount"></span></div>
       <div class="catalog-scrollbox gallery-scrollbox"><div class="gallery-grid" id="characterGallery"><div class="gallery-empty">Carregando personagens...</div></div></div>
       <div class="gallery-pagination"><button class="btn btn-outline" id="galleryPrev" type="button">Anterior</button><span id="galleryPage">Página 1</span><button class="btn btn-outline" id="galleryNext" type="button">Próxima</button></div>
     </div>
@@ -3937,6 +3939,7 @@ async function purchaseAttribute(characterId,code,button){
 }
 document.querySelectorAll('#portalNav [data-view]').forEach(b=>b.addEventListener('click',()=>{galleryMode=b.dataset.view;galleryPageIndex=0;document.querySelectorAll('#portalNav [data-view]').forEach(x=>x.classList.toggle('active',x===b));document.getElementById('galleryPanel').classList.toggle('hidden',!['gallery','mine'].includes(galleryMode));document.getElementById('skillsPanel').classList.toggle('hidden',galleryMode!=='skills');document.getElementById('itemsPanel').classList.toggle('hidden',galleryMode!=='items');if(galleryMode==='skills')loadSkillCatalog();else if(galleryMode==='items')loadPublicItemCatalog();else if(galleryMode==='attributes')loadAttributePurchasePanel();else renderGallery();}));
 document.getElementById('gallerySearch').addEventListener('input',()=>{galleryPageIndex=0;renderGallery()});
+document.getElementById('gallerySort').addEventListener('change',()=>{galleryPageIndex=0;renderGallery()});
 document.getElementById('galleryPrev').addEventListener('click',()=>{galleryPageIndex=Math.max(0,galleryPageIndex-1);renderGallery()});
 document.getElementById('galleryNext').addEventListener('click',()=>{galleryPageIndex++;renderGallery()});
 function imageMarkup(url,name){return url?`<img class="character-portrait" src="${escapeHtml(url)}" alt="Retrato de ${escapeHtml(name)}" loading="lazy">`:`<div class="character-placeholder">✦</div>`}
@@ -3949,7 +3952,9 @@ function renderGallery(){
  if(galleryMode==='mine') rows=rows.filter(c=>c.owner_id===currentUserId);
  else if(currentUserRole==='admin') rows=rows.filter(c=>['approved','dead','pending','draft'].includes(c.status));
  else rows=rows.filter(c=>['approved','dead'].includes(c.status));
- rows.sort((a,b)=>(a.name||'').localeCompare(b.name||'','pt-BR',{sensitivity:'base'}));
+ const sortMode=document.getElementById('gallerySort')?.value||'kleos';
+ if(sortMode==='kleos') rows.sort((a,b)=>Number(b.kleos_total||0)-Number(a.kleos_total||0)||(a.name||'').localeCompare(b.name||'','pt-BR',{sensitivity:'base'}));
+ else rows.sort((a,b)=>(a.name||'').localeCompare(b.name||'','pt-BR',{sensitivity:'base'}));
  document.getElementById('galleryTitle').textContent=galleryMode==='mine'?'Meus personagens':'Galeria de semideuses';
  document.getElementById('galleryDescription').textContent=galleryMode==='mine'?'Acompanhe suas fichas e seus respectivos status.':'Conheça os personagens e suas jornadas.';
  document.getElementById('galleryCount').textContent=rows.length+' personagem(ns)';
@@ -3984,7 +3989,12 @@ function updateCharacterCreationAccess(){
  const createSection=document.querySelector('[data-player-section="create"]');
  if(createSection){createSection.classList.toggle('creation-locked',hasActiveCharacter);}
 }
-async function loadGallery(){const {data,error}=await supabaseClient.from('characters').select('id,owner_id,name,divine_parent,secondary_origin,image_url,status,history,age,birth_city,birth_country,alignment,fatal_flaw,necklace_beads_count').order('name',{ascending:true});if(error){document.getElementById('characterGallery').innerHTML=`<div class="gallery-empty">Não foi possível carregar a galeria pública: ${escapeHtml(error.message)}</div>`;return;}galleryRows=(data||[]).filter(c=>currentUserId?true:['approved','dead'].includes(c.status));
+async function loadGallery(){const {data,error}=await supabaseClient.from('characters').select('id,owner_id,name,divine_parent,secondary_origin,image_url,status,history,age,birth_city,birth_country,alignment,fatal_flaw,necklace_beads_count').order('name',{ascending:true});if(error){document.getElementById('characterGallery').innerHTML=`<div class="gallery-empty">Não foi possível carregar a galeria pública: ${escapeHtml(error.message)}</div>`;return;}
+ const loadedCharacters=(data||[]).filter(c=>currentUserId?true:['approved','dead'].includes(c.status));
+ const characterIds=loadedCharacters.map(c=>c.id);
+ let kleosByCharacter=new Map();
+ if(characterIds.length){const {data:accounts}=await supabaseClient.from('kleos_accounts').select('character_id,total_balance').in('character_id',characterIds);(accounts||[]).forEach(account=>kleosByCharacter.set(account.character_id,Number(account.total_balance||0)));}
+ galleryRows=loadedCharacters.map(c=>({...c,kleos_total:kleosByCharacter.get(c.id)||0}));
  updateCharacterCreationAccess();
  renderGallery();if(document.getElementById('skillsPanel')&&!document.getElementById('skillsPanel').classList.contains('hidden'))renderSkillCatalog();}
 async function openCharacterSheet(id,initialTab='general'){
