@@ -599,17 +599,17 @@ body:before{content:"";position:fixed;inset:0;z-index:-1;background:linear-gradi
   .toggle { padding: 11px; gap: 5px; }
   .pantheon { padding: 8px; }
   .pantheon svg { width: 25px; height: 25px; }
-  /* Menu mobile: painel compacto que entra pela direita */
+  /* Menu mobile: painel compacto que entra pela esquerda, junto ao botão */
   .drawer {
-    inset: max(12px, env(safe-area-inset-top)) 0 max(12px, env(safe-area-inset-bottom)) auto;
+    inset: max(12px, env(safe-area-inset-top)) auto max(12px, env(safe-area-inset-bottom)) 0;
     width: min(270px, 76vw);
     max-height: calc(100dvh - 24px);
     padding: 15px 13px 14px;
-    border-right: 0;
-    border-left: 1px solid #d6a66d;
-    border-radius: 16px 0 0 16px;
-    box-shadow: -16px 0 45px #100c1e66;
-    transform: translateX(105%);
+    border-left: 0;
+    border-right: 1px solid #d6a66d;
+    border-radius: 0 16px 16px 0;
+    box-shadow: 16px 0 45px #100c1e66;
+    transform: translateX(-105%);
     overflow: hidden;
     display: flex;
     flex-direction: column;
