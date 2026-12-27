@@ -4254,7 +4254,7 @@ async function deleteCharacterAsAdmin(character){
  await loadGallery();
  alert(data?.message||'Personagem excluído com sucesso.');
 }
-function setWizardStep(step){wizardStep=Math.max(0,Math.min(3,step));document.querySelectorAll('.wizard-step').forEach(s=>s.classList.toggle('hidden',Number(s.dataset.step)!==wizardStep));document.querySelectorAll('#wizardProgress span').forEach((s,i)=>s.classList.toggle('done',i<=wizardStep));document.getElementById('wizardBack').disabled=wizardStep===0;document.getElementById('wizardNext').textContent=wizardStep===3?((adminEditingCharacter||editingStatus==='approved')?'Salvar alterações':'Enviar ficha'):'Continuar';if(wizardStep===3)renderCharacterReview();}
+function setWizardStep(step){wizardStep=Math.max(0,Math.min(3,step));if(wizardStep===1){const parentSelect=document.getElementById('charParent');const selectedParent=parentSelect?.value||'';populateDivineParentOptions(selectedParent);}document.querySelectorAll('.wizard-step').forEach(s=>s.classList.toggle('hidden',Number(s.dataset.step)!==wizardStep));document.querySelectorAll('#wizardProgress span').forEach((s,i)=>s.classList.toggle('done',i<=wizardStep));document.getElementById('wizardBack').disabled=wizardStep===0;document.getElementById('wizardNext').textContent=wizardStep===3?((adminEditingCharacter||editingStatus==='approved')?'Salvar alterações':'Enviar ficha'):'Continuar';if(wizardStep===3)renderCharacterReview();}
 function renderCharacterReview(){const fields=[['Nome',charName.value],['Idade',charAge.value],['Cidade',charCity.value],['País',charCountry.value],['Alinhamento',charAlignment.value],['Progenitor divino',charParent.value],['Falha fatal',charFlaw.value],['Contas',charBeads.value],['Imagem',charImageMode.value==='url'?charImageUrl.value:(charImageFile.files[0]?.name||'Arquivo não selecionado')],['História',charHistory.value||'Não informada']];document.getElementById('characterReview').innerHTML=fields.map(([k,v])=>`<div><strong>${escapeHtml(k)}:</strong> ${escapeHtml(v||'—')}</div>`).join('');}
 // Criação e edição integradas aos RPCs; os dados sensíveis continuam validados no banco.
 let editingCharacterId = null;
@@ -4320,7 +4320,7 @@ function restoreWizardDraft(){
     if(!d) return;
     charName.value=d.name||'';charAge.value=d.age||'';charCity.value=d.city||'';
     charCountry.value=d.country||'';charAlignment.value=d.alignment||'';
-    charParent.value=d.parent||'';byId('charSecondaryOrigin').value=d.secondaryOrigin||'';charFlaw.value=d.flaw||'';
+    populateDivineParentOptions(d.parent||'');byId('charSecondaryOrigin').value=d.secondaryOrigin||'';charFlaw.value=d.flaw||'';
     charBeads.value=d.beads??'0';charHistory.value=d.history||'';
     charImageMode.value=d.imageMode||'upload';charImageUrl.value=d.imageUrl||'';
     editingCharacterId=d.id||null;editingStatus=d.status||'draft';
@@ -4398,6 +4398,7 @@ function loadCharacterIntoWizard(c,{adminEdit=false}={}){
 
 function openCreateCharacter(){
   if(!currentUserId){openModal();return;}
+  populateDivineParentOptions(charParent.value||'');
   // Administradores sempre iniciam uma ficha inteiramente vazia; não restaurar rascunhos
   // locais nem identificadores de personagens anteriores.
   resetWizard();
