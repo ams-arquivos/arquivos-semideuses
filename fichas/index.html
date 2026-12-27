@@ -2601,7 +2601,35 @@ input,select,textarea{
 .gallery-review-badge.draft{background:#55445f;color:#f6eaff}
 .character-card-frame{position:relative}
 @media(max-width:520px){.gallery-review-badge{top:6px;left:6px;padding:5px 6px;font-size:8px;letter-spacing:.2px}}
-</style>\n</head>
+</style>\n<style>
+
+/* Administração: hierarquia visual e formulários guiados */
+.admin-editor-section{margin:18px 0;padding:17px;border:1px solid rgba(177,139,97,.25);border-radius:13px;background:linear-gradient(135deg,rgba(255,249,239,.035),rgba(177,139,97,.025))}
+.admin-editor-heading{display:flex;align-items:flex-start;gap:12px;margin-bottom:14px}
+.admin-editor-heading h4{margin:0 0 4px;font-size:15px;color:var(--text,#f3e7d5)}
+.admin-editor-heading p{margin:0;color:var(--muted,#b9aa98);font-size:12px;line-height:1.55}
+.admin-step{display:grid;place-items:center;flex:0 0 28px;width:28px;height:28px;border-radius:50%;background:rgba(177,139,97,.18);border:1px solid rgba(177,139,97,.42);color:#d8b783;font-size:11px;font-weight:800}
+.admin-form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.admin-form-grid-two{grid-template-columns:repeat(2,minmax(0,1fr))}
+.admin-help-note{margin:12px 0;padding:12px 14px;border-left:3px solid #b18b61;border-radius:7px;background:rgba(177,139,97,.09);color:var(--muted,#c7b9a7);font-size:12px;line-height:1.6}
+.admin-dynamic-list{display:grid;gap:10px;margin:12px 0}
+.admin-dynamic-row{padding:13px;border:1px solid rgba(177,139,97,.25);border-radius:10px;background:rgba(0,0,0,.12)}
+.admin-dynamic-row-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:10px}
+.admin-dynamic-row-head strong{font-size:13px;color:var(--text,#f3e7d5)}
+.admin-dynamic-row .remove-admin-row{border:0;background:transparent;color:#d6a18e;font-size:12px;cursor:pointer}
+.admin-modifier-limit{font-size:11px;color:var(--muted,#b9aa98)}
+.catalog-level-modifiers{margin-top:10px}
+.catalog-level-modifiers>small{display:block;margin-bottom:6px;color:#c8b18f;font-size:10px;text-transform:uppercase;letter-spacing:.06em}
+.catalog-level-modifiers>div{display:flex;flex-wrap:wrap;gap:5px}
+.level-modifier-chip{display:inline-flex;flex-wrap:wrap;gap:3px;padding:5px 8px;border-radius:7px;font-size:11px}
+.level-modifier-chip.positive{background:rgba(70,133,91,.16);color:#a8d5ae;border:1px solid rgba(70,133,91,.35)}
+.level-modifier-chip.negative{background:rgba(165,75,75,.16);color:#e5aaaa;border:1px solid rgba(165,75,75,.35)}
+.level-modifier-chip small{opacity:.8}
+.attribute-effective-meta{display:block;grid-column:1/-1;color:var(--muted,#b9aa98);font-size:10px;margin-top:-3px}
+@media(max-width:680px){.admin-editor-section{padding:12px;margin:13px 0}.admin-form-grid,.admin-form-grid-two{grid-template-columns:1fr}.admin-dynamic-row-head{align-items:flex-start}}
+
+</style>
+</head>
 <body>
 <div class="shell">
   <header class="topbar">
@@ -2737,15 +2765,16 @@ input,select,textarea{
 </form><div id="adminGrantSkillStatus" class="dash-status" aria-live="polite"></div>
 </section>
 <section class="dash-card admin-section" data-admin-section="skill" id="adminSkillManagement">
-<h3>Gerenciar habilidades</h3>
+<h3>Gerenciar habilidades</h3><div class="admin-help-note">Fluxo recomendado: identifique a habilidade → configure descrições e custos → defina requisitos → adicione modificadores → salve. Para alterar uma habilidade existente, selecione-a no campo de edição abaixo.</div>
 <p class="dash-muted">Cadastre a habilidade, defina os progenitores permitidos e configure os requisitos específicos de cada nível.</p>
-<form id="adminSkillForm" class="dash-form">
+<form id="adminSkillForm" class="dash-form admin-skill-form">
+<div class="admin-editor-section"><div class="admin-editor-heading"><span class="admin-step">01</span><div><h4>Identificação e natureza</h4><p>Defina o nome, a categoria e o tipo de funcionamento da habilidade.</p></div></div><div class="admin-form-grid admin-form-grid-two">
 <input id="adminSkillId" type="hidden">
 <label for="adminSkillType">Natureza da habilidade</label><select id="adminSkillType"><option value="active">Ativa</option><option value="passive">Passiva</option></select>
 <label for="adminSkillName">Nome</label><input id="adminSkillName" required maxlength="120">
 <label for="adminSkillCategory">Categoria</label><select id="adminSkillCategory"><option value="innate">Inata</option><option value="common">Comum</option><option value="rare">Rara</option></select>
-<label for="adminSkillDescription">Descrição principal</label><textarea id="adminSkillDescription" required></textarea><div class="level-descriptions-editor"><h4>Descrição de cada nível</h4><p class="dash-muted">Descreva o que a habilidade permite em cada nível.</p><div id="adminSkillLevelDescriptions" class="level-description-fields"></div></div>
-<div class="divinity-picker"><strong>Progenitores permitidos</strong><p class="dash-muted">Selecione os progenitores que podem possuir esta habilidade. Para habilidades sem restrição, deixe todos desmarcados.</p><div id="adminSkillDivinityOptions" class="divinity-options"></div></div>
+<label for="adminSkillDescription">Descrição principal</label><textarea id="adminSkillDescription" required></textarea></div></div><div class="admin-editor-section"><div class="admin-editor-heading"><span class="admin-step">02</span><div><h4>Descrição e progressão</h4><p>Explique o efeito geral e o que muda em cada nível.</p></div></div><div class="level-descriptions-editor"><h4>Descrição de cada nível</h4><p class="dash-muted">Descreva o que a habilidade permite em cada nível.</p><div id="adminSkillLevelDescriptions" class="level-description-fields"></div></div>
+<div class="admin-editor-section"><div class="admin-editor-heading"><span class="admin-step">03</span><div><h4>Disponibilidade e custos</h4><p>Escolha quem pode adquirir a habilidade e configure sua progressão.</p></div></div><div class="divinity-picker"><strong>Progenitores permitidos</strong><p class="dash-muted">Selecione os progenitores que podem possuir esta habilidade. Para habilidades sem restrição, deixe todos desmarcados.</p><div id="adminSkillDivinityOptions" class="divinity-options"></div></div>
 <label for="adminSkillMax">Nível máximo</label><input id="adminSkillMax" type="number" min="1" max="5" value="5" required>
 <div class="cost-mode-box">
 <label class="cost-exception-toggle"><input type="checkbox" id="adminSkillExceptional"> Esta habilidade possui custo excepcional</label>
@@ -2758,39 +2787,68 @@ input,select,textarea{
 <div><label for="skillCost5">Nível 5</label><input id="skillCost5" type="number" min="0" value="70"></div>
 </div></div>
 
-<div class="inline-requirements-builder" id="inlineSkillRequirements">
+</div><div class="admin-editor-section"><div class="admin-editor-heading"><span class="admin-step">04</span><div><h4>Pré-requisitos</h4><p>Defina o que o personagem precisa possuir para alcançar cada nível.</p></div></div><div class="inline-requirements-builder" id="inlineSkillRequirements">
   <h4>Pré-requisitos da habilidade</h4>
   <p class="dash-muted">Adicione os requisitos antes de salvar. Você pode combinar atributos e outras habilidades, inclusive no mesmo nível.</p>
   <div id="newSkillRequirementsList" class="new-skill-requirements-list"></div>
   <button type="button" class="btn btn-outline" id="addNewSkillRequirement">＋ Adicionar pré-requisito</button>
 </div>
 
-<label for="adminSkillReason">Justificativa administrativa</label><input id="adminSkillReason" required minlength="3" maxlength="500">
-<div class="dash-row"><button class="btn btn-dark" type="submit" id="adminSkillSave">Cadastrar habilidade</button><button class="btn btn-outline" type="button" id="adminSkillReset">Limpar</button></div>
+
+</div><div class="admin-editor-section modifier-editor" id="newSkillModifiersSection">
+  <div class="admin-editor-heading"><span class="admin-step">06</span><div><h4>Modificadores de atributos</h4><p>Configure bônus ou penalidades concedidos pela habilidade. Modificadores de níveis anteriores permanecem ativos.</p></div></div>
+  <div class="admin-help-note">Exemplo: +1 VEL no nível 1 e +1 VEL no nível 3 resultam em +2 VEL a partir do nível 3. Cada modificador só se aplica enquanto o atributo-base não ultrapassar o limite definido.</div>
+  <div id="newSkillModifiersList" class="admin-dynamic-list"></div>
+  <button type="button" class="btn btn-outline" id="addNewSkillModifier">＋ Adicionar modificador</button>
+</div>
+
+</div><div class="admin-editor-section"><div class="admin-editor-heading"><span class="admin-step">08</span><div><h4>Salvar habilidade</h4><p>Informe a justificativa para registrar a criação ou alteração.</p></div></div><label for="adminSkillReason">Justificativa administrativa</label><input id="adminSkillReason" required minlength="3" maxlength="500">
+<div class="dash-row"><button class="btn btn-dark" type="submit" id="adminSkillSave">Cadastrar habilidade</button><button class="btn btn-outline" type="button" id="adminSkillReset">Limpar</button></div></div>
 </form>
 <div class="dash-row"><select id="adminSkillManageSelect"><option value="">Escolha uma habilidade para editar...</option></select><button class="btn btn-outline" type="button" id="adminSkillLoad">Editar requisitos</button></div>
 <p class="dash-muted admin-field-help">Use “Editar requisitos” para carregar os requisitos de uma habilidade já cadastrada. Os controles abaixo alteram a disponibilidade no catálogo e o modo de progressão; não distribuem habilidades aos personagens.</p>
 <div class="dash-row"><button class="btn btn-outline" type="button" id="adminSkillToggle">Ativar / desativar no catálogo</button><button class="btn btn-outline" type="button" id="adminSkillMode">Alterar modo de progressão</button></div>
+
+<div class="admin-editor-section existing-modifier-editor">
+  <div class="admin-editor-heading"><span class="admin-step">07</span><div><h4>Modificadores cadastrados</h4><p>Selecione uma habilidade acima para consultar e administrar seus modificadores.</p></div></div>
+  <div id="adminSkillModifiersList" class="admin-dynamic-list"><p class="dash-muted">Selecione uma habilidade cadastrada.</p></div>
+  <form id="adminSkillModifierForm" class="dash-form hidden">
+    <input id="adminSkillModifierId" type="hidden">
+    <div class="admin-form-grid">
+      <div><label for="adminSkillModifierLevel">Nível em que é concedido</label><select id="adminSkillModifierLevel">${[1,2,3,4,5].map(n=>`<option value="${n}">Nível ${n}</option>`).join('')}</select></div>
+      <div><label for="adminSkillModifierAttribute">Atributo</label><select id="adminSkillModifierAttribute">${['FOR','VEL','AGI','RES','INT','PER','POD'].map(c=>`<option value="${c}">${c}</option>`).join('')}</select></div>
+      <div><label for="adminSkillModifierValue">Modificador</label><input id="adminSkillModifierValue" type="number" step="1" placeholder="Ex.: 1 ou -1" required></div>
+      <div><label for="adminSkillModifierMaxBase">Limite do atributo-base</label><select id="adminSkillModifierMaxBase">${[1,2,3,4,5].map(n=>`<option value="${n}">Até ${n}</option>`).join('')}</select></div>
+    </div>
+    <label for="adminSkillModifierReason">Justificativa administrativa</label><input id="adminSkillModifierReason" minlength="3" maxlength="500" required>
+    <div class="dash-row"><button type="submit" class="btn btn-dark">Salvar modificador</button><button type="button" class="btn btn-outline" id="adminSkillModifierCancel">Cancelar</button></div>
+  </form>
+</div>
+
 <div id="adminSkillStatus" class="dash-status" aria-live="polite"></div>
 </section>
 <section class="dash-card admin-section" data-admin-section="item-catalog" id="adminItemManagement">
-<div class="admin-item-catalog-area" data-admin-subsection="item-catalog"><h3>Catálogo de itens</h3>
+<div class="admin-item-catalog-area" data-admin-subsection="item-catalog"><h3>Catálogo de itens</h3><div class="admin-help-note">Fluxo recomendado: cadastre identificação e descrição → adicione imagem → informe origem e efeitos → registre uma justificativa. Depois, utilize “Distribuir item” para adicioná-lo ao inventário de um personagem.</div>
 <p class="dash-muted">Cadastre itens reutilizáveis no catálogo. Depois, selecione um item para distribuí-lo ao inventário de um personagem.</p>
 <form id="adminCatalogItemForm" class="dash-form">
+<div class="admin-editor-section">
+  <div class="admin-editor-heading"><span class="admin-step">01</span><div><h4>Identificação do item</h4><p>Defina o nome, a categoria e a descrição que aparecerão no catálogo.</p></div></div>
+  <div class="admin-form-grid admin-form-grid-two">
 <input id="adminCatalogItemId" type="hidden">
 <label for="adminCatalogItemName">Nome do item</label><input id="adminCatalogItemName" required>
 <label for="adminCatalogItemCategory">Categoria</label><select id="adminCatalogItemCategory"><option value="artifact">Artefato</option><option value="special_equipment">Equipamento especial</option></select>
-<label for="adminCatalogItemDescription">Descrição</label><textarea id="adminCatalogItemDescription"></textarea>
+<label for="adminCatalogItemDescription">Descrição</label><textarea id="adminCatalogItemDescription"></textarea></div><div class="admin-editor-section"><div class="admin-editor-heading"><span class="admin-step">02</span><div><h4>Imagem e apresentação</h4><p>Adicione uma imagem para identificar visualmente o item.</p></div></div>
 <label for="adminCatalogItemImageMode">Imagem do item</label><select id="adminCatalogItemImageMode"><option value="upload">Enviar arquivo do computador</option><option value="url">Usar URL externa</option></select><div id="adminCatalogItemUploadWrap"><input id="adminCatalogItemFile" type="file" accept="image/jpeg,image/png,image/webp,image/gif"><small class="admin-field-help">Imagem quadrada (1:1), recomendação 1024 × 1024 px. JPEG, PNG, WebP ou GIF, até 5 MB.</small></div><div id="adminCatalogItemUrlWrap" class="hidden"><input id="adminCatalogItemImage" type="url" placeholder="https://..."></div><div class="admin-item-image-preview-wrap"><img id="adminCatalogItemImagePreview" class="hidden" alt="Prévia da imagem do item"></div>
+</div><div class="admin-editor-section"><div class="admin-editor-heading"><span class="admin-step">03</span><div><h4>Origem e efeitos</h4><p>Registre informações narrativas e requisitos informativos do equipamento.</p></div></div>
 <label for="adminCatalogItemOrigin">Origem (opcional)</label><input id="adminCatalogItemOrigin">
 <label for="adminCatalogItemEffects">Efeitos (opcional)</label><textarea id="adminCatalogItemEffects"></textarea>
 <label for="adminCatalogItemRequiredStrength">Força mínima (FOR) — opcional</label><input id="adminCatalogItemRequiredStrength" type="number" min="1" max="100" step="1" placeholder="Ex.: 3"><small class="admin-field-help">Informativo: não impede a distribuição do item. O organizador decide se o personagem pode utilizá-lo e se haverá penalidade.</small>
 <label for="adminCatalogItemReason">Justificativa administrativa</label><input id="adminCatalogItemReason" required minlength="3" maxlength="500">
-<div class="dash-row"><button class="btn btn-dark" type="submit" id="adminCatalogItemSave">Cadastrar item no catálogo</button><button class="btn btn-outline" type="button" id="adminCatalogItemReset">Limpar</button></div>
+<div class="dash-row"><button class="btn btn-dark" type="submit" id="adminCatalogItemSave">Cadastrar item no catálogo</button><button class="btn btn-outline" type="button" id="adminCatalogItemReset">Limpar</button></div></div>
 </form>
 
 </div><div class="admin-item-distribute-area" data-admin-subsection="item-distribute"><hr>
-<h4>Distribuir item</h4>
+<h4>Distribuir item</h4><p class="dash-muted">Esta etapa adiciona ao inventário de um personagem um item que já existe no catálogo. Para criar ou editar o item, utilize a seção acima.</p>
 <form id="adminItemForm" class="dash-form">
 <label for="adminItemCharacter">Personagem</label><select id="adminItemCharacter" required><option value="">Selecione um personagem...</option></select>
 <label for="adminItemCatalogChoice">Item do catálogo</label><select id="adminItemCatalogChoice" required><option value="">Selecione um item...</option></select>
@@ -3357,7 +3415,7 @@ async function showCatalogDetail(kind,id,ownedLevel=null,characterIdOverride=nul
    const canBuy=!!ownCharacter&&level===currentLevel+1;
    const already=level<=currentLevel;
    const button=already?'<button class="level-buy-button" disabled>Adquirido</button>':canBuy?`<button class="level-buy-button" data-buy-skill-level="${level}" data-buy-character-id="${escapeHtml(ownCharacter.id)}">Comprar nível ${level}</button>`:`<button class="level-buy-button" disabled>${own.length>1&&!ownCharacter?'Selecione um personagem':ownCharacter?'Compre o nível anterior':'Requer personagem aprovado'}</button>`;
-   return `<article class="catalog-level-card"><div class="catalog-level-heading"><h4>Nível ${level}</h4>${button}</div><p>${escapeHtml(desc)}</p><div class="catalog-level-requirements"><small>Pré-requisitos</small><div>${reqMarkup}</div></div><small class="catalog-level-cost">Custo: ${cost===undefined?'Não informado':escapeHtml(cost)+' Kleos'}</small></article>`;
+   return `<article class="catalog-level-card"><div class="catalog-level-heading"><h4>Nível ${level}</h4>${button}</div><p>${escapeHtml(desc)}</p><div class="catalog-level-requirements"><small>Pré-requisitos</small><div>${reqMarkup}</div></div>${modifierMarkup}<small class="catalog-level-cost">Custo: ${cost===undefined?'Não informado':escapeHtml(cost)+' Kleos'}</small></article>`;
   }).join('');
   root.innerHTML=`<div class="catalog-detail-heading"><span class="skill-category">${({innate:'Inata',common:'Comum',rare:'Rara'})[x.category]||x.category}</span><span class="skill-nature ${x.skill_type==='passive'?'passive':'active'}">${x.skill_type==='passive'?'Passiva':'Ativa'}</span><h2>${escapeHtml(x.name)}</h2><p>${escapeHtml(x.description||'Sem descrição cadastrada.')}</p><div><strong>Podem utilizar:</strong><div class="skill-divinity-list">${(x.allowed_divinities||[]).length?(x.allowed_divinities||[]).map(d=>`<span class="skill-divinity-chip">${escapeHtml(d)}</span>`).join(''):'<span class="skill-divinity-chip">Livre</span>'}</div></div></div><h3>Comprar / evoluir habilidade</h3>${characterPicker}<p class="catalog-buy-note">${ownCharacter?`Progressão de ${escapeHtml(ownCharacter.name)} — nível atual: ${currentLevel}/${Number(x.max_level||1)}.`:own.length>1?'Selecione um personagem para consultar seu nível e liberar a compra.':'Para comprar níveis, é necessário ter um personagem aprovado vinculado à sua conta.'}</p><div class="catalog-level-list">${levels}</div><h3>Quem possui</h3><div class="catalog-owner-list">${ownerHtml}</div>`;
   root.querySelector('#catalogPurchaseCharacter')?.addEventListener('change',e=>showCatalogDetail('skill',id,null,e.target.value||null));
@@ -3472,6 +3530,7 @@ function resetAdminSkillForm(){
   document.getElementById('adminSkillCategory').value='innate';document.getElementById('adminSkillType').value='active';document.getElementById('adminSkillMax').value='5';document.getElementById('adminSkillExceptional').checked=false;applySkillCostMode();
   document.getElementById('adminSkillReason').value='';
   document.getElementById('newSkillRequirementsList').innerHTML='';newSkillRequirementCounter=0;
+   document.getElementById('newSkillModifiersList').innerHTML='';newSkillModifierCounter=0;
   document.getElementById('adminSkillSave').textContent='Cadastrar habilidade';
 }
 document.getElementById('adminSkillReset')?.addEventListener('click',resetAdminSkillForm);
@@ -3488,6 +3547,7 @@ document.getElementById('adminSkillLoad')?.addEventListener('click',()=>{
   Object.entries(x.level_costs||{}).forEach(([k,v])=>{const el=document.getElementById('skillCost'+k);if(el)el.value=v;});
   
   document.getElementById('adminSkillReason').value='';document.getElementById('adminSkillSave').textContent='Salvar alterações';
+   loadSkillModifiers(x.id);
 });
 
 let newSkillRequirementCounter=0;
@@ -3532,6 +3592,164 @@ async function saveNewSkillRequirements(skillId,reason){
   if(error)throw error;
  }
 }
+
+// ============================================================
+// Modificadores de atributos por habilidade
+// ============================================================
+let newSkillModifierCounter = 0;
+let activeSkillModifierRows = [];
+
+function addNewSkillModifierRow(data = {}) {
+  const list = document.getElementById('newSkillModifiersList');
+  if (!list) return;
+  const id = ++newSkillModifierCounter;
+  const row = document.createElement('div');
+  row.className = 'admin-dynamic-row new-skill-modifier-row';
+  row.innerHTML = `
+    <div class="admin-dynamic-row-head"><strong>Modificador ${id}</strong><button type="button" class="remove-admin-row">Remover</button></div>
+    <div class="admin-form-grid">
+      <div><label>Nível em que é concedido</label><select class="new-mod-level">${[1,2,3,4,5].map(n=>`<option value="${n}" ${Number(data.skill_level||1)===n?'selected':''}>Nível ${n}</option>`).join('')}</select></div>
+      <div><label>Atributo</label><select class="new-mod-attribute">${['FOR','VEL','AGI','RES','INT','PER','POD'].map(c=>`<option value="${c}" ${data.attribute_code===c?'selected':''}>${c}</option>`).join('')}</select></div>
+      <div><label>Valor (positivo ou negativo)</label><input class="new-mod-value" type="number" step="1" required placeholder="Ex.: 1 ou -1" value="${data.modifier??''}"></div>
+      <div><label>Aplicável até atributo-base</label><select class="new-mod-max">${[1,2,3,4,5].map(n=>`<option value="${n}" ${Number(data.max_base_level||5)===n?'selected':''}>Nível ${n}</option>`).join('')}</select></div>
+    </div>
+    <small class="admin-field-help">O modificador fica ativo neste nível e nos níveis seguintes, desde que o atributo-base respeite o limite.</small>`;
+  row.querySelector('.remove-admin-row').addEventListener('click',()=>row.remove());
+  list.appendChild(row);
+}
+
+function collectNewSkillModifiers() {
+  return [...document.querySelectorAll('.new-skill-modifier-row')].map(row => ({
+    skill_level: Number(row.querySelector('.new-mod-level').value),
+    attribute_code: row.querySelector('.new-mod-attribute').value,
+    modifier: Number(row.querySelector('.new-mod-value').value),
+    max_base_level: Number(row.querySelector('.new-mod-max').value)
+  }));
+}
+
+async function saveNewSkillModifiers(skillId, reason) {
+  const rows = collectNewSkillModifiers();
+  for (const modifier of rows) {
+    if (!Number.isInteger(modifier.modifier) || modifier.modifier === 0) {
+      throw new Error('Cada modificador precisa ser um número inteiro diferente de zero.');
+    }
+    if (modifier.skill_level > Number(document.getElementById('adminSkillMax').value)) {
+      throw new Error('O nível de um modificador não pode ultrapassar o nível máximo da habilidade.');
+    }
+    const { error } = await supabaseClient.rpc('admin_add_skill_attribute_modifier', {
+      p_skill_id: skillId,
+      p_skill_level: modifier.skill_level,
+      p_attribute_code: modifier.attribute_code,
+      p_modifier: modifier.modifier,
+      p_max_base_level: modifier.max_base_level,
+      p_reason: reason
+    });
+    if (error) throw error;
+  }
+}
+
+document.getElementById('addNewSkillModifier')?.addEventListener('click',()=>addNewSkillModifierRow());
+
+async function loadSkillModifiers(skillId) {
+  const target = document.getElementById('adminSkillModifiersList');
+  const form = document.getElementById('adminSkillModifierForm');
+  if (!target || !form) return;
+  form.classList.add('hidden');
+  if (!skillId) {
+    target.innerHTML = '<p class="dash-muted">Selecione uma habilidade cadastrada.</p>';
+    return;
+  }
+  target.innerHTML = '<p class="dash-muted">Carregando modificadores...</p>';
+  const { data, error } = await supabaseClient
+    .from('skill_attribute_modifiers')
+    .select('id,skill_id,skill_level,attribute_code,modifier,max_base_level')
+    .eq('skill_id', skillId)
+    .order('skill_level')
+    .order('attribute_code');
+  if (error) {
+    target.innerHTML = `<p class="dash-status">${escapeHtml(error.message)}</p>`;
+    return;
+  }
+  activeSkillModifierRows = data || [];
+  if (!activeSkillModifierRows.length) {
+    target.innerHTML = '<p class="dash-muted">Esta habilidade ainda não possui modificadores cadastrados.</p>';
+    return;
+  }
+  target.innerHTML = activeSkillModifierRows.map(m => `
+    <article class="admin-dynamic-row">
+      <div class="admin-dynamic-row-head">
+        <strong>Nível ${m.skill_level} · ${m.attribute_code} ${m.modifier > 0 ? '+' : ''}${m.modifier}</strong>
+        <span class="admin-modifier-limit">Atributo-base até ${m.max_base_level}</span>
+      </div>
+      <div class="dash-row">
+        <button type="button" class="btn btn-outline" data-edit-skill-modifier="${m.id}">Editar</button>
+        <button type="button" class="btn btn-outline" data-remove-skill-modifier="${m.id}">Remover</button>
+      </div>
+    </article>`).join('');
+
+  target.querySelectorAll('[data-edit-skill-modifier]').forEach(button => button.addEventListener('click', () => {
+    const m = activeSkillModifierRows.find(x => x.id === button.dataset.editSkillModifier);
+    if (!m) return;
+    document.getElementById('adminSkillModifierId').value = m.id;
+    document.getElementById('adminSkillModifierLevel').value = String(m.skill_level);
+    document.getElementById('adminSkillModifierAttribute').value = m.attribute_code;
+    document.getElementById('adminSkillModifierValue').value = m.modifier;
+    document.getElementById('adminSkillModifierMaxBase').value = String(m.max_base_level);
+    document.getElementById('adminSkillModifierReason').value = '';
+    form.classList.remove('hidden');
+    form.scrollIntoView({behavior:'smooth',block:'nearest'});
+  }));
+
+  target.querySelectorAll('[data-remove-skill-modifier]').forEach(button => button.addEventListener('click', async () => {
+    const m = activeSkillModifierRows.find(x => x.id === button.dataset.removeSkillModifier);
+    if (!m || !confirm(`Remover o modificador ${m.attribute_code} ${m.modifier > 0 ? '+' : ''}${m.modifier} do nível ${m.skill_level}?`)) return;
+    const reason = prompt('Justificativa administrativa para remover o modificador:');
+    if (!reason || reason.trim().length < 3) return;
+    const { error } = await supabaseClient.rpc('admin_remove_skill_attribute_modifier', {
+      p_modifier_id: m.id,
+      p_reason: reason.trim()
+    });
+    if (error) { setAdminSkillStatus(error.message, true); return; }
+    setAdminSkillStatus('Modificador removido.');
+    await loadSkillModifiers(skillId);
+    await loadSkillCatalog();
+  }));
+}
+
+document.getElementById('adminSkillModifierCancel')?.addEventListener('click',()=>{
+  document.getElementById('adminSkillModifierForm').classList.add('hidden');
+  document.getElementById('adminSkillModifierForm').reset();
+  document.getElementById('adminSkillModifierId').value='';
+});
+
+document.getElementById('adminSkillModifierForm')?.addEventListener('submit',async e=>{
+  e.preventDefault();
+  const skillId = document.getElementById('adminSkillManageSelect').value;
+  const modifierId = document.getElementById('adminSkillModifierId').value;
+  const reason = document.getElementById('adminSkillModifierReason').value.trim();
+  const value = Number(document.getElementById('adminSkillModifierValue').value);
+  if (!skillId) { setAdminSkillStatus('Selecione uma habilidade.', true); return; }
+  if (!Number.isInteger(value) || value === 0) { setAdminSkillStatus('O modificador deve ser um inteiro diferente de zero.', true); return; }
+  if (reason.length < 3) { setAdminSkillStatus('Informe uma justificativa válida.', true); return; }
+  const args = {
+    p_skill_level: Number(document.getElementById('adminSkillModifierLevel').value),
+    p_attribute_code: document.getElementById('adminSkillModifierAttribute').value,
+    p_modifier: value,
+    p_max_base_level: Number(document.getElementById('adminSkillModifierMaxBase').value),
+    p_reason: reason
+  };
+  const result = modifierId
+    ? await supabaseClient.rpc('admin_update_skill_attribute_modifier',{p_modifier_id:modifierId,...args})
+    : await supabaseClient.rpc('admin_add_skill_attribute_modifier',{p_skill_id:skillId,...args});
+  if (result.error) { setAdminSkillStatus(result.error.message,true); return; }
+  setAdminSkillStatus(modifierId?'Modificador atualizado.':'Modificador cadastrado.');
+  e.target.reset();
+  document.getElementById('adminSkillModifierId').value='';
+  e.target.classList.add('hidden');
+  await loadSkillModifiers(skillId);
+  await loadSkillCatalog();
+});
+
 document.getElementById('adminSkillForm')?.addEventListener('submit',async e=>{
   e.preventDefault();
   try{
@@ -3542,8 +3760,9 @@ document.getElementById('adminSkillForm')?.addEventListener('submit',async e=>{
     if(error)throw error;
     const savedId=id||data;const {error:typeError}=await supabaseClient.rpc('admin_set_skill_type',{p_skill_id:savedId,p_skill_type:document.getElementById('adminSkillType').value,p_reason:args.p_reason});if(typeError)throw typeError;const {error:descError}=await supabaseClient.rpc('admin_set_skill_level_descriptions',{p_skill_id:savedId,p_level_descriptions:collectSkillLevelDescriptions(),p_reason:args.p_reason});if(descError)throw descError;
     await saveNewSkillRequirements(savedId,args.p_reason);
+     await saveNewSkillModifiers(savedId,args.p_reason);
     setAdminSkillStatus(id?'Habilidade atualizada.':'Habilidade cadastrada.');
-    resetAdminSkillForm();await loadSkillCatalog();
+    resetAdminSkillForm();await loadSkillCatalog();document.getElementById('adminSkillManageSelect').value=savedId;await loadSkillModifiers(savedId);
   }catch(err){setAdminSkillStatus(err.message||'Falha ao salvar habilidade.',true);}
 });
 document.getElementById('adminSkillToggle')?.addEventListener('click',async()=>{
@@ -3663,7 +3882,7 @@ async function loadSkillRequirements(){
 document.getElementById('adminSkillManageSelect')?.addEventListener('change',async()=>{
  const el=document.getElementById('adminRequirementSkill');
  el.innerHTML=skillCatalogRows.filter(x=>x.id!==document.getElementById('adminSkillManageSelect').value).map(x=>`<option value="${x.id}">${escapeHtml(x.name)}</option>`).join('');
- resetRequirementForm();await loadSkillRequirements();
+ resetRequirementForm();await loadSkillRequirements();await loadSkillModifiers(document.getElementById('adminSkillManageSelect').value);
 });
 document.getElementById('adminSkillRequirementForm')?.addEventListener('submit',async e=>{
  e.preventDefault();const skillId=document.getElementById('adminSkillManageSelect').value;
@@ -4000,8 +4219,9 @@ async function loadGallery(){const {data,error}=await supabaseClient.from('chara
 async function openCharacterSheet(id,initialTab='general'){
  const content=document.getElementById('sheetContent');content.innerHTML='<p class="dash-muted">Carregando ficha...</p>';openOverlay('sheetOverlay');
  const c=galleryRows.find(x=>x.id===id);if(!c)return;document.getElementById('sheetTitle').textContent=c.name||'Ficha do personagem';
- const [{data:attrs},{data:skills},{data:items},{data:kleosAccount,error:kleosError},{data:feats,error:featsError},{data:activity,error:activityError},{data:ownerProfile,error:ownerProfileError}]=await Promise.all([
+ const [{data:attrs},{data:effectiveAttributes},{data:skills},{data:items},{data:kleosAccount,error:kleosError},{data:feats,error:featsError},{data:activity,error:activityError},{data:ownerProfile,error:ownerProfileError}]=await Promise.all([
   supabaseClient.from('character_attributes').select('attribute_code,level').eq('character_id',id),
+   supabaseClient.rpc('get_character_attributes_effective',{p_character_id:id}),
   supabaseClient.from('character_skills').select('skill_id,level,skills(name,description,category,level_descriptions)').eq('character_id',id),
   supabaseClient.from('character_inventory').select('item_name,category,quantity,description,image_url').eq('character_id',id),
   supabaseClient.from('kleos_accounts').select('total_balance,available_balance').eq('character_id',id).maybeSingle(),
@@ -4010,7 +4230,8 @@ async function openCharacterSheet(id,initialTab='general'){
   supabaseClient.from('profiles').select('display_name').eq('id',c.owner_id).maybeSingle()
  ]);
  const amap=Object.fromEntries((attrs||[]).map(a=>[a.attribute_code,Number(a.level)]));
- const attrHtml=ATTR_CODES.map(code=>{const level=Math.max(0,Math.min(5,amap[code]||0));const description=ATTRIBUTE_LEVEL_DESCRIPTIONS[code]?.[level]||'Descrição deste nível não cadastrada.';return `<div class="attribute-row attribute-tooltip-trigger" tabindex="0" role="button" aria-label="${code}, nível ${level}. Consultar descrição." aria-expanded="false" data-attribute-tooltip-title="${escapeHtml(ATTRIBUTE_LABELS[code]||code)} — Nível ${level}" data-attribute-tooltip="${escapeHtml(description)}"><span class="attribute-code">${code}</span><span class="attribute-bars">${[1,2,3,4,5].map(n=>`<i class="${n<=level?'filled':''}"></i>`).join('')}</span></div>`}).join('');
+  const effectiveMap=effectiveAttributes||{};
+  const attrHtml=ATTR_CODES.map(code=>{const base=Math.max(1,Math.min(5,amap[code]||1));const effective=Math.max(1,Math.min(5,Number(effectiveMap[code]?.effective??base)));const modifier=Number(effectiveMap[code]?.modifier||0);const description=ATTRIBUTE_LEVEL_DESCRIPTIONS[code]?.[effective]||'Descrição deste nível não cadastrada.';return `<div class="attribute-row attribute-tooltip-trigger" tabindex="0" role="button" aria-label="${code}, nível efetivo ${effective}, base ${base}. Consultar descrição." aria-expanded="false" data-attribute-tooltip-title="${escapeHtml(ATTRIBUTE_LABELS[code]||code)} — Efetivo ${effective}" data-attribute-tooltip="${escapeHtml(description)}"><span class="attribute-code">${code}</span><span class="attribute-bars">${[1,2,3,4,5].map(n=>`<i class="${n<=effective?'filled':''}"></i>`).join('')}</span><span class="attribute-effective-meta">Base ${base}${modifier?` · ${modifier>0?'+':''}${modifier}`:''}</span></div>`}).join('');
  const skillHtml=(skills||[]).length?(skills||[]).map(x=>`<article class="skill-compact-card character-skill-card"><span class="skill-compact-tags"><span class="skill-category">${({innate:'Inata',common:'Comum',rare:'Rara'})[x.skills?.category]||'Habilidade'}</span><span class="skill-level-cap">Nível ${escapeHtml(x.level)}</span></span><strong>${escapeHtml(x.skills?.name||'Habilidade')}</strong><span class="skill-compact-description">${escapeHtml(x.skills?.description||'Sem descrição cadastrada.')}</span><span class="character-skill-level-description">${escapeHtml(x.skills?.level_descriptions?.[String(x.level)]||'Descrição deste nível não cadastrada.')}</span><button type="button" class="btn btn-outline character-skill-detail-button" data-character-skill-detail="${escapeHtml(x.skill_id)}" data-character-skill-level="${escapeHtml(x.level)}" data-character-id="${escapeHtml(id)}">Ver detalhes e evoluir</button></article>`).join(''):'<p class="dash-muted">Nenhuma habilidade registrada.</p>';
  const itemHtml=(items||[]).length?(items||[]).map((x,i)=>`<button type="button" class="inventory-list-item" data-inventory-item-index="${i}">${x.image_url?`<img src="${escapeHtml(x.image_url)}" alt="">`:'<span class="inventory-list-placeholder">✦</span>'}<strong>${escapeHtml(x.item_name||'Item')}</strong><span class="inventory-list-arrow">Ver detalhes ›</span></button>`).join(''):'<p class="dash-muted">Nenhum item registrado.</p>';
  const formatActivityDetails=event=>{
