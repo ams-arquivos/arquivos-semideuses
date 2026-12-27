@@ -2705,14 +2705,13 @@ input,select,textarea{
 <div class="overlay" id="adminOverlay" role="dialog" aria-modal="true" aria-labelledby="adminOverlayTitle"><div class="overlay-panel admin-overlay-panel"><div class="overlay-head"><h2 id="adminOverlayTitle">Painel administrativo</h2><button class="close" data-close-overlay="adminOverlay" aria-label="Fechar">×</button></div><div class="overlay-body"><div id="adminArea" style="display:block">
 <div class="admin-workspace">
 <aside class="admin-submenu" aria-label="Seções administrativas">
-<button type="button" data-admin-target="feats">Cadastro de Feito</button>
 <button type="button" class="active" data-admin-target="kleos">Distribuição de Kleos</button>
 <button type="button" data-admin-target="kleos-approvals">Aprovação de Kleos</button>
 <button type="button" data-admin-target="skill">Cadastro de Habilidade</button>
 <button type="button" data-admin-target="item-catalog">Cadastro de Item</button>
-<button type="button" data-admin-target="item-distribute">Distribuição de Item</button>
-<button type="button" data-admin-target="grant-skill">Distribuição de Habilidade</button>
-<button type="button" data-admin-target="remove-catalog">Exclusão de Item/Habilidade</button>
+<button type="button" data-admin-target="feats">Cadastro de Feito</button>
+<button type="button" data-admin-target="distribution">Distribuição</button>
+<button type="button" data-admin-target="remove-catalog">Exclusão</button>
 <button type="button" data-admin-target="approvals">Avaliação de Ficha</button>
 <button type="button" data-admin-target="users">Usuários e Cargos</button>
 </aside>
@@ -3529,9 +3528,11 @@ function resetAdminSkillForm(){
   ['adminSkillId','adminSkillName','adminSkillDescription'].forEach(id=>document.getElementById(id).value='');document.querySelectorAll('#adminSkillDivinityOptions input').forEach(x=>x.checked=false);
   document.getElementById('adminSkillCategory').value='innate';document.getElementById('adminSkillType').value='active';document.getElementById('adminSkillMax').value='5';document.getElementById('adminSkillExceptional').checked=false;applySkillCostMode();
   document.getElementById('adminSkillReason').value='';
+  renderSkillLevelDescriptionInputs({});
   document.getElementById('newSkillRequirementsList').innerHTML='';newSkillRequirementCounter=0;
-   document.getElementById('newSkillModifiersList').innerHTML='';newSkillModifierCounter=0;
+  document.getElementById('newSkillModifiersList').innerHTML='';newSkillModifierCounter=0;
   document.getElementById('adminSkillSave').textContent='Cadastrar habilidade';
+  setAdminSkillStatus('');
 }
 document.getElementById('adminSkillReset')?.addEventListener('click',resetAdminSkillForm);
 document.getElementById('adminSkillLoad')?.addEventListener('click',()=>{
@@ -3826,9 +3827,19 @@ document.getElementById('adminSkillMax')?.addEventListener('input',applySkillCos
 applySkillCostMode();
 function setAdminSection(section){
  document.querySelectorAll('[data-admin-target]').forEach(b=>b.classList.toggle('active',b.dataset.adminTarget===section));
- document.querySelectorAll('.admin-section').forEach(el=>el.classList.toggle('admin-section-active',el.dataset.adminSection===section));
- document.querySelectorAll('[data-admin-subsection]').forEach(el=>el.classList.toggle('active',el.dataset.adminSubsection===section));
- if(section==='item-distribute')document.getElementById('adminItemManagement').classList.add('admin-section-active');
+ const distribution=section==='distribution';
+ document.querySelectorAll('.admin-section').forEach(el=>{
+  const active=el.dataset.adminSection===section || (distribution && ['grant-skill','item-catalog'].includes(el.dataset.adminSection));
+  el.classList.toggle('admin-section-active',active);
+ });
+ document.querySelectorAll('[data-admin-subsection]').forEach(el=>{
+  const active=distribution ? el.dataset.adminSubsection==='item-distribute' : el.dataset.adminSubsection===section;
+  el.classList.toggle('active',active);
+ });
+ if(distribution){
+  document.getElementById('adminGrantSkill')?.classList.add('admin-section-active');
+  document.getElementById('adminItemManagement')?.classList.add('admin-section-active');
+ }
 }
 document.querySelectorAll('[data-admin-target]').forEach(b=>b.addEventListener('click',()=>setAdminSection(b.dataset.adminTarget)));
 setAdminSection('kleos');
@@ -3853,7 +3864,9 @@ function resetRequirementForm(){
  document.getElementById('adminRequirementAttribute').value='FOR';
  document.getElementById('adminRequirementAttributeLevel').value='2';
  document.getElementById('adminRequirementSkillLevel').value='1';
+ const skillSelect=document.getElementById('adminRequirementSkill');if(skillSelect)skillSelect.selectedIndex=0;
  document.getElementById('adminRequirementReason').value='';
+ document.querySelectorAll('[data-requirement-kind]').forEach(btn=>btn.classList.toggle('active',btn.dataset.requirementKind==='attribute'));
  updateRequirementTypeFields();
 }
 document.getElementById('adminRequirementReset')?.addEventListener('click',()=>{resetRequirementForm();closeRequirementEditor();});
