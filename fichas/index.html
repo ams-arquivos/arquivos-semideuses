@@ -4000,13 +4000,14 @@ async function loadGallery(){const {data,error}=await supabaseClient.from('chara
 async function openCharacterSheet(id,initialTab='general'){
  const content=document.getElementById('sheetContent');content.innerHTML='<p class="dash-muted">Carregando ficha...</p>';openOverlay('sheetOverlay');
  const c=galleryRows.find(x=>x.id===id);if(!c)return;document.getElementById('sheetTitle').textContent=c.name||'Ficha do personagem';
- const [{data:attrs},{data:skills},{data:items},{data:kleosAccount,error:kleosError},{data:feats,error:featsError},{data:activity,error:activityError}]=await Promise.all([
+ const [{data:attrs},{data:skills},{data:items},{data:kleosAccount,error:kleosError},{data:feats,error:featsError},{data:activity,error:activityError},{data:ownerProfile,error:ownerProfileError}]=await Promise.all([
   supabaseClient.from('character_attributes').select('attribute_code,level').eq('character_id',id),
   supabaseClient.from('character_skills').select('skill_id,level,skills(name,description,category,level_descriptions)').eq('character_id',id),
   supabaseClient.from('character_inventory').select('item_name,category,quantity,description,image_url').eq('character_id',id),
   supabaseClient.from('kleos_accounts').select('total_balance,available_balance').eq('character_id',id).maybeSingle(),
   supabaseClient.from('character_feats').select('title,description').eq('character_id',id),
-  supabaseClient.from('character_activity_log').select('event_type,title,description,kleos_delta,details,created_at').eq('character_id',id).order('created_at',{ascending:false}).limit(100)
+  supabaseClient.from('character_activity_log').select('event_type,title,description,kleos_delta,details,created_at').eq('character_id',id).order('created_at',{ascending:false}).limit(100),
+  supabaseClient.from('profiles').select('display_name').eq('id',c.owner_id).maybeSingle()
  ]);
  const amap=Object.fromEntries((attrs||[]).map(a=>[a.attribute_code,Number(a.level)]));
  const attrHtml=ATTR_CODES.map(code=>{const level=Math.max(0,Math.min(5,amap[code]||0));const description=ATTRIBUTE_LEVEL_DESCRIPTIONS[code]?.[level]||'Descrição deste nível não cadastrada.';return `<div class="attribute-row attribute-tooltip-trigger" tabindex="0" role="button" aria-label="${code}, nível ${level}. Consultar descrição." aria-expanded="false" data-attribute-tooltip-title="${escapeHtml(ATTRIBUTE_LABELS[code]||code)} — Nível ${level}" data-attribute-tooltip="${escapeHtml(description)}"><span class="attribute-code">${code}</span><span class="attribute-bars">${[1,2,3,4,5].map(n=>`<i class="${n<=level?'filled':''}"></i>`).join('')}</span></div>`}).join('');
@@ -4037,7 +4038,7 @@ async function openCharacterSheet(id,initialTab='general'){
  const kleosRank=kleosTotal<=120?'Novato':kleosTotal<=250?'Campista em Treinamento':kleosTotal<=450?'Campista Promissor':kleosTotal<=700?'Veterano do Acampamento':kleosTotal<=950?'Veterano Consagrado':kleosTotal<=1199?'Campista Lendário':'Herói Mitológico';
  const kleosNumber=n=>new Intl.NumberFormat('pt-BR').format(n);
  content.innerHTML=`<div class="sheet-layout">
-  <aside class="sheet-profile">${imageMarkup(c.image_url,c.name).replace('character-portrait','sheet-cover')}<h3>${escapeHtml(c.name||'Sem nome')}</h3><div class="sheet-parent origin-chip-list">${[c.divine_parent,c.secondary_origin].filter(Boolean).map(origin=>`<span class="origin-chip">${escapeHtml(displayOriginLabel(origin))}</span>`).join('')||'<span class="origin-chip">Progenitor divino não informado</span>'}</div></aside>
+  <aside class="sheet-profile">${imageMarkup(c.image_url,c.name).replace('character-portrait','sheet-cover')}<h3>${escapeHtml(c.name||'Sem nome')}</h3><div class="sheet-parent origin-chip-list">${[c.divine_parent,c.secondary_origin].filter(Boolean).map(origin=>`<span class="origin-chip">${escapeHtml(displayOriginLabel(origin))}</span>`).join('')||'<span class="origin-chip">Progenitor divino não informado</span>'}</div><div class="sheet-owner-discord"><small>Jogador · Discord</small><strong>${escapeHtml(ownerProfile?.display_name||(ownerProfileError?'Não foi possível identificar':'Usuário não identificado'))}</strong></div></aside>
   <div class="sheet-main"><div class="sheet-tabs"><button class="active" data-tab="general">Geral</button><button data-tab="history">História</button><button data-tab="skills">Habilidades</button><button data-tab="inventory">Inventário</button><button data-tab="feats">Feitos</button><button data-tab="activity">Histórico</button></div>
    <section class="sheet-section active" data-section="general"><div class="sheet-info-card"><h3>Informações pessoais</h3><div class="sheet-facts">
     <div class="sheet-fact"><small>Idade</small><strong>${escapeHtml(c.age??'—')} anos</strong></div><div class="sheet-fact"><small>Origem</small><strong>${escapeHtml([c.birth_city,c.birth_country].filter(Boolean).join(', ')||'—')}</strong></div>
@@ -4866,3 +4867,10 @@ if(!window.__attributeTooltipHandlersBound){
 
 </body>
 </html>
+
+
+/* Identificação da conta Discord responsável pela ficha */
+#sheetOverlay .sheet-owner-discord{display:flex;flex-direction:column;gap:4px;margin:12px 3px 2px;padding:10px 11px;border:1px solid #b18b61;border-radius:9px;background:linear-gradient(135deg,#30243a,#211927);min-width:0}
+#sheetOverlay .sheet-owner-discord small{color:#d7b98c;font:700 9px Inter,sans-serif;letter-spacing:1px;text-transform:uppercase}
+#sheetOverlay .sheet-owner-discord strong{color:#f4e5d0;font:600 12px Inter,sans-serif;overflow-wrap:anywhere}
+@media(max-width:760px){#sheetOverlay .sheet-owner-discord{grid-column:2;margin-top:7px}}
