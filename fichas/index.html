@@ -630,6 +630,33 @@ a{color:inherit;text-decoration:none}button,input{font:inherit}.shell{width:min(
 @media(max-width:600px){.attribute-evolution-history{padding:15px}.attribute-evolution-history-head{align-items:flex-start}.attribute-history-entry-top{align-items:flex-start;flex-direction:column;gap:4px}.attribute-history-entry-foot{align-items:flex-start;flex-direction:column;gap:4px}}
 @media(prefers-reduced-motion:reduce){.attribute-history-marker{transition:none}}
 
+
+/* Index 106: largura e estrutura do cadastro de itens */
+#adminOverlay .admin-workspace{grid-template-columns:205px minmax(0,1fr)!important;}
+#adminOverlay .admin-content{width:100%!important;min-width:0!important;max-width:none!important;}
+#adminOverlay .admin-content #adminItemManagement,
+#adminOverlay #adminItemManagement.admin-section-active{display:block;width:100%!important;max-width:none!important;min-width:0!important;justify-self:stretch;}
+#adminOverlay #adminItemManagement .admin-item-catalog-area,
+#adminOverlay #adminItemManagement #adminCatalogItemForm{display:block;width:100%!important;max-width:none!important;min-width:0!important;}
+#adminOverlay #adminItemManagement .admin-editor-section{display:block;width:100%!important;max-width:none!important;min-width:0!important;clear:both;}
+#adminOverlay #adminItemManagement .admin-form-grid{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:14px!important;width:100%!important;}
+#adminOverlay #adminItemManagement .admin-item-field{display:flex!important;flex-direction:column!important;gap:7px!important;width:100%;min-width:0!important;}
+#adminOverlay #adminItemManagement .admin-item-field-full{grid-column:1/-1!important;}
+#adminOverlay #adminItemManagement input:not([type=hidden]),
+#adminOverlay #adminItemManagement select,
+#adminOverlay #adminItemManagement textarea{width:100%;max-width:100%;min-width:0;box-sizing:border-box;}
+#adminOverlay #adminItemManagement .admin-item-image-preview-wrap{display:block;max-width:100%;overflow:hidden;}
+#adminOverlay #adminItemManagement .admin-item-image-preview-wrap img{max-width:100%;height:auto;object-fit:contain;}
+#adminOverlay #adminItemManagement .admin-editor-heading{display:flex;align-items:center;gap:12px;margin-bottom:14px;}
+#adminOverlay #adminItemManagement .admin-editor-section label{display:block;margin:10px 0 6px;}
+#adminOverlay #adminItemManagement .admin-editor-section>input,
+#adminOverlay #adminItemManagement .admin-editor-section>select,
+#adminOverlay #adminItemManagement .admin-editor-section>textarea{display:block;margin:0 0 12px;}
+#sheetOverlay .sheet-profile .sheet-owner-discord{display:inline-flex!important;align-items:center;justify-content:center;vertical-align:top;width:auto;max-width:100%;min-width:0;margin:7px 2px 2px!important;padding:6px 9px!important;border:1px solid #7aa9d5!important;border-radius:6px!important;background:#dceeff!important;color:#214d78!important;font:700 10px/1.2 Inter,sans-serif!important;letter-spacing:.35px!important;overflow-wrap:anywhere;}
+#sheetOverlay .sheet-profile .sheet-owner-discord small{display:none!important;}
+#sheetOverlay .sheet-profile .sheet-owner-discord strong{display:inline!important;color:#214d78!important;font:700 10px/1.2 Inter,sans-serif!important;letter-spacing:.35px!important;text-transform:none!important;}
+@media(max-width:760px){#adminOverlay #adminItemManagement .admin-form-grid{grid-template-columns:minmax(0,1fr)!important;}#adminOverlay #adminItemManagement .admin-item-field-full{grid-column:auto!important;}}
+
 </style>
 <style>
 
@@ -2860,7 +2887,9 @@ input,select,textarea{
     <div class="admin-item-field"><label for="adminCatalogItemName">Nome do item</label><input id="adminCatalogItemName" required></div>
     <div class="admin-item-field"><label for="adminCatalogItemCategory">Categoria</label><select id="adminCatalogItemCategory"><option value="artifact">Artefato</option><option value="special_equipment">Equipamento especial</option></select></div>
     <div class="admin-item-field admin-item-field-full"><label for="adminCatalogItemDescription">Descrição</label><textarea id="adminCatalogItemDescription"></textarea></div>
-  </div><div class="admin-editor-section"><div class="admin-editor-heading"><span class="admin-step">02</span><div><h4>Imagem e apresentação</h4><p>Adicione uma imagem para identificar visualmente o item.</p></div></div>
+  </div>
+</div>
+<div class="admin-editor-section"><div class="admin-editor-heading"><span class="admin-step">02</span><div><h4>Imagem e apresentação</h4><p>Adicione uma imagem para identificar visualmente o item.</p></div></div>
 <label for="adminCatalogItemImageMode">Imagem do item</label><select id="adminCatalogItemImageMode"><option value="upload">Enviar arquivo do computador</option><option value="url">Usar URL externa</option></select><div id="adminCatalogItemUploadWrap"><input id="adminCatalogItemFile" type="file" accept="image/jpeg,image/png,image/webp,image/gif"><small class="admin-field-help">Imagem quadrada (1:1), recomendação 1024 × 1024 px. JPEG, PNG, WebP ou GIF, até 5 MB.</small></div><div id="adminCatalogItemUrlWrap" class="hidden"><input id="adminCatalogItemImage" type="url" placeholder="https://..."></div><div class="admin-item-image-preview-wrap"><img id="adminCatalogItemImagePreview" class="hidden" alt="Prévia da imagem do item"></div>
 </div><div class="admin-editor-section"><div class="admin-editor-heading"><span class="admin-step">03</span><div><h4>Origem e efeitos</h4><p>Registre informações narrativas e requisitos informativos do equipamento.</p></div></div>
 <label for="adminCatalogItemOrigin">Origem (opcional)</label><input id="adminCatalogItemOrigin">
@@ -4277,7 +4306,7 @@ async function openCharacterSheet(id,initialTab='general'){
  const kleosRank=kleosTotal<=120?'Novato':kleosTotal<=250?'Campista em Treinamento':kleosTotal<=450?'Campista Promissor':kleosTotal<=700?'Veterano do Acampamento':kleosTotal<=950?'Veterano Consagrado':kleosTotal<=1199?'Campista Lendário':'Herói Mitológico';
  const kleosNumber=n=>new Intl.NumberFormat('pt-BR').format(n);
  content.innerHTML=`<div class="sheet-layout">
-  <aside class="sheet-profile">${imageMarkup(c.image_url,c.name).replace('character-portrait','sheet-cover')}<h3>${escapeHtml(c.name||'Sem nome')}</h3><div class="sheet-parent origin-chip-list">${[c.divine_parent,c.secondary_origin].filter(Boolean).map(origin=>`<span class="origin-chip">${escapeHtml(displayOriginLabel(origin))}</span>`).join('')||'<span class="origin-chip">Progenitor divino não informado</span>'}</div><div class="sheet-owner-discord"><small>Jogador · Discord</small><strong>${escapeHtml(ownerProfile?.display_name||(ownerProfileError?'Não foi possível identificar':'Usuário não identificado'))}</strong></div></aside>
+  <aside class="sheet-profile">${imageMarkup(c.image_url,c.name).replace('character-portrait','sheet-cover')}<h3>${escapeHtml(c.name||'Sem nome')}</h3><div class="sheet-parent origin-chip-list">${[c.divine_parent,c.secondary_origin].filter(Boolean).map(origin=>`<span class="origin-chip">${escapeHtml(displayOriginLabel(origin))}</span>`).join('')||'<span class="origin-chip">Progenitor divino não informado</span>'}</div><span class="sheet-owner-discord"><strong>${escapeHtml(ownerProfile?.display_name||(ownerProfileError?'Não foi possível identificar':'Usuário não identificado'))}</strong></span></aside>
   <div class="sheet-main"><div class="sheet-tabs"><button class="active" data-tab="general">Geral</button><button data-tab="history">História</button><button data-tab="skills">Habilidades</button><button data-tab="inventory">Inventário</button><button data-tab="feats">Feitos</button><button data-tab="activity">Histórico</button></div>
    <section class="sheet-section active" data-section="general"><div class="sheet-info-card"><h3>Informações pessoais</h3><div class="sheet-facts">
     <div class="sheet-fact"><small>Idade</small><strong>${escapeHtml(c.age??'—')} anos</strong></div><div class="sheet-fact"><small>Origem</small><strong>${escapeHtml([c.birth_city,c.birth_country].filter(Boolean).join(', ')||'—')}</strong></div>
