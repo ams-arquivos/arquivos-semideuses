@@ -2628,6 +2628,21 @@ input,select,textarea{
 .attribute-effective-meta{display:block;grid-column:1/-1;color:var(--muted,#b9aa98);font-size:10px;margin-top:-3px}
 @media(max-width:680px){.admin-editor-section{padding:12px;margin:13px 0}.admin-form-grid,.admin-form-grid-two{grid-template-columns:1fr}.admin-dynamic-row-head{align-items:flex-start}}
 
+
+/* Ajustes do cadastro e da distribuição de itens */
+#adminItemManagement, #adminItemDistribution, #adminGrantSkill {width:100%;min-width:0;box-sizing:border-box}
+#adminItemManagement .admin-item-catalog-area{display:block!important;width:100%;min-width:0}
+#adminItemManagement .dash-form{width:100%;max-width:none;min-width:0}
+#adminItemManagement .admin-editor-section{width:100%;min-width:0;box-sizing:border-box}
+#adminItemManagement .admin-form-grid{width:100%;grid-template-columns:repeat(2,minmax(0,1fr));align-items:start}
+#adminItemManagement .admin-item-field{display:flex;flex-direction:column;gap:6px;min-width:0}
+#adminItemManagement .admin-item-field-full{grid-column:1/-1}
+#adminItemManagement .admin-item-field input,#adminItemManagement .admin-item-field select,#adminItemManagement .admin-item-field textarea{width:100%;min-width:0;box-sizing:border-box}
+#adminItemManagement .admin-editor-section>label,#adminItemManagement .admin-editor-section>input,#adminItemManagement .admin-editor-section>textarea,#adminItemManagement .admin-editor-section>select{display:block;width:100%;box-sizing:border-box;margin:7px 0}
+#adminItemManagement .admin-editor-section .admin-item-image-preview-wrap{width:100%;}
+#kleosResultOverlay{z-index:99999!important;isolation:isolate!important}
+#kleosResultOverlay.open{z-index:99999!important}
+@media(max-width:680px){#adminItemManagement .admin-form-grid{grid-template-columns:1fr}#adminItemManagement .admin-item-field-full{grid-column:auto}}
 </style>
 </head>
 <body>
@@ -2752,7 +2767,7 @@ input,select,textarea{
 <section class="dash-card admin-section" data-admin-section="approvals"><h3>Avaliar fichas</h3><p class="dash-muted">Aprove ou rejeite fichas enviadas pelos jogadores e pedidos de exclusão.</p><h4>Criação e revisão de personagens</h4><div id="charactersList" class="dash-list"><span class="dash-muted">Carregando fichas...</span></div><div id="charactersStatus" class="dash-status" aria-live="polite"></div><h4 style="margin-top:22px">Solicitações de exclusão</h4><div id="characterDeletionRequests" class="dash-list"><span class="dash-muted">Carregando solicitações...</span></div><div id="characterDeletionStatus" class="dash-status" aria-live="polite"></div></section>
 <section class="dash-card admin-section" data-admin-section="kleos-approvals" id="kleosApprovals"><h3>Aprovar distribuição de Kleos</h3><p class="dash-muted">Revise os valores solicitados. Os saldos só serão creditados após a aprovação.</p><button type="button" class="btn btn-outline" id="refreshKleosApprovals">Atualizar solicitações</button><div id="kleosApprovalsList" class="dash-list"><p class="dash-muted">Carregando solicitações...</p></div><div id="kleosApprovalsStatus" class="dash-status" aria-live="polite"></div></section>
 <section class="dash-card admin-section" data-admin-section="kleos" id="kleosCard"><h3>Conceder Kleos</h3><form id="grantKleosForm" class="dash-form"><input id="characterSearch" type="search" placeholder="Pesquisar personagem pelo nome..." autocomplete="off"><div class="dash-row" style="justify-content:space-between"><span class="dash-muted" id="selectionCount">0 personagens selecionados</span><button class="btn btn-outline" type="button" id="selectVisible">Selecionar resultados</button></div><div id="grantCharacterList" class="dash-list" style="max-height:260px;overflow:auto;padding:2px"></div><label for="grantMode" class="dash-muted">Modo de concessão</label><select id="grantMode"><option value="uniform">Mesmo valor para todos</option><option value="individual">Valor individual por personagem</option></select><div id="uniformAmountWrap"><input id="grantAmount" type="number" min="1" step="1" placeholder="Quantidade de Kleos para cada personagem"></div><div id="individualAmounts" class="dash-list" style="display:none"></div><input id="grantReason" type="text" maxlength="500" placeholder="Motivo da concessão" required><button class="btn btn-dark" type="submit">Enviar solicitação de Kleos</button></form><div id="kleosStatus" class="dash-status" aria-live="polite"></div></section>
-<section class="dash-card admin-section" data-admin-section="grant-skill" id="adminGrantSkill">
+<section class="dash-card admin-section" data-admin-section="distribution" id="adminGrantSkill">
 <h3>Distribuir habilidade</h3>
 <p class="dash-muted">Conceda uma habilidade e um nível diretamente a um personagem.</p>
 <form id="adminGrantSkillForm" class="dash-form">
@@ -2763,6 +2778,14 @@ input,select,textarea{
 <button class="btn btn-dark" type="submit">Distribuir habilidade</button>
 </form><div id="adminGrantSkillStatus" class="dash-status" aria-live="polite"></div>
 </section>
+<section class="dash-card admin-section admin-item-distribute-area" data-admin-section="distribution" id="adminItemDistribution">
+<h3>Distribuir item</h3><p class="dash-muted">Esta etapa adiciona ao inventário de um personagem um item que já existe no catálogo. Para criar ou editar o item, utilize a seção acima.</p>
+<form id="adminItemForm" class="dash-form">
+<label for="adminItemCharacter">Personagem</label><select id="adminItemCharacter" required><option value="">Selecione um personagem...</option></select>
+<label for="adminItemCatalogChoice">Item do catálogo</label><select id="adminItemCatalogChoice" required><option value="">Selecione um item...</option></select>
+<label for="adminItemReason">Justificativa administrativa</label><input id="adminItemReason" required minlength="3" maxlength="500">
+<button class="btn btn-dark" type="submit">Adicionar ao inventário</button>
+</form></section>
 <section class="dash-card admin-section" data-admin-section="skill" id="adminSkillManagement">
 <h3>Gerenciar habilidades</h3><div class="admin-help-note">Fluxo recomendado: identifique a habilidade → configure descrições e custos → defina requisitos → adicione modificadores → salve. Para alterar uma habilidade existente, selecione-a no campo de edição abaixo.</div>
 <p class="dash-muted">Cadastre a habilidade, defina os progenitores permitidos e configure os requisitos específicos de cada nível.</p>
@@ -2832,11 +2855,12 @@ input,select,textarea{
 <form id="adminCatalogItemForm" class="dash-form">
 <div class="admin-editor-section">
   <div class="admin-editor-heading"><span class="admin-step">01</span><div><h4>Identificação do item</h4><p>Defina o nome, a categoria e a descrição que aparecerão no catálogo.</p></div></div>
+  <input id="adminCatalogItemId" type="hidden">
   <div class="admin-form-grid admin-form-grid-two">
-<input id="adminCatalogItemId" type="hidden">
-<label for="adminCatalogItemName">Nome do item</label><input id="adminCatalogItemName" required>
-<label for="adminCatalogItemCategory">Categoria</label><select id="adminCatalogItemCategory"><option value="artifact">Artefato</option><option value="special_equipment">Equipamento especial</option></select>
-<label for="adminCatalogItemDescription">Descrição</label><textarea id="adminCatalogItemDescription"></textarea></div><div class="admin-editor-section"><div class="admin-editor-heading"><span class="admin-step">02</span><div><h4>Imagem e apresentação</h4><p>Adicione uma imagem para identificar visualmente o item.</p></div></div>
+    <div class="admin-item-field"><label for="adminCatalogItemName">Nome do item</label><input id="adminCatalogItemName" required></div>
+    <div class="admin-item-field"><label for="adminCatalogItemCategory">Categoria</label><select id="adminCatalogItemCategory"><option value="artifact">Artefato</option><option value="special_equipment">Equipamento especial</option></select></div>
+    <div class="admin-item-field admin-item-field-full"><label for="adminCatalogItemDescription">Descrição</label><textarea id="adminCatalogItemDescription"></textarea></div>
+  </div><div class="admin-editor-section"><div class="admin-editor-heading"><span class="admin-step">02</span><div><h4>Imagem e apresentação</h4><p>Adicione uma imagem para identificar visualmente o item.</p></div></div>
 <label for="adminCatalogItemImageMode">Imagem do item</label><select id="adminCatalogItemImageMode"><option value="upload">Enviar arquivo do computador</option><option value="url">Usar URL externa</option></select><div id="adminCatalogItemUploadWrap"><input id="adminCatalogItemFile" type="file" accept="image/jpeg,image/png,image/webp,image/gif"><small class="admin-field-help">Imagem quadrada (1:1), recomendação 1024 × 1024 px. JPEG, PNG, WebP ou GIF, até 5 MB.</small></div><div id="adminCatalogItemUrlWrap" class="hidden"><input id="adminCatalogItemImage" type="url" placeholder="https://..."></div><div class="admin-item-image-preview-wrap"><img id="adminCatalogItemImagePreview" class="hidden" alt="Prévia da imagem do item"></div>
 </div><div class="admin-editor-section"><div class="admin-editor-heading"><span class="admin-step">03</span><div><h4>Origem e efeitos</h4><p>Registre informações narrativas e requisitos informativos do equipamento.</p></div></div>
 <label for="adminCatalogItemOrigin">Origem (opcional)</label><input id="adminCatalogItemOrigin">
@@ -2846,14 +2870,7 @@ input,select,textarea{
 <div class="dash-row"><button class="btn btn-dark" type="submit" id="adminCatalogItemSave">Cadastrar item no catálogo</button><button class="btn btn-outline" type="button" id="adminCatalogItemReset">Limpar</button></div></div>
 </form>
 
-</div><div class="admin-item-distribute-area" data-admin-subsection="item-distribute"><hr>
-<h4>Distribuir item</h4><p class="dash-muted">Esta etapa adiciona ao inventário de um personagem um item que já existe no catálogo. Para criar ou editar o item, utilize a seção acima.</p>
-<form id="adminItemForm" class="dash-form">
-<label for="adminItemCharacter">Personagem</label><select id="adminItemCharacter" required><option value="">Selecione um personagem...</option></select>
-<label for="adminItemCatalogChoice">Item do catálogo</label><select id="adminItemCatalogChoice" required><option value="">Selecione um item...</option></select>
-<label for="adminItemReason">Justificativa administrativa</label><input id="adminItemReason" required minlength="3" maxlength="500">
-<button class="btn btn-dark" type="submit">Adicionar ao inventário</button>
-</form></div>
+</div>
 <p class="dash-muted admin-field-help">Selecione um item cadastrado para carregar seus dados no formulário ou para retirá-lo temporariamente do catálogo. A distribuição ao personagem é feita na seção “Distribuir item”.</p><div class="dash-row"><select id="adminCatalogItemSelect"><option value="">Escolha um item para editar...</option></select><button class="btn btn-outline" type="button" id="adminCatalogItemLoad">Editar item</button><button class="btn btn-outline" type="button" id="adminCatalogItemToggle">Ativar / desativar no catálogo</button></div>
 <div id="adminItemStatus" class="dash-status" aria-live="polite"></div>
 </section>
@@ -3827,19 +3844,7 @@ document.getElementById('adminSkillMax')?.addEventListener('input',applySkillCos
 applySkillCostMode();
 function setAdminSection(section){
  document.querySelectorAll('[data-admin-target]').forEach(b=>b.classList.toggle('active',b.dataset.adminTarget===section));
- const distribution=section==='distribution';
- document.querySelectorAll('.admin-section').forEach(el=>{
-  const active=el.dataset.adminSection===section || (distribution && ['grant-skill','item-catalog'].includes(el.dataset.adminSection));
-  el.classList.toggle('admin-section-active',active);
- });
- document.querySelectorAll('[data-admin-subsection]').forEach(el=>{
-  const active=distribution ? el.dataset.adminSubsection==='item-distribute' : el.dataset.adminSubsection===section;
-  el.classList.toggle('active',active);
- });
- if(distribution){
-  document.getElementById('adminGrantSkill')?.classList.add('admin-section-active');
-  document.getElementById('adminItemManagement')?.classList.add('admin-section-active');
- }
+ document.querySelectorAll('.admin-section').forEach(el=>el.classList.toggle('admin-section-active',el.dataset.adminSection===section));
 }
 document.querySelectorAll('[data-admin-target]').forEach(b=>b.addEventListener('click',()=>setAdminSection(b.dataset.adminTarget)));
 setAdminSection('kleos');
