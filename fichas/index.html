@@ -3432,11 +3432,20 @@ async function showCatalogDetail(kind,id,ownedLevel=null,characterIdOverride=nul
     return;
    }
    if(directSkill){
-    const {data:requirements}=await supabaseClient
-     .from('skill_level_requirements')
-     .select('target_level,requirement_type,attribute_code,required_attribute_level,required_skill_level,required_skill_id')
-     .eq('skill_id',id);
-    x={...directSkill,level_requirements:requirements||[]};
+    const [{data:requirements,error:requirementsError},{data:attributeModifiers,error:modifiersError}]=await Promise.all([
+     supabaseClient.from('skill_level_requirements')
+      .select('target_level,requirement_type,attribute_code,required_attribute_level,required_skill_level,required_skill_id')
+      .eq('skill_id',id),
+     supabaseClient.from('skill_attribute_modifiers')
+      .select('id,skill_level,attribute_code,modifier,max_base_level')
+      .eq('skill_id',id)
+      .order('skill_level')
+    ]);
+    if(requirementsError||modifiersError){
+     root.innerHTML=`<p class="dash-muted">Não foi possível carregar os dados complementares desta habilidade: ${escapeHtml((requirementsError||modifiersError).message)}</p>`;
+     return;
+    }
+    x={...directSkill,level_requirements:requirements||[],attribute_modifiers:attributeModifiers||[]};
    }
   }
   if(!x){root.innerHTML='<p class="dash-muted">As informações desta habilidade não foram encontradas no banco de dados. Verifique o cadastro e o vínculo com o personagem.</p>';return;}
@@ -3455,6 +3464,11 @@ async function showCatalogDetail(kind,id,ownedLevel=null,characterIdOverride=nul
    const cost=Array.isArray(costs)?costs[level-1]:costs[String(level)];
    const reqs=requirementRows.filter(r=>Number(r.target_level)===level).map(r=>r.requirement_type==='attribute'?`${r.attribute_code} nível ${r.required_attribute_level}`:`${r.required_skill_name||'Outra habilidade'} nível ${r.required_skill_level}`);
    const reqMarkup=reqs.length?reqs.map(v=>`<span class="level-req-chip">${escapeHtml(v)}</span>`).join(''):'<span class="level-req-none">Sem pré-requisitos adicionais</span>';
+   // Exibe os modificadores concedidos até este nível, mantendo ativos os dos níveis anteriores.
+   const levelModifiers=(x.attribute_modifiers||[]).filter(m=>Number(m.skill_level)<=level);
+   const modifierMarkup=levelModifiers.length
+    ?`<div class="catalog-level-modifiers"><small>Modificadores de atributos</small><div>${levelModifiers.map(m=>`<span class="level-modifier-chip ${Number(m.modifier)>=0?'positive':'negative'}">${Number(m.modifier)>0?'+':''}${escapeHtml(m.modifier)} ${escapeHtml(m.attribute_code)} <small>(até base ${escapeHtml(m.max_base_level)})</small></span>`).join('')}</div></div>`
+    :'';
    const canBuy=!!ownCharacter&&level===currentLevel+1;
    const already=level<=currentLevel;
    const button=already?'<button class="level-buy-button" disabled>Adquirido</button>':canBuy?`<button class="level-buy-button" data-buy-skill-level="${level}" data-buy-character-id="${escapeHtml(ownCharacter.id)}">Comprar nível ${level}</button>`:`<button class="level-buy-button" disabled>${own.length>1&&!ownCharacter?'Selecione um personagem':ownCharacter?'Compre o nível anterior':'Requer personagem aprovado'}</button>`;
