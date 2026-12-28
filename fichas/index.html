@@ -2863,7 +2863,7 @@ input,select,textarea{
     <input id="adminSkillModifierId" type="hidden">
     <div class="admin-form-grid">
       <div><label for="adminSkillModifierLevel">Nível em que é concedido</label><select id="adminSkillModifierLevel">${[1,2,3,4,5].map(n=>`<option value="${n}">Nível ${n}</option>`).join('')}</select></div>
-      <div><label for="adminSkillModifierAttribute">Atributo</label><select id="adminSkillModifierAttribute">${['FOR','VEL','AGI','RES','INT','PER','POD','CHA'].map(c=>`<option value="${c}">${c}</option>`).join('')}</select></div>
+      <div><label for="adminSkillModifierAttribute">Atributo</label><select id="adminSkillModifierAttribute">${['FOR','VEL','AGI','RES','INT','PER','POD','CAR'].map(c=>`<option value="${c}">${c}</option>`).join('')}</select></div>
       <div><label for="adminSkillModifierValue">Modificador</label><input id="adminSkillModifierValue" type="number" step="1" placeholder="Ex.: 1 ou -1" required></div>
       <div><label for="adminSkillModifierMaxBase">Limite do atributo-base</label><select id="adminSkillModifierMaxBase">${[1,2,3,4,5].map(n=>`<option value="${n}">Até ${n}</option>`).join('')}</select></div>
     </div>
@@ -3654,7 +3654,7 @@ function addNewSkillModifierRow(data = {}) {
     <div class="admin-dynamic-row-head"><strong>Modificador ${id}</strong><button type="button" class="remove-admin-row">Remover</button></div>
     <div class="admin-form-grid">
       <div><label>Nível em que é concedido</label><select class="new-mod-level">${[1,2,3,4,5].map(n=>`<option value="${n}" ${Number(data.skill_level||1)===n?'selected':''}>Nível ${n}</option>`).join('')}</select></div>
-      <div><label>Atributo</label><select class="new-mod-attribute">${['FOR','VEL','AGI','RES','INT','PER','POD','CHA'].map(c=>`<option value="${c}" ${data.attribute_code===c?'selected':''}>${c}</option>`).join('')}</select></div>
+      <div><label>Atributo</label><select class="new-mod-attribute">${['FOR','VEL','AGI','RES','INT','PER','POD','CAR'].map(c=>`<option value="${c}" ${data.attribute_code===c?'selected':''}>${c}</option>`).join('')}</select></div>
       <div><label>Valor (positivo ou negativo)</label><input class="new-mod-value" type="number" step="1" required placeholder="Ex.: 1 ou -1" value="${data.modifier??''}"></div>
       <div><label>Aplicável até atributo-base</label><select class="new-mod-max">${[1,2,3,4,5].map(n=>`<option value="${n}" ${Number(data.max_base_level||5)===n?'selected':''}>Nível ${n}</option>`).join('')}</select></div>
     </div>
@@ -3910,7 +3910,7 @@ async function loadSkillRequirements(){
  if(error){target.innerHTML=`<p class="dash-muted">Erro ao carregar requisitos: ${escapeHtml(error.message)}</p>`;return;}
  skillRequirementRows=data||[];
  const names=new Map(skillCatalogRows.map(x=>[x.id,x.name]));
- target.innerHTML=skillRequirementRows.length?[...new Set(skillRequirementRows.map(r=>r.target_level))].sort((a,b)=>a-b).map(level=>`<section class="requirement-level-group"><h5>Para alcançar o nível ${level}</h5>${skillRequirementRows.filter(r=>r.target_level===level).map(r=>`<div class="requirement-row"><div class="requirement-row-copy"><span class="requirement-kind-tag">${r.requirement_type==='attribute'?'Atributo':'Habilidade'}</span><strong>${r.requirement_type==='attribute'?`${({FOR:'Força',VEL:'Velocidade',AGI:'Agilidade',RES:'Resistência',INT:'Inteligência',PER:'Percepção',POD:'Poder',CHA:'Carisma'})[r.attribute_code]||r.attribute_code} nível ${r.required_attribute_level}`:`${escapeHtml(names.get(r.required_skill_id)||'Habilidade')} — nível ${r.required_skill_level}`}</strong></div><div class="dash-row"><button type="button" class="btn btn-outline" data-req-edit="${r.id}">Editar</button><button type="button" class="btn btn-outline" data-req-remove="${r.id}">Remover</button></div></div>`).join('')}</section>`).join(''):'<p class="dash-muted">Nenhum requisito cadastrado. Adicione requisitos de atributo, de habilidade ou os dois.</p>';
+ target.innerHTML=skillRequirementRows.length?[...new Set(skillRequirementRows.map(r=>r.target_level))].sort((a,b)=>a-b).map(level=>`<section class="requirement-level-group"><h5>Para alcançar o nível ${level}</h5>${skillRequirementRows.filter(r=>r.target_level===level).map(r=>`<div class="requirement-row"><div class="requirement-row-copy"><span class="requirement-kind-tag">${r.requirement_type==='attribute'?'Atributo':'Habilidade'}</span><strong>${r.requirement_type==='attribute'?`${({FOR:'Força',VEL:'Velocidade',AGI:'Agilidade',RES:'Resistência',INT:'Inteligência',PER:'Percepção',POD:'Poder',CAR:'Carisma'})[r.attribute_code]||r.attribute_code} nível ${r.required_attribute_level}`:`${escapeHtml(names.get(r.required_skill_id)||'Habilidade')} — nível ${r.required_skill_level}`}</strong></div><div class="dash-row"><button type="button" class="btn btn-outline" data-req-edit="${r.id}">Editar</button><button type="button" class="btn btn-outline" data-req-remove="${r.id}">Remover</button></div></div>`).join('')}</section>`).join(''):'<p class="dash-muted">Nenhum requisito cadastrado. Adicione requisitos de atributo, de habilidade ou os dois.</p>';
  target.querySelectorAll('[data-req-edit]').forEach(btn=>btn.addEventListener('click',()=>{
   const r=skillRequirementRows.find(x=>x.id===btn.dataset.reqEdit);document.getElementById('requirementEditorPanel').classList.remove('hidden');document.getElementById('openRequirementEditor').classList.add('hidden');document.getElementById('adminRequirementId').value=r.id;
   document.getElementById('adminRequirementTarget').value=String(r.target_level);document.getElementById('adminRequirementType').value=r.requirement_type;
@@ -4057,7 +4057,7 @@ document.getElementById('adminRemoveItemButton')?.addEventListener('click',async
 // Galeria pública, ficha em painel e navegação por perfil.
 let galleryRows = [], galleryPageIndex = 0, galleryMode = 'gallery', wizardStep = 0;
 const PAGE_SIZE = 6;
-const ATTR_CODES = ['FOR','VEL','AGI','RES','INT','PER','POD','CHA'];
+const ATTR_CODES = ['FOR','VEL','AGI','RES','INT','PER','POD','CAR'];
 function openOverlay(id){
  const target=document.getElementById(id);
  if(!target)return;
@@ -4082,9 +4082,9 @@ const ATTRIBUTE_LEVEL_DESCRIPTIONS={
  INT:{1:'Leitura de Grego Antigo em nível funcional e raciocínio tático simples.',2:'Leitura fluida de inscrições antigas, decifração de enigmas simples e identificação da espécie de monstros comuns.',3:'Identifica fraquezas ou pontos cegos de monstros de médio porte durante a batalha, permitindo orientar o grupo.',4:'Decifra símbolos arcanos e criptografias complexas da Névoa; formula planos táticos que concedem vantagem de posicionamento.',5:'Compreende instantaneamente o padrão de ataque de criaturas e adversários, antecipando armadilhas e identificando falhas mecânicas em defesas inimigas.'},
  PER:{1:'Consciência comum do entorno durante o combate; precisão básica para disparos ou arremessos a até 6 quadrados de distância.',2:'Capacidade de notar alterações sutis no ambiente, pistas ocultas e emboscadas simples antes de ser totalmente surpreendido. Precisão para disparos a até 8 quadrados.',3:'Consegue identificar ilusões simples e distorções da Névoa, além de notar alvos furtivos que estejam utilizando cobertura leve no terreno. Precisão para disparos a até 10 quadrados.',4:'Leitura rápida do campo de batalha e do comportamento dos oponentes, antecipando movimentos de alvos em cobertura ou sob pressão. Precisão para disparos a até 12 quadrados.',5:'Consciência total do perímetro de combate; identifica instantaneamente distorções complexas da Névoa, armadilhas ocultas e oponentes camuflados. Pontaria impecável no limite de alcance do mapa.'},
  POD:{1:'Piso de todo semideus. Permite manifestar habilidades inatas simples sem esforço.',2:'Sustentação mística constante, permitindo usar habilidades inatas com maior frequência sem desgaste tão aparente.',3:'A essência divina se consolida no semideus. Permite manifestações de maior impacto ou área e um controle mais preciso sobre as suas capacidades. É o pré-requisito para liberação do nível 1 de Habilidades Raras.',4:'Suporta o uso intenso e contínuo da herança divina sem fadiga imediata. Capacita o semideus a realizar demonstrações extraordinárias de poder e alta influência — como o domínio de grandes massas de água por Percy ou a indução de entes primordiais através do Charmspeak de Piper.',5:'Domínio pleno sobre o sangue olímpico. Concede controle e alcance máximos sobre suas capacidades divinas sem demonstrar cansaço, equiparando o semideus à imponência e presença de divindades menores.'},
- CHA:{1:'Presença agradável e comunicação clara. Consegue causar uma primeira impressão positiva e conversar com desconhecidos com naturalidade.',2:'Demonstra confiança e facilidade para criar vínculos. Consegue tranquilizar pessoas receptivas e manter a atenção em conversas comuns.',3:'Possui presença marcante e boa capacidade de persuasão. Consegue conduzir negociações e inspirar confiança, desde que seus argumentos sejam plausíveis.',4:'Exerce forte influência social. Sua postura, eloquência e leitura das pessoas permitem mobilizar grupos e resistir a pressões sociais comuns.',5:'Carisma excepcional, capaz de dominar a atenção de um ambiente e inspirar ou persuadir grupos com grande eficácia. Não controla mentes nem substitui habilidades sobrenaturais específicas.'}
+ CAR:{1:'Possui uma presença comum, sem exercer influência significativa sobre as pessoas ao redor. Sua capacidade de comunicação e convencimento depende principalmente de sua personalidade, argumentos e interpretação.',2:'Possui uma personalidade perceptível e consegue transmitir suas intenções com clareza. Demonstra certa facilidade para estabelecer conexões, expressar opiniões e influenciar interações cotidianas.',3:'Possui uma presença que naturalmente chama atenção. Consegue transmitir confiança, convencer pessoas com maior facilidade e influenciar o comportamento de indivíduos em situações sociais. Sua personalidade tende a deixar uma impressão duradoura.',4:'Exerce forte influência sobre as pessoas ao seu redor. Possui facilidade para liderar grupos, inspirar confiança, intimidar adversários ou conduzir situações sociais. Sua presença é marcante mesmo em ambientes com muitas pessoas.',5:'Possui uma personalidade excepcionalmente marcante e uma presença difícil de ignorar. Sua capacidade de influência permite mobilizar grupos, conquistar a atenção de multidões e exercer forte impacto sobre o comportamento e as emoções das pessoas ao seu redor.'}
 };
-const ATTRIBUTE_LABELS={FOR:'Força',VEL:'Velocidade',AGI:'Agilidade',RES:'Resistência',INT:'Inteligência',PER:'Percepção',POD:'Poder',CHA:'Carisma'};
+const ATTRIBUTE_LABELS={FOR:'Força',VEL:'Velocidade',AGI:'Agilidade',RES:'Resistência',INT:'Inteligência',PER:'Percepção',POD:'Poder',CAR:'Carisma'};
 let attributePurchaseCharacter=null;
 let attributeCostRows=[];
 async function loadAttributePurchasePanel(preferredCharacterId=null){
@@ -4136,7 +4136,7 @@ async function renderAttributePurchaseCards(){
  const balance=Number(account?.available_balance||0);
  document.getElementById('attributeBalance').textContent=`Saldo disponível: ${balance.toLocaleString('pt-BR')} Kleos`;
  grid.innerHTML='';
- ['FOR','VEL','AGI','RES','INT','PER','POD','CHA'].forEach(code=>{
+ ['FOR','VEL','AGI','RES','INT','PER','POD','CAR'].forEach(code=>{
   const current=Math.max(1,Number(levels[code]||1));
   const next=current+1;
   const costRow=attributeCostRows.find(x=>Number(x.level)===next);
@@ -4182,7 +4182,7 @@ function renderAttributeEvolutionHistory(events,error){
  const rows=(events||[]).filter(event=>event.details&&event.details.attribute);
  if(count)count.textContent=`${rows.length} ${rows.length===1?'registro':'registros'}`;
  if(!rows.length){list.innerHTML='<div class="attribute-history-empty"><span aria-hidden="true">✧</span><strong>Nenhuma evolução registrada</strong><p>Quando este personagem aprimorar um atributo, os registros aparecerão aqui.</p></div>';return;}
- const labels={FOR:'Força',VEL:'Velocidade',AGI:'Agilidade',RES:'Resistência',INT:'Inteligência',PER:'Percepção',POD:'Poder',CHA:'Carisma'};
+ const labels={FOR:'Força',VEL:'Velocidade',AGI:'Agilidade',RES:'Resistência',INT:'Inteligência',PER:'Percepção',POD:'Poder',CAR:'Carisma'};
  list.innerHTML=rows.map(event=>{
   const d=event.details||{};const code=String(d.attribute||'').toUpperCase();
   const previous=d.previous_level??'—';const next=d.new_level??'—';
@@ -4734,7 +4734,7 @@ function getRpcCharacterId(result){
 // Garante a progressão inicial: sete atributos, habilidades inatas do progenitor divino e, quando selecionada, da origem Caçadora de Ártemis.
 async function ensureInitialCharacterProgress(characterId, divineParent, secondaryOrigin=null){
   if(!characterId) throw Error('Não foi possível identificar o personagem para inicializar seus atributos e habilidades.');
-  const attributeCodes=['FOR','VEL','AGI','RES','INT','PER','POD','CHA'];
+  const attributeCodes=['FOR','VEL','AGI','RES','INT','PER','POD','CAR'];
   const [{data:currentAttributes,error:attrReadError},{data:currentSkills,error:skillReadError},{data:innateSkills,error:innateReadError}]=await Promise.all([
     supabaseClient.from('character_attributes').select('attribute_code').eq('character_id',characterId),
     supabaseClient.from('character_skills').select('skill_id').eq('character_id',characterId),
@@ -5134,10 +5134,3 @@ if(!window.__attributeTooltipHandlersBound){
 
 </body>
 </html>
-
-
-/* Identificação da conta Discord responsável pela ficha */
-#sheetOverlay .sheet-owner-discord{display:flex;flex-direction:column;gap:4px;margin:12px 3px 2px;padding:10px 11px;border:1px solid #b18b61;border-radius:9px;background:linear-gradient(135deg,#30243a,#211927);min-width:0}
-#sheetOverlay .sheet-owner-discord small{color:#d7b98c;font:700 9px Inter,sans-serif;letter-spacing:1px;text-transform:uppercase}
-#sheetOverlay .sheet-owner-discord strong{color:#f4e5d0;font:600 12px Inter,sans-serif;overflow-wrap:anywhere}
-@media(max-width:760px){#sheetOverlay .sheet-owner-discord{grid-column:2;margin-top:7px}}
