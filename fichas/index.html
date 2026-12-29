@@ -4018,6 +4018,37 @@ itemImageFile?.addEventListener('change',()=>{
  previewAdminItemImage(URL.createObjectURL(file));
 });
 itemImageUrl?.addEventListener('input',()=>previewAdminItemImage(itemImageUrl.value.trim()));
+async function uploadImageToR2(file, uploadType){
+  if(!file) return null;
+  if(file.size>5242880||!allowedImageTypes.includes(file.type)){
+    throw Error('Imagem inválida: formatos aceitos JPEG, PNG, WebP e GIF, até 5 MB.');
+  }
+  const {data:sessionData,error:sessionError}=await supabaseClient.auth.getSession();
+  if(sessionError||!sessionData?.session?.access_token){
+    throw Error('Sua sessão expirou. Entre novamente no portal.');
+  }
+  let response;
+  try{
+    response=await fetch('https://arquivos-semideuses-upload.eternanoite20.workers.dev/',{
+      method:'POST',
+      headers:{
+        'Authorization':`Bearer ${sessionData.session.access_token}`,
+        'Content-Type':file.type,
+        'X-Upload-Type':uploadType
+      },
+      body:file
+    });
+  }catch(error){
+    throw Error('Não foi possível conectar ao serviço de imagens: '+error.message);
+  }
+  let result={};
+  try{result=await response.json();}catch{}
+  if(!response.ok||!result.success||!result.url){
+    throw Error(result.error||`Falha no envio da imagem (HTTP ${response.status}).`);
+  }
+  return result.url;
+}
+
 async function resolveAdminItemImage(existingUrl=''){
  if(itemImageMode.value==='url'){
   const url=itemImageUrl.value.trim();
@@ -4025,12 +4056,7 @@ async function resolveAdminItemImage(existingUrl=''){
   return url||null;
  }
  const file=itemImageFile.files?.[0];if(!file)return existingUrl||null;
- if(file.size>5242880||!allowedImageTypes.includes(file.type))throw Error('Imagem inválida. Use JPEG, PNG, WebP ou GIF com até 5 MB.');
- const ext={'image/jpeg':'jpg','image/png':'png','image/webp':'webp','image/gif':'gif'}[file.type];
- const path=`items/${currentUserId}/${crypto.randomUUID()}.${ext}`;
- const {error}=await supabaseClient.storage.from('character-images').upload(path,file,{contentType:file.type,upsert:false});
- if(error)throw Error('Falha no envio da imagem: '+error.message);
- return supabaseClient.storage.from('character-images').getPublicUrl(path).data.publicUrl;
+ return await uploadImageToR2(file,'item');
 }
 
 document.getElementById('adminCatalogItemReset')?.addEventListener('click',resetCatalogItemForm);
@@ -4797,12 +4823,7 @@ async function resolveImageUrl(){
   }
   const file=charImageFile.files[0];
   if(!file)return existingImageUrl||null;
-  if(file.size>5242880||!allowedImageTypes.includes(file.type))throw Error('Imagem inválida: formatos aceitos JPEG, PNG, WebP e GIF, até 5 MB.');
-  const ext={'image/jpeg':'jpg','image/png':'png','image/webp':'webp','image/gif':'gif'}[file.type];
-  const path=`${currentUserId}/${crypto.randomUUID()}.${ext}`;
-  const {error}=await supabaseClient.storage.from('character-images').upload(path,file,{contentType:file.type,upsert:false});
-  if(error)throw Error('Falha no envio da imagem: '+error.message);
-  return supabaseClient.storage.from('character-images').getPublicUrl(path).data.publicUrl;
+  return await uploadImageToR2(file,'character');
 }
 function getRpcCharacterId(result){
   if(typeof result==='string'&&/^[a-f\d-]{36}$/i.test(result))return result;
