@@ -360,6 +360,9 @@ a{color:inherit;text-decoration:none}button,input{font:inherit}.shell{width:min(
 .sheet-delete-button{background:#7b3f49!important;color:#fff4e8!important;border:1px solid #a86c6d!important}
 .sheet-delete-button:hover{background:#63313b!important}
 .sheet-delete-button:disabled{opacity:.6;cursor:wait}
+.sheet-reset-button{background:#8a5b27!important;color:#fff7e8!important;border:1px solid #b98545!important}
+.sheet-reset-button:hover{background:#70471f!important}
+.sheet-reset-button:disabled{opacity:.6;cursor:not-allowed}
 
 /* Refinamento visual da navegação e dos cards */
 .portal-nav{border-bottom:2px solid #c9a477!important;background:linear-gradient(90deg,#f5e7d0,#f9efdf)!important;min-height:48px!important;padding:6px 12px!important}
@@ -4279,7 +4282,7 @@ async function loadGallery(){const {data,error}=await supabaseClient.from('chara
 async function openCharacterSheet(id,initialTab='general'){
  const content=document.getElementById('sheetContent');content.innerHTML='<p class="dash-muted">Carregando ficha...</p>';openOverlay('sheetOverlay');
  const c=galleryRows.find(x=>x.id===id);if(!c)return;document.getElementById('sheetTitle').textContent=c.name||'Ficha do personagem';
- const [{data:attrs},{data:effectiveAttributes},{data:skills},{data:items},{data:kleosAccount,error:kleosError},{data:feats,error:featsError},{data:activity,error:activityError},{data:ownerProfile,error:ownerProfileError}]=await Promise.all([
+ const [{data:attrs},{data:effectiveAttributes},{data:skills},{data:items},{data:kleosAccount,error:kleosError},{data:feats,error:featsError},{data:activity,error:activityError},{data:ownerProfile,error:ownerProfileError},{data:resetUsed,error:resetStatusError}]=await Promise.all([
   supabaseClient.from('character_attributes').select('attribute_code,level').eq('character_id',id),
    supabaseClient.rpc('get_character_attributes_effective',{p_character_id:id}),
   supabaseClient.from('character_skills').select('skill_id,level,skills(name,description,category,level_descriptions)').eq('character_id',id),
@@ -4287,7 +4290,10 @@ async function openCharacterSheet(id,initialTab='general'){
   supabaseClient.from('kleos_accounts').select('total_balance,available_balance').eq('character_id',id).maybeSingle(),
   supabaseClient.from('character_feats').select('title,description').eq('character_id',id),
   supabaseClient.from('character_activity_log').select('event_type,title,description,kleos_delta,details,created_at').eq('character_id',id).order('created_at',{ascending:false}).limit(100),
-  supabaseClient.from('profiles').select('display_name').eq('id',c.owner_id).maybeSingle()
+  supabaseClient.from('profiles').select('display_name').eq('id',c.owner_id).maybeSingle(),
+  c.owner_id===currentUserId&&c.status==='approved'
+   ? supabaseClient.rpc('get_character_progression_reset_status',{p_character_id:id})
+   : Promise.resolve({data:null,error:null})
  ]);
  const amap=Object.fromEntries((attrs||[]).map(a=>[a.attribute_code,Number(a.level)]));
   const effectiveMap=effectiveAttributes||{};
@@ -4345,6 +4351,14 @@ async function openCharacterSheet(id,initialTab='general'){
   actions.className='sheet-edit-actions';
   if(!actions.isConnected)content.appendChild(actions);
   const del=document.createElement('button');del.className='btn sheet-delete-button';del.type='button';del.textContent='Solicitar exclusão';del.addEventListener('click',()=>requestCharacterDeletion(c,del));actions.appendChild(del);
+  const reset=document.createElement('button');
+  reset.className='btn sheet-reset-button';
+  reset.type='button';
+  reset.textContent=resetStatusError?'Reset indisponível':(resetUsed?'Reset já utilizado':'Resetar progressão');
+  reset.disabled=!!resetStatusError||resetUsed===true;
+  reset.title=resetStatusError?'Não foi possível verificar a disponibilidade do reset.':(resetUsed?'Este personagem já utilizou seu reset único.':'Restaura atributos e habilidades e devolve os Kleos gastos.');
+  reset.addEventListener('click',()=>resetCharacterProgression(c,reset,kleosAvailable,kleosTotal));
+  actions.appendChild(reset);
  }
  if(currentUserRole==='admin'){
   const actions=content.querySelector('.sheet-edit-actions')||document.createElement('div');
@@ -4521,6 +4535,31 @@ async function reviewCharacterDeletion(requestId,decision){
  status.textContent=error?'Erro: '+error.message:(decision==='approve'?'Solicitação aprovada e personagem excluído.':'Solicitação rejeitada.');
  await loadCharacterDeletionRequests();await loadGallery();
 }
+async function resetCharacterProgression(character,button,available,total){
+ const refund=Math.max(0,Number(total||0)-Number(available||0));
+ const formatted=n=>new Intl.NumberFormat('pt-BR').format(n);
+ const confirmed=confirm(`Resetar completamente a progressão de ${character.name||'este personagem'}?\n\n• Os oito atributos voltarão ao nível 1.\n• As habilidades inatas compatíveis permanecerão no nível 1.\n• Todas as habilidades comuns e raras serão removidas.\n• O saldo disponível passará de ${formatted(available)} para ${formatted(total)} Kleos.\n• ${formatted(refund)} Kleos serão devolvidos.\n\nEste reset só pode ser utilizado uma vez por personagem e não pode ser desfeito.`);
+ if(!confirmed)return;
+ button.disabled=true;
+ button.textContent='Resetando...';
+ const {data,error}=await supabaseClient.rpc('reset_character_progression',{p_character_id:character.id});
+ if(error){
+  alert('Não foi possível resetar a progressão: '+error.message);
+  button.disabled=false;
+  button.textContent='Resetar progressão';
+  return;
+ }
+ if(data&&typeof data==='object'&&(data.success===false||data.error)){
+  alert(data.message||data.error||'O banco não confirmou o reset.');
+  button.disabled=false;
+  button.textContent='Resetar progressão';
+  return;
+ }
+ alert(`Reset realizado com sucesso.\n\n${formatted(Number(data?.kleos_refunded??refund))} Kleos devolvidos.\nSaldo disponível: ${formatted(Number(data?.available_balance??total))} Kleos.`);
+ await loadGallery();
+ await openCharacterSheet(character.id);
+}
+
 async function deleteCharacterAsAdmin(character){
  const name=character.name||'este personagem';
  if(!confirm(`Tem certeza de que deseja excluir "${name}"? Esta ação não poderá ser desfeita.`))return;
