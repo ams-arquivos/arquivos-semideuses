@@ -2769,19 +2769,19 @@ input,select,textarea{
 <div class="admin-content"><div class="dashboard-grid">
 <section class="dash-card admin-section" data-admin-section="remove-catalog" id="adminRemoveCatalog">
 <h3>Excluir item ou habilidade</h3>
-<p class="dash-muted">A remoção é feita por desativação no catálogo, preservando o histórico e os vínculos existentes nas fichas. O conteúdo deixa de aparecer para novas compras ou distribuições.</p>
+<p class="dash-muted">A exclusão é definitiva: habilidades serão removidas das fichas dos personagens e itens serão removidos dos inventários. Esta ação não pode ser desfeita.</p>
 <div class="remove-catalog-block">
 <h4>Habilidades</h4>
 <label for="adminRemoveSkillSelect">Selecione a habilidade</label>
 <select id="adminRemoveSkillSelect"><option value="">Carregando habilidades...</option></select>
-<button type="button" class="btn btn-danger-soft" id="adminRemoveSkillButton">Excluir habilidade do catálogo</button>
+<button type="button" class="btn btn-danger-soft" id="adminRemoveSkillButton">Excluir habilidade definitivamente</button>
 <div id="adminRemoveSkillStatus" class="dash-status" aria-live="polite"></div>
 </div>
 <div class="remove-catalog-block">
 <h4>Itens</h4>
 <label for="adminRemoveItemSelect">Selecione o item</label>
 <select id="adminRemoveItemSelect"><option value="">Carregando itens...</option></select>
-<button type="button" class="btn btn-danger-soft" id="adminRemoveItemButton">Excluir item do catálogo</button>
+<button type="button" class="btn btn-danger-soft" id="adminRemoveItemButton">Excluir item definitivamente</button>
 <div id="adminRemoveItemStatus" class="dash-status" aria-live="polite"></div>
 </div>
 </section>
@@ -2911,7 +2911,7 @@ input,select,textarea{
 </form>
 
 </div>
-<p class="dash-muted admin-field-help">Selecione um item cadastrado para carregar seus dados no formulário ou para retirá-lo temporariamente do catálogo. A distribuição ao personagem é feita na seção “Distribuir item”.</p><div class="dash-row"><select id="adminCatalogItemSelect"><option value="">Escolha um item para editar...</option></select><button class="btn btn-outline" type="button" id="adminCatalogItemLoad">Editar item</button><button class="btn btn-outline" type="button" id="adminCatalogItemToggle">Ativar / desativar no catálogo</button></div>
+<p class="dash-muted admin-field-help">Selecione um item cadastrado para carregar seus dados no formulário. Para excluí-lo definitivamente, utilize a seção “Excluir item ou habilidade”. A distribuição ao personagem é feita na seção “Distribuir item”.</p><div class="dash-row"><select id="adminCatalogItemSelect"><option value="">Escolha um item para editar...</option></select><button class="btn btn-outline" type="button" id="adminCatalogItemLoad">Editar item</button><button class="btn btn-outline" type="button" id="adminCatalogItemToggle">Ativar / desativar no catálogo</button></div>
 <div id="adminItemStatus" class="dash-status" aria-live="polite"></div>
 </section>
 </div></div></div><section class="dash-card"><h3>Resumo da conta</h3><p class="dash-muted">Acesso administrativo e permissões são conferidos pelo banco de dados.</p><div id="adminSummary" class="dash-item">Acesso administrativo confirmado.</div></section>
@@ -4018,37 +4018,6 @@ itemImageFile?.addEventListener('change',()=>{
  previewAdminItemImage(URL.createObjectURL(file));
 });
 itemImageUrl?.addEventListener('input',()=>previewAdminItemImage(itemImageUrl.value.trim()));
-async function uploadImageToR2(file, uploadType){
-  if(!file) return null;
-  if(file.size>5242880||!allowedImageTypes.includes(file.type)){
-    throw Error('Imagem inválida: formatos aceitos JPEG, PNG, WebP e GIF, até 5 MB.');
-  }
-  const {data:sessionData,error:sessionError}=await supabaseClient.auth.getSession();
-  if(sessionError||!sessionData?.session?.access_token){
-    throw Error('Sua sessão expirou. Entre novamente no portal.');
-  }
-  let response;
-  try{
-    response=await fetch('https://arquivos-semideuses-upload.eternanoite20.workers.dev/',{
-      method:'POST',
-      headers:{
-        'Authorization':`Bearer ${sessionData.session.access_token}`,
-        'Content-Type':file.type,
-        'X-Upload-Type':uploadType
-      },
-      body:file
-    });
-  }catch(error){
-    throw Error('Não foi possível conectar ao serviço de imagens: '+error.message);
-  }
-  let result={};
-  try{result=await response.json();}catch{}
-  if(!response.ok||!result.success||!result.url){
-    throw Error(result.error||`Falha no envio da imagem (HTTP ${response.status}).`);
-  }
-  return result.url;
-}
-
 async function resolveAdminItemImage(existingUrl=''){
  if(itemImageMode.value==='url'){
   const url=itemImageUrl.value.trim();
@@ -4056,7 +4025,12 @@ async function resolveAdminItemImage(existingUrl=''){
   return url||null;
  }
  const file=itemImageFile.files?.[0];if(!file)return existingUrl||null;
- return await uploadImageToR2(file,'item');
+ if(file.size>5242880||!allowedImageTypes.includes(file.type))throw Error('Imagem inválida. Use JPEG, PNG, WebP ou GIF com até 5 MB.');
+ const ext={'image/jpeg':'jpg','image/png':'png','image/webp':'webp','image/gif':'gif'}[file.type];
+ const path=`items/${currentUserId}/${crypto.randomUUID()}.${ext}`;
+ const {error}=await supabaseClient.storage.from('character-images').upload(path,file,{contentType:file.type,upsert:false});
+ if(error)throw Error('Falha no envio da imagem: '+error.message);
+ return supabaseClient.storage.from('character-images').getPublicUrl(path).data.publicUrl;
 }
 
 document.getElementById('adminCatalogItemReset')?.addEventListener('click',resetCatalogItemForm);
@@ -4106,21 +4080,19 @@ function populateCatalogRemovalSelectors(){
 document.getElementById('adminRemoveSkillButton')?.addEventListener('click',async()=>{
  const id=document.getElementById('adminRemoveSkillSelect').value;const x=skillCatalogRows.find(v=>v.id===id);
  const out=document.getElementById('adminRemoveSkillStatus');if(!x){out.textContent='Selecione uma habilidade.';return;}
- if(!x.is_active){out.textContent='Esta habilidade já está desativada.';return;}
- if(!confirm(`Retirar "${x.name}" do catálogo? Ela continuará registrada nas fichas que já a possuem.`))return;
- const reason=prompt('Justificativa administrativa para retirar a habilidade do catálogo:');if(!reason||reason.trim().length<3)return;
- const {error}=await supabaseClient.rpc('admin_set_skill_active',{p_skill_id:id,p_is_active:false,p_reason:reason.trim()});
- out.textContent=error?'Não foi possível excluir: '+error.message:'Habilidade retirada do catálogo.';
+ if(!confirm(`EXCLUSÃO DEFINITIVA\n\nA habilidade "${x.name}" será removida do catálogo e de todas as fichas que a possuem. Esta ação não pode ser desfeita. Continuar?`))return;
+ const reason=prompt('Justificativa administrativa para excluir definitivamente a habilidade:');if(!reason||reason.trim().length<3)return;
+ const {error}=await supabaseClient.rpc('admin_delete_skill',{p_skill_id:id,p_reason:reason.trim()});
+ out.textContent=error?'Não foi possível excluir: '+error.message:'Habilidade excluída definitivamente, inclusive das fichas dos personagens.';
  if(!error){await loadSkillCatalog();populateCatalogRemovalSelectors();}
 });
 document.getElementById('adminRemoveItemButton')?.addEventListener('click',async()=>{
  const id=document.getElementById('adminRemoveItemSelect').value;const x=inventoryCatalog.find(v=>v.id===id);
  const out=document.getElementById('adminRemoveItemStatus');if(!x){out.textContent='Selecione um item.';return;}
- if(!x.is_active){out.textContent='Este item já está desativado.';return;}
- if(!confirm(`Retirar "${x.name}" do catálogo? Ele continuará nos inventários que já o possuem.`))return;
- const reason=prompt('Justificativa administrativa para retirar o item do catálogo:');if(!reason||reason.trim().length<3)return;
- const {error}=await supabaseClient.rpc('admin_set_catalog_item_active',{p_item_id:id,p_is_active:false,p_reason:reason.trim()});
- out.textContent=error?'Não foi possível excluir: '+error.message:'Item retirado do catálogo.';
+ if(!confirm(`EXCLUSÃO DEFINITIVA\n\nO item "${x.name}" será removido do catálogo e de todos os inventários dos personagens que o possuem. Esta ação não pode ser desfeita. Continuar?`))return;
+ const reason=prompt('Justificativa administrativa para excluir definitivamente o item:');if(!reason||reason.trim().length<3)return;
+ const {error}=await supabaseClient.rpc('admin_delete_catalog_item',{p_item_id:id,p_reason:reason.trim()});
+ out.textContent=error?'Não foi possível excluir: '+error.message:'Item excluído definitivamente, inclusive dos inventários dos personagens.';
  if(!error){await loadInventoryCatalog();populateCatalogRemovalSelectors();}
 });
 
@@ -4823,7 +4795,12 @@ async function resolveImageUrl(){
   }
   const file=charImageFile.files[0];
   if(!file)return existingImageUrl||null;
-  return await uploadImageToR2(file,'character');
+  if(file.size>5242880||!allowedImageTypes.includes(file.type))throw Error('Imagem inválida: formatos aceitos JPEG, PNG, WebP e GIF, até 5 MB.');
+  const ext={'image/jpeg':'jpg','image/png':'png','image/webp':'webp','image/gif':'gif'}[file.type];
+  const path=`${currentUserId}/${crypto.randomUUID()}.${ext}`;
+  const {error}=await supabaseClient.storage.from('character-images').upload(path,file,{contentType:file.type,upsert:false});
+  if(error)throw Error('Falha no envio da imagem: '+error.message);
+  return supabaseClient.storage.from('character-images').getPublicUrl(path).data.publicUrl;
 }
 function getRpcCharacterId(result){
   if(typeof result==='string'&&/^[a-f\d-]{36}$/i.test(result))return result;
