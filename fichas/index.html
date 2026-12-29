@@ -4656,7 +4656,9 @@ function loadCharacterIntoWizard(c,{adminEdit=false}={}){
   charAlignment.value=c.alignment||'';
   populateDivineParentOptions(c.divine_parent||'');
   charParent.value=c.divine_parent||'';
-  charParent.disabled=true;
+  // Rascunhos e fichas rejeitadas podem alterar o progenitor; fichas aprovadas
+  // mantêm esse campo bloqueado para jogadores (administradores podem editar).
+  charParent.disabled=(c.status==='approved'&&!adminEditingCharacter);
   byId('charSecondaryOrigin').value=c.secondary_origin||'';
   charFlaw.value=c.fatal_flaw||'';
   charBeads.value=c.necklace_beads_count??0;
