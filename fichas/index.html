@@ -658,6 +658,14 @@ a{color:inherit;text-decoration:none}button,input{font:inherit}.shell{width:min(
 #sheetOverlay .sheet-profile .sheet-owner-discord strong{display:inline!important;color:#214d78!important;font:700 10px/1.2 Inter,sans-serif!important;letter-spacing:.35px!important;text-transform:none!important;}
 @media(max-width:760px){#adminOverlay #adminItemManagement .admin-form-grid{grid-template-columns:minmax(0,1fr)!important;}#adminOverlay #adminItemManagement .admin-item-field-full{grid-column:auto!important;}}
 
+
+/* Legibilidade dos títulos e indicadores de disponibilidade do catálogo */
+#adminSkillManagement .admin-editor-heading h4,
+#adminSkillManagement .admin-editor-heading .admin-step{color:#49364d!important;opacity:1!important}
+#adminSkillManagement .admin-editor-heading p{color:#665b62!important}
+.catalog-availability{display:inline-flex;align-items:center;width:fit-content;margin-top:8px;padding:4px 8px;border:1px solid rgba(126,91,52,.25);border-radius:6px;background:rgba(190,151,98,.12);color:#6b4c2d;font-size:11px;font-weight:600}
+.skill-compact-card .catalog-availability{margin-top:6px}
+
 </style>
 <style>
 
@@ -3469,8 +3477,8 @@ async function showCatalogDetail(kind,id,ownedLevel=null,characterIdOverride=nul
    const cost=Array.isArray(costs)?costs[level-1]:costs[String(level)];
    const reqs=requirementRows.filter(r=>Number(r.target_level)===level).map(r=>r.requirement_type==='attribute'?`${r.attribute_code} nível ${r.required_attribute_level}`:`${r.required_skill_name||'Outra habilidade'} nível ${r.required_skill_level}`);
    const reqMarkup=reqs.length?reqs.map(v=>`<span class="level-req-chip">${escapeHtml(v)}</span>`).join(''):'<span class="level-req-none">Sem pré-requisitos adicionais</span>';
-   // Exibe os modificadores concedidos até este nível, mantendo ativos os dos níveis anteriores.
-   const levelModifiers=(x.attribute_modifiers||[]).filter(m=>Number(m.skill_level)<=level);
+   // Exibe o modificador somente no nível em que ele é concedido.
+   const levelModifiers=(x.attribute_modifiers||[]).filter(m=>Number(m.skill_level)===level);
    const modifierMarkup=levelModifiers.length
     ?`<div class="catalog-level-modifiers"><small>Modificadores de atributos</small><div>${levelModifiers.map(m=>`<span class="level-modifier-chip ${Number(m.modifier)>=0?'positive':'negative'}">${Number(m.modifier)>0?'+':''}${escapeHtml(m.modifier)} ${escapeHtml(m.attribute_code)} <small>(até base ${escapeHtml(m.max_base_level)})</small></span>`).join('')}</div></div>`
     :'';
@@ -3479,7 +3487,7 @@ async function showCatalogDetail(kind,id,ownedLevel=null,characterIdOverride=nul
    const button=already?'<button class="level-buy-button" disabled>Adquirido</button>':canBuy?`<button class="level-buy-button" data-buy-skill-level="${level}" data-buy-character-id="${escapeHtml(ownCharacter.id)}">Comprar nível ${level}</button>`:`<button class="level-buy-button" disabled>${own.length>1&&!ownCharacter?'Selecione um personagem':ownCharacter?'Compre o nível anterior':'Requer personagem aprovado'}</button>`;
    return `<article class="catalog-level-card"><div class="catalog-level-heading"><h4>Nível ${level}</h4>${button}</div><p>${escapeHtml(desc)}</p><div class="catalog-level-requirements"><small>Pré-requisitos</small><div>${reqMarkup}</div></div>${modifierMarkup}<small class="catalog-level-cost">Custo: ${cost===undefined?'Não informado':escapeHtml(cost)+' Kleos'}</small></article>`;
   }).join('');
-  root.innerHTML=`<div class="catalog-detail-heading"><span class="skill-category">${({innate:'Inata',common:'Comum',rare:'Rara'})[x.category]||x.category}</span><span class="skill-nature ${x.skill_type==='passive'?'passive':'active'}">${x.skill_type==='passive'?'Passiva':'Ativa'}</span><h2>${escapeHtml(x.name)}</h2><p>${escapeHtml(x.description||'Sem descrição cadastrada.')}</p><div><strong>Podem utilizar:</strong><div class="skill-divinity-list">${(x.allowed_divinities||[]).length?(x.allowed_divinities||[]).map(d=>`<span class="skill-divinity-chip">${escapeHtml(d)}</span>`).join(''):'<span class="skill-divinity-chip">Livre</span>'}</div></div></div><h3>Comprar / evoluir habilidade</h3>${characterPicker}<p class="catalog-buy-note">${ownCharacter?`Progressão de ${escapeHtml(ownCharacter.name)} — nível atual: ${currentLevel}/${Number(x.max_level||1)}.`:own.length>1?'Selecione um personagem para consultar seu nível e liberar a compra.':'Para comprar níveis, é necessário ter um personagem aprovado vinculado à sua conta.'}</p><div class="catalog-level-list">${levels}</div><h3>Quem possui</h3><div class="catalog-owner-list">${ownerHtml}</div>`;
+  root.innerHTML=`<div class="catalog-detail-heading"><span class="skill-category">${({innate:'Inata',common:'Comum',rare:'Rara'})[x.category]||x.category}</span><span class="skill-nature ${x.skill_type==='passive'?'passive':'active'}">${x.skill_type==='passive'?'Passiva':'Ativa'}</span><h2>${escapeHtml(x.name)}</h2><p>${escapeHtml(x.description||'Sem descrição cadastrada.')}</p><p class="catalog-availability"><strong>Disponibilidade:</strong> ${x.category==='rare'?`${Number(x.user_count||0)}/${Number(x.user_limit||2)} usuários`:'Ilimitado'}</p><div><strong>Podem utilizar:</strong><div class="skill-divinity-list">${(x.allowed_divinities||[]).length?(x.allowed_divinities||[]).map(d=>`<span class="skill-divinity-chip">${escapeHtml(d)}</span>`).join(''):'<span class="skill-divinity-chip">Livre</span>'}</div></div></div><h3>Comprar / evoluir habilidade</h3>${characterPicker}<div class="catalog-level-list">${levels}</div><h3>Quem possui</h3><div class="catalog-owner-list">${ownerHtml}</div>`;
   root.querySelector('#catalogPurchaseCharacter')?.addEventListener('change',e=>showCatalogDetail('skill',id,null,e.target.value||null));
   root.querySelectorAll('[data-buy-skill-level]').forEach(button=>button.addEventListener('click',async()=>{
    const characterId=button.dataset.buyCharacterId;
@@ -3495,17 +3503,17 @@ async function showCatalogDetail(kind,id,ownedLevel=null,characterIdOverride=nul
   if(!x)return;
   const {data:owners}=await supabaseClient.from('character_inventory').select('character_id,quantity,characters(name,divine_parent,status)').eq('item_name',x.name);
   const ownerHtml=(owners||[]).filter(v=>['approved','dead'].includes(v.characters?.status)).map(v=>`<div class="catalog-owner"><strong>${escapeHtml(v.characters.name)}</strong></div>`).join('')||'<p class="catalog-empty">Nenhum personagem possui este item.</p>';
-  root.innerHTML=`<div class="catalog-item-detail-layout"><aside class="catalog-item-detail-visual">${x.image_url?`<img class="catalog-item-detail-image" src="${escapeHtml(x.image_url)}" alt="${escapeHtml(x.name)}">`:'<div class="catalog-item-detail-image catalog-item-no-image">Sem imagem</div>'}<h2>${escapeHtml(x.name)}</h2><span class="catalog-item-type">${escapeHtml(x.category==='artifact'?'Artefato':'Equipamento especial')}</span></aside><div class="catalog-item-detail-info"><h3>Informações do item</h3><p>${escapeHtml(x.description||'Sem descrição cadastrada.')}</p><p><strong>Origem:</strong> ${escapeHtml(x.origin||'Não informada')}</p><p><strong>Efeitos:</strong> ${escapeHtml(x.effects||'Não informados')}</p><p class="catalog-item-strength"><strong>Força Necessária:</strong> ${x.required_strength?`Nível ${escapeHtml(x.required_strength)}`:'Não exigida'}</p></div></div><h3>Quem possui</h3><div class="catalog-owner-list">${ownerHtml}</div>`;
+  root.innerHTML=`<div class="catalog-item-detail-layout"><aside class="catalog-item-detail-visual">${x.image_url?`<img class="catalog-item-detail-image" src="${escapeHtml(x.image_url)}" alt="${escapeHtml(x.name)}">`:'<div class="catalog-item-detail-image catalog-item-no-image">Sem imagem</div>'}<h2>${escapeHtml(x.name)}</h2><span class="catalog-item-type">${escapeHtml(x.category==='artifact'?'Artefato':'Equipamento especial')}</span></aside><div class="catalog-item-detail-info"><h3>Informações do item</h3><p>${escapeHtml(x.description||'Sem descrição cadastrada.')}</p><p><strong>Origem:</strong> ${escapeHtml(x.origin||'Não informada')}</p><p><strong>Efeitos:</strong> ${escapeHtml(x.effects||'Não informados')}</p><p><strong>Disponibilidade:</strong> ${x.quantity===null||x.quantity===undefined?'Ilimitado':`${Number(x.quantity)} ${Number(x.quantity)===1?'unidade':'unidades'} disponíveis`}</p><p class="catalog-item-strength"><strong>Força Necessária:</strong> ${x.required_strength?`Nível ${escapeHtml(x.required_strength)}`:'Não exigida'}</p></div></div><h3>Quem possui</h3><div class="catalog-owner-list">${ownerHtml}</div>`;
  }
 }
 let publicItemRows=[];
-async function loadPublicItemCatalog(){const t=document.getElementById('itemsCatalog');if(!t)return;const {data,error}=await supabaseClient.from('item_catalog').select('id,name,description,category,image_url,origin,effects,required_strength,is_active').eq('is_active',true).order('name');if(error){t.innerHTML=`<p class="dash-muted">${escapeHtml(error.message)}</p>`;return;}publicItemRows=data||[];renderPublicItemCatalog();}
+async function loadPublicItemCatalog(){const t=document.getElementById('itemsCatalog');if(!t)return;const {data,error}=await supabaseClient.from('item_catalog').select('id,name,description,category,image_url,origin,effects,required_strength,quantity,is_active').eq('is_active',true).order('name');if(error){t.innerHTML=`<p class="dash-muted">${escapeHtml(error.message)}</p>`;return;}publicItemRows=data||[];renderPublicItemCatalog();}
 let publicItemPage=1;
 function renderPublicItemCatalog(){
  const q=(document.getElementById('itemsSearch')?.value||'').trim().toLocaleLowerCase('pt-BR');
  const rows=publicItemRows.filter(x=>`${x.name} ${x.description||''}`.toLocaleLowerCase('pt-BR').includes(q)).sort((a,b)=>(a.name||'').localeCompare(b.name||'','pt-BR',{sensitivity:'base'}));
  const t=document.getElementById('itemsCatalog');
- t.innerHTML=rows.length?rows.map(x=>`<button class="catalog-tile" type="button" data-item-detail="${x.id}">${x.image_url?`<img src="${escapeHtml(x.image_url)}" alt="">`:'<span class="catalog-tile-placeholder">✦</span>'}<strong>${escapeHtml(x.name)}</strong><small>${escapeHtml(x.category==='artifact'?'Artefato':'Equipamento especial')}</small></button>`).join(''):'<p class="dash-muted">Nenhum item encontrado.</p>';
+ t.innerHTML=rows.length?rows.map(x=>`<button class="catalog-tile" type="button" data-item-detail="${x.id}">${x.image_url?`<img src="${escapeHtml(x.image_url)}" alt="">`:'<span class="catalog-tile-placeholder">✦</span>'}<strong>${escapeHtml(x.name)}</strong><small>${escapeHtml(x.category==='artifact'?'Artefato':'Equipamento especial')}</small><span class="catalog-availability">${x.quantity===null||x.quantity===undefined?'Ilimitado':`${Number(x.quantity)} ${Number(x.quantity)===1?'unidade':'unidades'} disponíveis`}</span></button>`).join(''):'<p class="dash-muted">Nenhum item encontrado.</p>';
  t.querySelectorAll('[data-item-detail]').forEach(b=>b.addEventListener('click',()=>showCatalogDetail('item',b.dataset.itemDetail)));
 }
 document.getElementById('itemsSearch')?.addEventListener('input',()=>{publicItemPage=1;renderPublicItemCatalog();});
@@ -3534,6 +3542,18 @@ async function loadSkillCatalog() {
   const {data,error}=await supabaseClient.rpc('list_skill_catalog',{p_category:null,p_divinity:null,p_search:null});
   if(error){skillCatalogRows=[];target.innerHTML=`<p class="dash-muted">Não foi possível carregar as habilidades: ${escapeHtml(error.message)}</p>`;return;}
   skillCatalogRows=Array.isArray(data)?data:[];
+  // Complementa o catálogo público com limite e ocupação real das vagas.
+  if(skillCatalogRows.length){
+    const ids=skillCatalogRows.map(x=>x.id);
+    const [{data:limits},{data:links}]=await Promise.all([
+      supabaseClient.from('skills').select('id,user_limit').in('id',ids),
+      supabaseClient.from('character_skills').select('skill_id,character_id,level').in('skill_id',ids).gte('level',1)
+    ]);
+    const limitMap=new Map((limits||[]).map(x=>[x.id,x.user_limit]));
+    const ownerMap=new Map();
+    (links||[]).forEach(x=>{if(!ownerMap.has(x.skill_id))ownerMap.set(x.skill_id,new Set());ownerMap.get(x.skill_id).add(x.character_id);});
+    skillCatalogRows=skillCatalogRows.map(x=>({...x,user_limit:x.category==='rare'?(limitMap.get(x.id)??2):null,user_count:ownerMap.get(x.id)?.size||0}));
+  }
   populateSkillDivinityFilter();
   renderSkillCatalog();
   populateAdminSkillSelect();
@@ -3551,6 +3571,7 @@ function renderSkillCatalog() {
       <span class="skill-compact-tags"><span class="skill-category">${({innate:'Inata',common:'Comum',rare:'Rara'})[x.category]||escapeHtml(x.category||'')}</span><span class="skill-nature ${x.skill_type==='passive'?'passive':'active'}">${x.skill_type==='passive'?'Passiva':'Ativa'}</span></span>
       <strong>${escapeHtml(x.name)}</strong>
       <span class="skill-compact-description">${escapeHtml(x.description||'Sem descrição cadastrada.')}</span>
+      <span class="catalog-availability">${x.category==='rare'?`${Number(x.user_count||0)}/${Number(x.user_limit||2)} usuários`:'Ilimitado'}</span>
       <span class="skill-divinity-list">${(x.allowed_divinities||[]).length?(x.allowed_divinities||[]).map(d=>`<span class="skill-divinity-chip">${escapeHtml(d)}</span>`).join(''):'<span class="skill-divinity-chip">Livre</span>'}</span>
     </button>`).join('')}</div></div>`;
   target.querySelectorAll('[data-skill-detail-open]').forEach(b=>b.addEventListener('click',()=>showCatalogDetail('skill',b.dataset.skillDetailOpen)));
