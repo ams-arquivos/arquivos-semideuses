@@ -2823,6 +2823,7 @@ input,select,textarea{
 <label for="adminSkillType">Natureza da habilidade</label><select id="adminSkillType"><option value="active">Ativa</option><option value="passive">Passiva</option></select>
 <label for="adminSkillName">Nome</label><input id="adminSkillName" required maxlength="120">
 <label for="adminSkillCategory">Categoria</label><select id="adminSkillCategory"><option value="innate">Inata</option><option value="common">Comum</option><option value="rare">Rara</option></select>
+<div id="adminSkillUserLimitWrap" class="hidden"><label for="adminSkillUserLimit">Limite de usuários</label><input id="adminSkillUserLimit" type="number" min="1" step="1" value="2"><small class="admin-field-help">Número máximo de personagens que podem desbloquear o nível 1 desta habilidade rara. Evoluções posteriores não ocupam novas vagas.</small></div>
 <label for="adminSkillDescription">Descrição principal</label><textarea id="adminSkillDescription" required></textarea></div></div><div class="admin-editor-section"><div class="admin-editor-heading"><span class="admin-step">02</span><div><h4>Descrição e progressão</h4><p>Explique o efeito geral e o que muda em cada nível.</p></div></div><div class="level-descriptions-editor"><h4>Descrição de cada nível</h4><p class="dash-muted">Descreva o que a habilidade permite em cada nível.</p><div id="adminSkillLevelDescriptions" class="level-description-fields"></div></div>
 <div class="admin-editor-section"><div class="admin-editor-heading"><span class="admin-step">03</span><div><h4>Disponibilidade e custos</h4><p>Escolha quem pode adquirir a habilidade e configure sua progressão.</p></div></div><div class="divinity-picker"><strong>Progenitores permitidos</strong><p class="dash-muted">Selecione os progenitores que podem possuir esta habilidade. Para habilidades sem restrição, deixe todos desmarcados.</p><div id="adminSkillDivinityOptions" class="divinity-options"></div></div>
 <label for="adminSkillMax">Nível máximo</label><input id="adminSkillMax" type="number" min="1" max="5" value="5" required>
@@ -2887,6 +2888,7 @@ input,select,textarea{
   <div class="admin-form-grid admin-form-grid-two">
     <div class="admin-item-field"><label for="adminCatalogItemName">Nome do item</label><input id="adminCatalogItemName" required></div>
     <div class="admin-item-field"><label for="adminCatalogItemCategory">Categoria</label><select id="adminCatalogItemCategory"><option value="artifact">Artefato</option><option value="special_equipment">Equipamento especial</option></select></div>
+    <div class="admin-item-field"><label for="adminCatalogItemQuantity">Quantidade disponível</label><input id="adminCatalogItemQuantity" type="number" min="0" step="1" value="1" required><small class="admin-field-help">Unidades disponíveis para distribuição aos personagens.</small></div>
     <div class="admin-item-field admin-item-field-full"><label for="adminCatalogItemDescription">Descrição</label><textarea id="adminCatalogItemDescription"></textarea></div>
   </div>
 </div>
@@ -3587,7 +3589,7 @@ function populateAdminSkillSelect(){
 function setAdminSkillStatus(message,error=false){const el=document.getElementById('adminSkillStatus');if(el){el.textContent=message;el.style.color=error?'#9a4545':'';}}
 function resetAdminSkillForm(){
   ['adminSkillId','adminSkillName','adminSkillDescription'].forEach(id=>document.getElementById(id).value='');document.querySelectorAll('#adminSkillDivinityOptions input').forEach(x=>x.checked=false);
-  document.getElementById('adminSkillCategory').value='innate';document.getElementById('adminSkillType').value='active';document.getElementById('adminSkillMax').value='5';document.getElementById('adminSkillExceptional').checked=false;applySkillCostMode();
+  document.getElementById('adminSkillCategory').value='innate';document.getElementById('adminSkillUserLimit').value='2';document.getElementById('adminSkillUserLimitWrap').classList.add('hidden');document.getElementById('adminSkillType').value='active';document.getElementById('adminSkillMax').value='5';document.getElementById('adminSkillExceptional').checked=false;applySkillCostMode();
   document.getElementById('adminSkillReason').value='';
   renderSkillLevelDescriptionInputs({});
   document.getElementById('newSkillRequirementsList').innerHTML='';newSkillRequirementCounter=0;
@@ -3596,11 +3598,12 @@ function resetAdminSkillForm(){
   setAdminSkillStatus('');
 }
 document.getElementById('adminSkillReset')?.addEventListener('click',resetAdminSkillForm);
-document.getElementById('adminSkillLoad')?.addEventListener('click',()=>{
+document.getElementById('adminSkillCategory')?.addEventListener('change',e=>{const rare=e.target.value==='rare';document.getElementById('adminSkillUserLimitWrap').classList.toggle('hidden',!rare);if(rare&&!document.getElementById('adminSkillUserLimit').value)document.getElementById('adminSkillUserLimit').value='2';});
+document.getElementById('adminSkillLoad')?.addEventListener('click',async()=>{
   const x=skillCatalogRows.find(v=>v.id===document.getElementById('adminSkillManageSelect').value);
   if(!x){setAdminSkillStatus('Selecione uma habilidade.',true);return;}
   document.getElementById('adminSkillId').value=x.id;document.getElementById('adminSkillName').value=x.name||'';
-  document.getElementById('adminSkillCategory').value=x.category||'innate';document.getElementById('adminSkillType').value=x.skill_type||'active';document.getElementById('adminSkillDescription').value=x.description||'';renderSkillLevelDescriptionInputs(x.level_descriptions||{});
+  document.getElementById('adminSkillCategory').value=x.category||'innate';document.getElementById('adminSkillUserLimitWrap').classList.toggle('hidden',(x.category||'innate')!=='rare');const {data:skillLimitRow}=await supabaseClient.from('skills').select('user_limit').eq('id',x.id).maybeSingle();document.getElementById('adminSkillUserLimit').value=skillLimitRow?.user_limit??2;document.getElementById('adminSkillType').value=x.skill_type||'active';document.getElementById('adminSkillDescription').value=x.description||'';renderSkillLevelDescriptionInputs(x.level_descriptions||{});
   document.querySelectorAll('#adminSkillDivinityOptions input').forEach(el=>el.checked=(x.allowed_divinities||[]).includes(el.value));
   document.getElementById('adminSkillMax').value=x.max_level||5;
   const preset=skillCostPresets[x.category]||skillCostPresets.common;
@@ -3820,7 +3823,7 @@ document.getElementById('adminSkillForm')?.addEventListener('submit',async e=>{
     if(args.p_reason.length<3)throw new Error('Informe uma justificativa com pelo menos 3 caracteres.');
     const {data,error}=id?await supabaseClient.rpc('admin_update_skill',{p_skill_id:id,...args}):await supabaseClient.rpc('admin_create_skill',args);
     if(error)throw error;
-    const savedId=id||data;const {error:typeError}=await supabaseClient.rpc('admin_set_skill_type',{p_skill_id:savedId,p_skill_type:document.getElementById('adminSkillType').value,p_reason:args.p_reason});if(typeError)throw typeError;const {error:descError}=await supabaseClient.rpc('admin_set_skill_level_descriptions',{p_skill_id:savedId,p_level_descriptions:collectSkillLevelDescriptions(),p_reason:args.p_reason});if(descError)throw descError;
+    const savedId=id||data;const categoryNow=document.getElementById('adminSkillCategory').value;const rawLimit=document.getElementById('adminSkillUserLimit').value.trim();const parsedLimit=categoryNow==='rare'?(rawLimit===''?2:Number(rawLimit)):null;if(categoryNow==='rare'&&(!Number.isInteger(parsedLimit)||parsedLimit<1))throw new Error('Informe um limite de usuários válido para a habilidade rara.');const {error:limitError}=await supabaseClient.rpc('admin_set_skill_user_limit',{p_skill_id:savedId,p_user_limit:parsedLimit,p_reason:args.p_reason});if(limitError)throw limitError;const {error:typeError}=await supabaseClient.rpc('admin_set_skill_type',{p_skill_id:savedId,p_skill_type:document.getElementById('adminSkillType').value,p_reason:args.p_reason});if(typeError)throw typeError;const {error:descError}=await supabaseClient.rpc('admin_set_skill_level_descriptions',{p_skill_id:savedId,p_level_descriptions:collectSkillLevelDescriptions(),p_reason:args.p_reason});if(descError)throw descError;
     await saveNewSkillRequirements(savedId,args.p_reason);
      await saveNewSkillModifiers(savedId,args.p_reason);
     setAdminSkillStatus(id?'Habilidade atualizada.':'Habilidade cadastrada.');
@@ -3851,7 +3854,7 @@ document.getElementById('adminItemForm')?.addEventListener('submit',async e=>{
   const item=inventoryCatalog.find(x=>x.id===document.getElementById('adminItemCatalogChoice').value);
   const reason=document.getElementById('adminItemReason').value.trim();
   if(!item){document.getElementById('adminItemStatus').textContent='Selecione um item do catálogo.';return;}
-  const {error}=await supabaseClient.rpc('admin_add_inventory_item',{p_character_id:characterId,p_item_name:item.name,p_description:item.description,p_category:item.category,p_image_url:item.image_url,p_origin:item.origin,p_effects:item.effects,p_reason:reason});
+  const {error}=await supabaseClient.rpc('admin_distribute_catalog_item',{p_character_id:characterId,p_item_id:item.id,p_reason:reason});
   const status=document.getElementById('adminItemStatus');status.textContent=error?'Não foi possível distribuir o item: '+error.message:'Item distribuído ao inventário do personagem.';
   if(!error)e.target.reset();
 });
@@ -3959,7 +3962,7 @@ document.getElementById('adminSkillRequirementForm')?.addEventListener('submit',
  setAdminSkillStatus(reqId?'Requisito atualizado.':'Requisito cadastrado.');resetRequirementForm();closeRequirementEditor();await loadSkillRequirements();
 });
 async function loadInventoryCatalog(){
- const {data,error}=await supabaseClient.from('item_catalog').select('id,name,description,category,image_url,origin,effects,required_strength,is_active').order('name');
+ const {data,error}=await supabaseClient.from('item_catalog').select('id,name,description,category,image_url,origin,effects,required_strength,is_active,quantity').order('name');
  if(error){document.getElementById('adminItemStatus').textContent='Erro ao carregar catálogo: '+error.message;return;}
  inventoryCatalog=data||[];renderInventoryCatalog();populateCatalogRemovalSelectors();
 }
@@ -3967,11 +3970,11 @@ function renderInventoryCatalog(){
  const active=inventoryCatalog.filter(x=>x.is_active);
  const opts=items=>items.map(x=>`<option value="${x.id}">${escapeHtml(x.name)}${x.is_active?'':' (inativo)'}</option>`).join('');
  document.getElementById('adminCatalogItemSelect').innerHTML='<option value="">Selecionar item do catálogo...</option>'+opts(inventoryCatalog);
- document.getElementById('adminItemCatalogChoice').innerHTML='<option value="">Selecione um item...</option>'+opts(active);
+ document.getElementById('adminItemCatalogChoice').innerHTML='<option value="">Selecione um item...</option>'+active.map(x=>`<option value="${x.id}">${escapeHtml(x.name)} · ${Number(x.quantity||0)} disponível(is)</option>`).join('');
 }
 function resetCatalogItemForm(){
  ['adminCatalogItemId','adminCatalogItemName','adminCatalogItemDescription','adminCatalogItemImage','adminCatalogItemOrigin','adminCatalogItemEffects','adminCatalogItemRequiredStrength','adminCatalogItemReason'].forEach(id=>document.getElementById(id).value='');
- document.getElementById('adminCatalogItemCategory').value='artifact';itemImageFile.value='';itemImageMode.value='upload';updateAdminItemImageMode();previewAdminItemImage('');document.getElementById('adminCatalogItemSave').textContent='Cadastrar item no catálogo';
+ document.getElementById('adminCatalogItemCategory').value='artifact';document.getElementById('adminCatalogItemQuantity').value='1';itemImageFile.value='';itemImageMode.value='upload';updateAdminItemImageMode();previewAdminItemImage('');document.getElementById('adminCatalogItemSave').textContent='Cadastrar item no catálogo';
 }
 
 const itemImageMode=document.getElementById('adminCatalogItemImageMode');
@@ -4015,7 +4018,7 @@ document.getElementById('adminCatalogItemLoad')?.addEventListener('click',()=>{
  document.getElementById('adminCatalogItemId').value=x.id;document.getElementById('adminCatalogItemName').value=x.name||'';
  document.getElementById('adminCatalogItemCategory').value=x.category;document.getElementById('adminCatalogItemDescription').value=x.description||'';
  document.getElementById('adminCatalogItemImage').value=x.image_url||'';itemImageMode.value='url';itemImageFile.value='';updateAdminItemImageMode();previewAdminItemImage(x.image_url||'');document.getElementById('adminCatalogItemOrigin').value=x.origin||'';
- document.getElementById('adminCatalogItemEffects').value=x.effects||'';document.getElementById('adminCatalogItemRequiredStrength').value=x.required_strength??'';document.getElementById('adminCatalogItemReason').value='';
+ document.getElementById('adminCatalogItemEffects').value=x.effects||'';document.getElementById('adminCatalogItemQuantity').value=x.quantity??1;document.getElementById('adminCatalogItemRequiredStrength').value=x.required_strength??'';document.getElementById('adminCatalogItemReason').value='';
  document.getElementById('adminCatalogItemSave').textContent='Salvar alterações';
 });
 document.getElementById('adminCatalogItemForm')?.addEventListener('submit',async e=>{
@@ -4033,6 +4036,9 @@ document.getElementById('adminCatalogItemForm')?.addEventListener('submit',async
  if(!itemId){document.getElementById('adminItemStatus').textContent='Item salvo, mas não foi possível identificar seu ID para registrar a FOR mínima. Atualize o catálogo e tente editar o item.';await loadInventoryCatalog();return;}
  const strengthResult=await supabaseClient.rpc('admin_set_catalog_item_strength',{p_item_id:itemId,p_required_strength:requiredStrength,p_reason:reason});
  if(strengthResult.error){document.getElementById('adminItemStatus').textContent='Item salvo, mas houve erro ao registrar a FOR mínima: '+strengthResult.error.message;await loadInventoryCatalog();return;}
+ const quantity=Number(val('adminCatalogItemQuantity'));if(!Number.isInteger(quantity)||quantity<0){document.getElementById('adminItemStatus').textContent='Informe uma quantidade inteira igual ou maior que zero.';await loadInventoryCatalog();return;}
+ const quantityResult=await supabaseClient.rpc('admin_set_catalog_item_quantity',{p_item_id:itemId,p_quantity:quantity,p_reason:reason});
+ if(quantityResult.error){document.getElementById('adminItemStatus').textContent='Item salvo, mas houve erro ao registrar a quantidade: '+quantityResult.error.message;await loadInventoryCatalog();return;}
  document.getElementById('adminItemStatus').textContent=id?'Item atualizado no catálogo.':'Item cadastrado no catálogo.';
  resetCatalogItemForm();await loadInventoryCatalog();
 });
