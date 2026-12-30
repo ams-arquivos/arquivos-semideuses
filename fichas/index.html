@@ -3391,6 +3391,38 @@ function renderSkillLevelDescriptionInputs(values={}){const max=Number(document.
 document.getElementById('adminSkillMax')?.addEventListener('input',()=>renderSkillLevelDescriptionInputs());renderSkillLevelDescriptionInputs();
 function collectSkillLevelDescriptions(){const out={},max=Number(document.getElementById('adminSkillMax').value);for(let i=1;i<=max;i++){const v=document.getElementById('skillLevelDescription'+i)?.value.trim();if(v)out[String(i)]=v;}return out;}
 function skillLevelDescriptionMarkup(skill,level){const d=skill.level_descriptions||{};return `<div class="catalog-level"><strong>Nível ${level}</strong><p>${escapeHtml(d[String(level)]||'Descrição deste nível ainda não cadastrada.')}</p><small>${escapeHtml(formatSkillCosts(skill.level_costs))}</small></div>`;}
+function catalogItemDetailMarkup(item,includeAvailability=false){
+ const categoryLabel=item.category==='artifact'?'Artefato':
+  item.category==='special_equipment'?'Equipamento especial':
+  item.category==='equipment'?'Equipamento':
+  (item.category||'Categoria não informada');
+ const field=(label,value,extraClass='')=>`<div class="item-sheet-fact ${extraClass}"><small>${label}</small><strong>${value}</strong></div>`;
+ const availability=includeAvailability
+  ?field('Disponibilidade',item.quantity===null||item.quantity===undefined?'Ilimitado':`${Number(item.quantity)} ${Number(item.quantity)===1?'unidade':'unidades'} disponíveis`,'item-sheet-availability')
+  :'';
+ return `<div class="item-sheet-layout">
+  <aside class="item-sheet-art">
+   ${item.image_url?`<img class="item-sheet-image" src="${escapeHtml(item.image_url)}" alt="${escapeHtml(item.name)}">`:'<div class="item-sheet-image item-sheet-no-image">Sem imagem</div>'}
+   <h2>${escapeHtml(item.name||'Item sem nome')}</h2>
+   <span class="item-sheet-type">${escapeHtml(categoryLabel)}</span>
+  </aside>
+  <section class="item-sheet-content">
+   <div class="item-sheet-section">
+    <h3>Descrição</h3>
+    ${field('Descrição',escapeHtml(item.description||'Sem descrição cadastrada.'),'item-sheet-description')}
+   </div>
+   <div class="item-sheet-section">
+    <h3>Características</h3>
+    <div class="item-sheet-facts">
+     ${field('Efeitos',escapeHtml(item.effects||'Não informados'))}
+     ${field('Força necessária',item.required_strength?`Nível ${escapeHtml(item.required_strength)}`:'Não exigida')}
+     ${availability}
+    </div>
+   </div>
+  </section>
+ </div>`;
+}
+
 async function showInventoryItemDetail(inventoryItem){
  const root=document.getElementById('catalogDetailContent');
  if(!inventoryItem)return;
@@ -3417,25 +3449,7 @@ async function showInventoryItemDetail(inventoryItem){
   effects:inventoryItem.effects||'',
   required_strength:inventoryItem.required_strength??null
  };
- const categoryLabel=item.category==='artifact'?'Artefato':
-  item.category==='special_equipment'?'Equipamento especial':
-  item.category==='equipment'?'Equipamento':
-  (item.category||'Categoria não informada');
-
- root.innerHTML=`<div class="catalog-item-detail-layout">
-  <aside class="catalog-item-detail-visual">
-   ${item.image_url?`<img class="catalog-item-detail-image" src="${escapeHtml(item.image_url)}" alt="${escapeHtml(item.name)}">`:'<div class="catalog-item-detail-image catalog-item-no-image">Sem imagem</div>'}
-   <h2>${escapeHtml(item.name)}</h2>
-   <span class="catalog-item-type">${escapeHtml(categoryLabel)}</span>
-  </aside>
-  <div class="catalog-item-detail-info">
-   <h3>Informações do item</h3>
-   <p>${escapeHtml(item.description||'Sem descrição cadastrada.')}</p>
-   <p><strong>Origem:</strong> ${escapeHtml(item.origin||'Não informada')}</p>
-   <p><strong>Efeitos:</strong> ${escapeHtml(item.effects||'Não informados')}</p>
-   <p class="catalog-item-strength"><strong>Força Necessária:</strong> ${item.required_strength?`Nível ${escapeHtml(item.required_strength)}`:'Não exigida'}</p>
-  </div>
- </div>`;
+ root.innerHTML=catalogItemDetailMarkup(item,false);
 }
 
 async function showCatalogDetail(kind,id,ownedLevel=null,characterIdOverride=null){
@@ -3520,7 +3534,7 @@ async function showCatalogDetail(kind,id,ownedLevel=null,characterIdOverride=nul
   if(!x)return;
   const {data:owners}=await supabaseClient.from('character_inventory').select('character_id,quantity,characters(name,divine_parent,status)').eq('item_name',x.name);
   const ownerHtml=(owners||[]).filter(v=>['approved','dead'].includes(v.characters?.status)).map(v=>`<div class="catalog-owner"><strong>${escapeHtml(v.characters.name)}</strong></div>`).join('')||'<p class="catalog-empty">Nenhum personagem possui este item.</p>';
-  root.innerHTML=`<div class="catalog-item-detail-layout"><aside class="catalog-item-detail-visual">${x.image_url?`<img class="catalog-item-detail-image" src="${escapeHtml(x.image_url)}" alt="${escapeHtml(x.name)}">`:'<div class="catalog-item-detail-image catalog-item-no-image">Sem imagem</div>'}<h2>${escapeHtml(x.name)}</h2><span class="catalog-item-type">${escapeHtml(x.category==='artifact'?'Artefato':'Equipamento especial')}</span></aside><div class="catalog-item-detail-info"><h3>Informações do item</h3><p>${escapeHtml(x.description||'Sem descrição cadastrada.')}</p><p><strong>Origem:</strong> ${escapeHtml(x.origin||'Não informada')}</p><p><strong>Efeitos:</strong> ${escapeHtml(x.effects||'Não informados')}</p><p><strong>Disponibilidade:</strong> ${x.quantity===null||x.quantity===undefined?'Ilimitado':`${Number(x.quantity)} ${Number(x.quantity)===1?'unidade':'unidades'} disponíveis`}</p><p class="catalog-item-strength"><strong>Força Necessária:</strong> ${x.required_strength?`Nível ${escapeHtml(x.required_strength)}`:'Não exigida'}</p></div></div><h3>Quem possui</h3><div class="catalog-owner-list">${ownerHtml}</div>`;
+  root.innerHTML=catalogItemDetailMarkup(x,false)+`<h3>Quem possui</h3><div class="catalog-owner-list">${ownerHtml}</div>`;
  }
 }
 let publicItemRows=[];
@@ -5246,6 +5260,69 @@ if(!window.__attributeTooltipHandlersBound){
 .attribute-description-tooltip-body{padding:11px 15px 14px;color:#fff2df;font:500 12px/1.65 Inter,Arial,sans-serif;}
 @media(max-width:640px){.attribute-description-tooltip{max-height:45vh;border-radius:10px}.attribute-description-tooltip-title{font-size:12px}.attribute-description-tooltip-body{font-size:12px;line-height:1.6}}
 @media(prefers-reduced-motion:reduce){.attribute-description-tooltip{transition:none}}
+
+
+/* V119 — ficha de item alinhada ao padrão visual das fichas de personagem */
+#catalogDetailOverlay .item-sheet-layout{
+ display:grid!important;
+ grid-template-columns:minmax(220px,34%) minmax(0,1fr)!important;
+ gap:24px!important;
+ align-items:start!important;
+ padding:20px!important;
+ border:1px solid #e8d9ca!important;
+ border-radius:15px!important;
+ background:linear-gradient(145deg,#fffdf9,#f8f0e7)!important;
+ color:#49364d!important;
+ box-shadow:0 6px 18px #3829430b!important;
+}
+#catalogDetailOverlay .item-sheet-art{
+ display:flex!important;flex-direction:column!important;align-items:center!important;gap:11px!important;
+ min-width:0!important;padding:8px!important;
+}
+#catalogDetailOverlay .item-sheet-image{
+ display:block!important;width:100%!important;max-width:285px!important;height:300px!important;
+ aspect-ratio:auto!important;object-fit:contain!important;padding:12px!important;margin:0 auto!important;
+ border:1px solid #ddc7a6!important;border-radius:12px!important;
+ background:radial-gradient(ellipse at center,#fffdf9 0%,#f4e8d7 72%,#eadbc7 100%)!important;
+ box-shadow:inset 0 2px 8px #49364d0b,0 6px 16px #39283f0c!important;
+}
+#catalogDetailOverlay .item-sheet-no-image{display:grid!important;place-items:center!important;color:#927a70!important;font:600 12px Inter,sans-serif!important}
+#catalogDetailOverlay .item-sheet-art h2{
+ margin:4px 0 0!important;color:#49364d!important;
+ font:700 clamp(20px,2vw,26px)/1.2 Cinzel,Georgia,serif!important;text-align:center!important;
+}
+#catalogDetailOverlay .item-sheet-type{
+ display:inline-flex!important;padding:5px 11px!important;border:1px solid #d3b98f!important;
+ border-radius:6px!important;background:#eadbc3!important;color:#654c5c!important;
+ font:700 9px Inter,sans-serif!important;letter-spacing:.65px!important;text-transform:uppercase!important;
+}
+#catalogDetailOverlay .item-sheet-content{display:flex!important;flex-direction:column!important;gap:19px!important;min-width:0!important;padding:8px 5px!important}
+#catalogDetailOverlay .item-sheet-section h3{
+ margin:0 0 11px!important;padding-bottom:8px!important;border-bottom:1px solid #e8d9ca!important;
+ color:#49364d!important;font:600 16px Cinzel,Georgia,serif!important;
+}
+#catalogDetailOverlay .item-sheet-facts{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:12px!important}
+#catalogDetailOverlay .item-sheet-fact{
+ min-height:76px!important;padding:13px 15px!important;border:1px solid #eee2d6!important;
+ border-radius:12px!important;background:linear-gradient(145deg,#fff,#fbf5ee)!important;
+}
+#catalogDetailOverlay .item-sheet-fact small{
+ display:block!important;margin-bottom:6px!important;color:#a1765d!important;
+ font:800 9px Inter,sans-serif!important;letter-spacing:1.1px!important;text-transform:uppercase!important;
+}
+#catalogDetailOverlay .item-sheet-fact strong{
+ display:block!important;color:#49364d!important;font:500 12px/1.65 Inter,sans-serif!important;
+ overflow-wrap:anywhere!important;white-space:pre-wrap!important;
+}
+#catalogDetailOverlay .item-sheet-description{grid-column:1/-1!important;min-height:105px!important}
+#catalogDetailOverlay .item-sheet-availability{grid-column:1/-1!important;min-height:auto!important}
+@media(max-width:760px){
+ #catalogDetailOverlay .item-sheet-layout{grid-template-columns:1fr!important;gap:13px!important;padding:13px!important}
+ #catalogDetailOverlay .item-sheet-image{height:245px!important;max-width:240px!important}
+ #catalogDetailOverlay .item-sheet-content{padding:8px 2px!important}
+}
+@media(max-width:390px){#catalogDetailOverlay .item-sheet-facts{grid-template-columns:1fr!important}}
+
 </style>
 
 </body>
