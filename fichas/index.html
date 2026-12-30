@@ -3412,8 +3412,10 @@ function catalogItemDetailMarkup(item,includeAvailability=false){
     <div class="item-sheet-facts">
      ${field('Descrição',escapeHtml(item.description||'Sem descrição cadastrada.'),'item-sheet-description')}
      ${field('Efeitos',escapeHtml(item.effects||'Não informados'))}
-     ${field('Força necessária',item.required_strength?`Nível ${escapeHtml(item.required_strength)}`:'Não exigida')}
-     ${field('Quantidade disponível',escapeHtml(availability),'item-sheet-availability')}
+     <div class="item-sheet-fact-stack">
+      ${field('Força necessária',item.required_strength?`Nível ${escapeHtml(item.required_strength)}`:'Não exigida')}
+      ${field('Quantidade disponível',escapeHtml(availability),'item-sheet-availability')}
+     </div>
     </div>
    </div>
   </section>
@@ -5313,13 +5315,17 @@ if(!window.__attributeTooltipHandlersBound){
  overflow-wrap:anywhere!important;white-space:pre-wrap!important;
 }
 #catalogDetailOverlay .item-sheet-description{grid-column:1/-1!important;min-height:105px!important}
-#catalogDetailOverlay .item-sheet-availability{min-height:76px!important;grid-column:2!important}
+#catalogDetailOverlay .item-sheet-fact-stack{
+ display:flex!important;flex-direction:column!important;gap:12px!important;min-width:0!important;
+}
+#catalogDetailOverlay .item-sheet-fact-stack .item-sheet-fact{flex:0 0 auto!important;min-height:76px!important}
+#catalogDetailOverlay .item-sheet-availability{min-height:76px!important;grid-column:auto!important}
 @media(max-width:760px){
  #catalogDetailOverlay .item-sheet-layout{grid-template-columns:1fr!important;gap:13px!important;padding:13px!important}
  #catalogDetailOverlay .item-sheet-image{height:245px!important;max-width:240px!important}
  #catalogDetailOverlay .item-sheet-content{padding:8px 2px!important}
 }
-@media(max-width:390px){#catalogDetailOverlay .item-sheet-facts{grid-template-columns:1fr!important}#catalogDetailOverlay .item-sheet-availability{grid-column:1!important}}
+@media(max-width:390px){#catalogDetailOverlay .item-sheet-facts{grid-template-columns:1fr!important}}
 
 </style>
 
