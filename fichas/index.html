@@ -2942,6 +2942,7 @@ input,select,textarea{
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
 const SUPABASE_URL = 'https://xpxzicimcegqstmuhjtr.supabase.co';
+const IMAGE_UPLOAD_WORKER_URL = 'https://arquivos-semideuses-upload.eternanoite20.workers.dev/';
 const SUPABASE_ANON_KEY = 'sb_publishable_3NhNguIAcoQF2EQyK9zSlg_P6-3QTx4';
 
 const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
@@ -4018,6 +4019,31 @@ itemImageFile?.addEventListener('change',()=>{
  previewAdminItemImage(URL.createObjectURL(file));
 });
 itemImageUrl?.addEventListener('input',()=>previewAdminItemImage(itemImageUrl.value.trim()));
+async function uploadImageToCloudflareR2(file, uploadType){
+ if(!file)throw Error('Nenhuma imagem foi selecionada.');
+ if(!['character','item'].includes(uploadType))throw Error('Tipo de imagem inválido.');
+ if(file.size>5242880||!allowedImageTypes.includes(file.type))throw Error('Imagem inválida. Use JPEG, PNG, WebP ou GIF com até 5 MB.');
+ const {data:{session},error:sessionError}=await supabaseClient.auth.getSession();
+ if(sessionError)throw Error('Não foi possível validar sua sessão: '+sessionError.message);
+ if(!session?.access_token)throw Error('Sua sessão expirou. Entre novamente com o Discord.');
+ let uploadResponse;
+ try{
+  uploadResponse=await fetch(IMAGE_UPLOAD_WORKER_URL,{
+   method:'POST',
+   headers:{'Authorization':`Bearer ${session.access_token}`,'Content-Type':file.type,'X-Upload-Type':uploadType},
+   body:file
+  });
+ }catch(error){throw Error('Não foi possível conectar ao serviço de imagens do Cloudflare. Verifique sua conexão e tente novamente.');}
+ let payload={};
+ try{payload=await uploadResponse.json();}catch(error){throw Error('O serviço de imagens retornou uma resposta inválida (HTTP '+uploadResponse.status+').');}
+ if(!uploadResponse.ok||payload.success!==true||!payload.url){
+  const detail=payload.error||payload.message||('HTTP '+uploadResponse.status);
+  throw Error('Falha no envio da imagem: '+detail);
+ }
+ if(!/^https:\/\//i.test(payload.url))throw Error('O serviço de imagens retornou uma URL inválida.');
+ return payload.url;
+}
+
 async function resolveAdminItemImage(existingUrl=''){
  if(itemImageMode.value==='url'){
   const url=itemImageUrl.value.trim();
@@ -4026,11 +4052,7 @@ async function resolveAdminItemImage(existingUrl=''){
  }
  const file=itemImageFile.files?.[0];if(!file)return existingUrl||null;
  if(file.size>5242880||!allowedImageTypes.includes(file.type))throw Error('Imagem inválida. Use JPEG, PNG, WebP ou GIF com até 5 MB.');
- const ext={'image/jpeg':'jpg','image/png':'png','image/webp':'webp','image/gif':'gif'}[file.type];
- const path=`items/${currentUserId}/${crypto.randomUUID()}.${ext}`;
- const {error}=await supabaseClient.storage.from('character-images').upload(path,file,{contentType:file.type,upsert:false});
- if(error)throw Error('Falha no envio da imagem: '+error.message);
- return supabaseClient.storage.from('character-images').getPublicUrl(path).data.publicUrl;
+ return uploadImageToCloudflareR2(file,'item');
 }
 
 document.getElementById('adminCatalogItemReset')?.addEventListener('click',resetCatalogItemForm);
@@ -4641,8 +4663,10 @@ const DIVINE_PARENT_OPTIONS = [
 function populateDivineParentOptions(selectedValue=''){
   const select=byId('charParent');
   if(!select) return;
-  select.innerHTML='<option value="">Selecione o progenitor divino</option>'+DIVINE_PARENT_OPTIONS.map(v=>`<option value="${escapeHtml(v)}">${escapeHtml(v)}</option>`).join('');
-  select.value=DIVINE_PARENT_OPTIONS.includes(selectedValue) ? selectedValue : '';
+  const options=[...DIVINE_PARENT_OPTIONS];
+  if(selectedValue&&!options.includes(selectedValue)) options.push(selectedValue);
+  select.innerHTML='<option value="">Selecione o progenitor divino</option>'+options.map(v=>`<option value="${escapeHtml(v)}">${escapeHtml(v)}</option>`).join('');
+  select.value=selectedValue||'';
 }
 function wizardValues(){
   return {
@@ -4796,11 +4820,7 @@ async function resolveImageUrl(){
   const file=charImageFile.files[0];
   if(!file)return existingImageUrl||null;
   if(file.size>5242880||!allowedImageTypes.includes(file.type))throw Error('Imagem inválida: formatos aceitos JPEG, PNG, WebP e GIF, até 5 MB.');
-  const ext={'image/jpeg':'jpg','image/png':'png','image/webp':'webp','image/gif':'gif'}[file.type];
-  const path=`${currentUserId}/${crypto.randomUUID()}.${ext}`;
-  const {error}=await supabaseClient.storage.from('character-images').upload(path,file,{contentType:file.type,upsert:false});
-  if(error)throw Error('Falha no envio da imagem: '+error.message);
-  return supabaseClient.storage.from('character-images').getPublicUrl(path).data.publicUrl;
+  return uploadImageToCloudflareR2(file,'character');
 }
 function getRpcCharacterId(result){
   if(typeof result==='string'&&/^[a-f\d-]{36}$/i.test(result))return result;
@@ -4920,6 +4940,7 @@ async function saveCharacterDraft({submit=false}={}){
       setText('wizardStatus','Ficha enviada para avaliação.');
       closeOverlay('createOverlay');
     }else{
+      if(!adminEditingCharacter&&editingStatus!=='approved') charParent.disabled=false;
       persistLocalDraft();
       setText('wizardStatus',adminEditingCharacter?'Ficha atualizada pelo administrador.':(editingStatus==='approved'?'Imagem e história atualizadas.':'Rascunho salvo na sua conta.'));
     }
