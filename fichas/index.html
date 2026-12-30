@@ -3396,10 +3396,10 @@ function catalogItemDetailMarkup(item,includeAvailability=false){
   item.category==='special_equipment'?'Equipamento especial':
   item.category==='equipment'?'Equipamento':
   (item.category||'Categoria não informada');
- const field=(label,value,extraClass='')=>`<div class="item-sheet-fact ${extraClass}"><small>${label}</small><strong>${value}</strong></div>`;
- const availability=includeAvailability
-  ?field('Disponibilidade',item.quantity===null||item.quantity===undefined?'Ilimitado':`${Number(item.quantity)} ${Number(item.quantity)===1?'unidade':'unidades'} disponíveis`,'item-sheet-availability')
-  :'';
+ const field=(label,value,extraClass='')=>`<div class="item-sheet-fact ${extraClass}"><h4>${label}</h4><strong>${value}</strong></div>`;
+ const availability= item.quantity===null||item.quantity===undefined
+  ?'Ilimitado'
+  :`${Number(item.quantity)} ${Number(item.quantity)===1?'unidade disponível':'unidades disponíveis'}`;
  return `<div class="item-sheet-layout">
   <aside class="item-sheet-art">
    ${item.image_url?`<img class="item-sheet-image" src="${escapeHtml(item.image_url)}" alt="${escapeHtml(item.name)}">`:'<div class="item-sheet-image item-sheet-no-image">Sem imagem</div>'}
@@ -3408,15 +3408,12 @@ function catalogItemDetailMarkup(item,includeAvailability=false){
   </aside>
   <section class="item-sheet-content">
    <div class="item-sheet-section">
-    <h3>Descrição</h3>
-    ${field('Descrição',escapeHtml(item.description||'Sem descrição cadastrada.'),'item-sheet-description')}
-   </div>
-   <div class="item-sheet-section">
-    <h3>Características</h3>
+    <h3>Informações</h3>
     <div class="item-sheet-facts">
+     ${field('Descrição',escapeHtml(item.description||'Sem descrição cadastrada.'),'item-sheet-description')}
      ${field('Efeitos',escapeHtml(item.effects||'Não informados'))}
      ${field('Força necessária',item.required_strength?`Nível ${escapeHtml(item.required_strength)}`:'Não exigida')}
-     ${availability}
+     ${field('Quantidade disponível',escapeHtml(availability),'item-sheet-availability')}
     </div>
    </div>
   </section>
@@ -3430,7 +3427,7 @@ async function showInventoryItemDetail(inventoryItem){
  openOverlay('catalogDetailOverlay');
 
  const {data,error}=await supabaseClient.from('item_catalog')
-  .select('id,name,description,category,image_url,origin,effects,required_strength,is_active')
+  .select('id,name,description,category,image_url,origin,effects,required_strength,quantity,is_active')
   .eq('name',inventoryItem.item_name)
   .order('is_active',{ascending:false})
   .limit(1);
@@ -3447,7 +3444,8 @@ async function showInventoryItemDetail(inventoryItem){
   image_url:inventoryItem.image_url||'',
   origin:inventoryItem.origin||'',
   effects:inventoryItem.effects||'',
-  required_strength:inventoryItem.required_strength??null
+  required_strength:inventoryItem.required_strength??null,
+  quantity:inventoryItem.quantity??null
  };
  root.innerHTML=catalogItemDetailMarkup(item,false);
 }
@@ -3534,7 +3532,7 @@ async function showCatalogDetail(kind,id,ownedLevel=null,characterIdOverride=nul
   if(!x)return;
   const {data:owners}=await supabaseClient.from('character_inventory').select('character_id,quantity,characters(name,divine_parent,status)').eq('item_name',x.name);
   const ownerHtml=(owners||[]).filter(v=>['approved','dead'].includes(v.characters?.status)).map(v=>`<div class="catalog-owner"><strong>${escapeHtml(v.characters.name)}</strong></div>`).join('')||'<p class="catalog-empty">Nenhum personagem possui este item.</p>';
-  root.innerHTML=catalogItemDetailMarkup(x,false)+`<h3>Quem possui</h3><div class="catalog-owner-list">${ownerHtml}</div>`;
+  root.innerHTML=catalogItemDetailMarkup(x,true)+`<h3>Possuidor(es)</h3><div class="catalog-owner-list">${ownerHtml}</div>`;
  }
 }
 let publicItemRows=[];
@@ -5262,7 +5260,7 @@ if(!window.__attributeTooltipHandlersBound){
 @media(prefers-reduced-motion:reduce){.attribute-description-tooltip{transition:none}}
 
 
-/* V119 — ficha de item alinhada ao padrão visual das fichas de personagem */
+/* V120 — ficha de item com informações e subtítulos uniformes */
 #catalogDetailOverlay .item-sheet-layout{
  display:grid!important;
  grid-template-columns:minmax(220px,34%) minmax(0,1fr)!important;
@@ -5306,16 +5304,16 @@ if(!window.__attributeTooltipHandlersBound){
  min-height:76px!important;padding:13px 15px!important;border:1px solid #eee2d6!important;
  border-radius:12px!important;background:linear-gradient(145deg,#fff,#fbf5ee)!important;
 }
-#catalogDetailOverlay .item-sheet-fact small{
- display:block!important;margin-bottom:6px!important;color:#a1765d!important;
- font:800 9px Inter,sans-serif!important;letter-spacing:1.1px!important;text-transform:uppercase!important;
+#catalogDetailOverlay .item-sheet-fact h4{
+ display:block!important;margin:0 0 8px!important;color:#49364d!important;
+ font:600 13px/1.35 Cinzel,Georgia,serif!important;letter-spacing:0!important;text-transform:none!important;
 }
 #catalogDetailOverlay .item-sheet-fact strong{
  display:block!important;color:#49364d!important;font:500 12px/1.65 Inter,sans-serif!important;
  overflow-wrap:anywhere!important;white-space:pre-wrap!important;
 }
 #catalogDetailOverlay .item-sheet-description{grid-column:1/-1!important;min-height:105px!important}
-#catalogDetailOverlay .item-sheet-availability{grid-column:1/-1!important;min-height:auto!important}
+#catalogDetailOverlay .item-sheet-availability{min-height:76px!important}
 @media(max-width:760px){
  #catalogDetailOverlay .item-sheet-layout{grid-template-columns:1fr!important;gap:13px!important;padding:13px!important}
  #catalogDetailOverlay .item-sheet-image{height:245px!important;max-width:240px!important}
